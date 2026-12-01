@@ -24,5 +24,7 @@ Keep primary source material distinct from secondary summaries and our own inter
 
 ## Current contents
 
+- [Meaning Governance Framework v0.1](MEANING_GOVERNANCE_FRAMEWORK_v0.1.md) — working framework for sound-to-meaning transformation, attribution integrity, human–application negotiation, harm-prevention mathematics, recipient effects, and local-language representation. Proposed, not yet validated or approved as a technical specification.
 - Alnatiq review drafts are stored under [Projects / Alnatiq](../projects/alnatiq/README.md).
-- A reusable [evidence record template](../templates/EVIDENCE_RECORD_TEMPLATE.md) is available.
+
+A reusable [evidence record template](../templates/EVIDENCE_RECORD_TEMPLATE.md) is available.
