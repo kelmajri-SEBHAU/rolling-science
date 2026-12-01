@@ -1,4 +1,4 @@
-# Retrospective Study of Existing Output Mathematics — v0.1
+# Retrospective Study of Existing Output Mathematics — v0.2
 
 **Record ID:** RS-HPM-OUTPUT-BASELINE-001  
 **Date:** 2026-12-01  
@@ -15,6 +15,21 @@ The working term **رياضيات الناتج** refers here to the mathematics 
 
 The phrase **ترسبات الرياضيات الحالية** refers provisionally to the traces left by those mathematical choices in a product, workflow, interface, dataset, decision, or delivered result. These traces may be explicit equations or metrics, but may also be implicit in defaults, ranking rules, thresholds, proxy variables, feedback loops, and omissions.
 
+### Governing clarification: HPM does not mean stopping production
+
+**رياضيات دفع الضرر لا تعني التوقف عن الإنتاج؛ بل تعني التوقف عن إنتاجٍ لا يراعي الضرر.**
+
+This distinction is a governing principle for all later design and execution decisions:
+
+- Production, research, experimentation, and useful delivery continue.
+- The target of interruption is a specific production mode, step, assumption, or decision that proceeds without appropriate attention to foreseeable harm.
+- A preventive intervention should correct, constrain, replace, or add verification to the relevant step; it should not halt the whole project by default.
+- The response must be proportionate to the risk, evidence, reversibility, and cost of delay.
+- When a risky step is paused, safe and separable work should continue where possible.
+- HPM controls must themselves be examined for delay, exclusion, extra user effort, resource consumption, and other harms they may introduce.
+
+Operationally, ask at each execution step: **What can continue safely? What specific action must change? What evidence or safeguard is needed before that action proceeds?** Do not translate uncertainty into blanket inactivity.
+
 ## 2. Main questions
 
 For each previous product or work episode:
@@ -27,6 +42,8 @@ For each previous product or work episode:
 6. Who received the measured gain, and who bore the resource cost, risk, loss, or downstream effect?
 7. What traces of these choices remain visible in the final output and production path?
 8. Which effects are evidenced, which are reported, which are inferred, and which remain unknown?
+9. Which execution step would have changed if a relevant harm had been identified before the decision?
+10. Could the work have continued through a safer alternative, parallel task, reversible test, or narrower scope?
 
 The study must not assume that every product uses a formal optimization algorithm. A default setting or ranking rule can embody a mathematical preference without exposing an equation.
 
@@ -75,11 +92,15 @@ For each trace, preserve:
 - evidence status and uncertainty;
 - reviewer and review date.
 
-## 5. From mathematical trace to output consequence
+## 5. From mathematical trace to output consequence and execution step
 
 Do not jump directly from a metric to a harm claim. Trace the chain:
 
 **mathematical choice → operational rule → execution decision → observable output → distribution of consequences**
+
+Then identify the intervention point:
+
+**evidence of risk → specific step to change → safer alternative or safeguard → continued production where separable → observed result**
 
 Example of a hypothetical chain:
 
@@ -87,6 +108,7 @@ Example of a hypothetical chain:
 - Its workflow removes confirmation steps.
 - The task becomes faster for routine cases.
 - A less reversible action may be taken without adequate user review.
+- The proportionate response need not stop all production: retain the faster path for low-risk reversible tasks, while restoring confirmation or adding a review gate for consequential actions.
 - The possible benefit and possible loss must be studied separately; neither is established by the optimization target alone.
 
 A trace can produce benefits, burdens, or both. The study records the evidence rather than assigning moral meaning automatically.
@@ -137,9 +159,10 @@ Comparison design:
 - Record the exact step changed by HPM, not merely that HPM was mentioned.
 - Compare outputs and production paths on separate dimensions.
 - Report new costs or harms introduced by preventive controls.
+- Keep safe, separable work moving when a specific risky step is paused or modified.
 - Treat unmatched cases as descriptive case studies, not controlled comparisons.
 
-Candidate comparison dimensions include output quality, unsupported additions, loss of context, resource consumption, user effort, rework, handoff failure, recovery, residual risk, local-language coverage, and provenance completeness.
+Candidate comparison dimensions include output quality, unsupported additions, loss of context, resource consumption, user effort, rework, handoff failure, recovery, residual risk, local-language coverage, provenance completeness, unnecessary delay, and work safely continued during intervention.
 
 A difference between historical and prospective cases does not by itself prove causation. Changes in tools, participants, skill, task difficulty, or available evidence may explain some or all of the difference.
 
@@ -170,6 +193,9 @@ Before applying any HPM intervention to a live workflow:
 6. Do not block ordinary reversible work without a reason proportionate to the risk.
 7. Record prevention overhead and any new burden created by the control.
 8. Keep the original and HPM-informed process distinguishable for later comparison.
+9. When a step presents a material risk, isolate and modify that step rather than stopping unrelated safe work.
+10. Prefer reversible trials, staged release, fallback paths, and recovery plans where appropriate.
+11. Record both the harm prevented and any harm, delay, or exclusion introduced by the intervention.
 
 ## 11. First practical work package
 
@@ -181,6 +207,8 @@ For each selected historical product/work:
 - map the trace classes in Section 3;
 - classify evidence and HPM presence;
 - identify observable output consequences;
+- identify the exact execution steps that could have changed under an HPM-informed process;
+- record what safe work could have continued while a risky step was corrected;
 - record gaps and limits;
 - do not score or rank the product overall.
 
@@ -193,7 +221,8 @@ The inventory is ready for review when another reviewer can trace each recorded 
 - Which trace classes are genuinely mathematical in the intended framework, and which are operational proxies?
 - How should the study represent the same quantity calculated through two approaches, consistent with the user's working description of Helixon, without presuming a final equation?
 - What evidence would justify saying an HPM-informed step reduced a loss rather than merely moved it elsewhere?
+- What is the least restrictive intervention that addresses a given evidenced or plausible risk while preserving safe production?
 
 ## 13. Current status
 
-This document proposes a retrospective research method. No historical product has yet been fully inventoried under this method. No causal comparison has been performed. No HPM metric, composite score, or new equation is adopted here. The immediate next action is to select and inspect a bounded historical case, preserving the distinction between documented evidence, user report, inference, and unknowns.
+This document proposes a retrospective research method. No historical product has yet been fully inventoried under this method. No causal comparison has been performed. No HPM metric, composite score, or new equation is adopted here. The governing principle is that HPM changes unsafe or harm-insensitive production steps; it does not prescribe stopping production as a whole. The immediate next action is to select and inspect a bounded historical case, preserving the distinction between documented evidence, user report, inference, and unknowns.
