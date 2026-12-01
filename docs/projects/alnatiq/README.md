@@ -4,11 +4,34 @@
 
 Preserve the scientific, educational, methodological, and governance materials for Alnatiq without confusing drafts with approved specifications or archived documentation with an implemented application.
 
+Alnatiq is not limited to pronunciation instruction or speech-production simulation. Its broader research direction includes investigating how acoustic signals are perceived and transformed into linguistic meaning, how meaning is attributed to speakers or represented persons, and how communicated meaning may affect a listener. These are research questions, not assumed causal results.
+
+## Research model under review
+
+**Speech production → Acoustic signal → Perception → Linguistic interpretation → Meaning and attribution → Recipient response and possible effects.**
+
+The pathway is interactive rather than strictly linear: context, expectations, language variety, prior knowledge, and later information may alter interpretation.
+
+Initial learning sound: /b/. This is a project starting point, not evidence that a reference recording, assessment model, or validated learning unit exists.
+
+## Meaning governance
+
+The project links to the cross-project [Meaning Governance Framework v0.1](../../research/MEANING_GOVERNANCE_FRAMEWORK_v0.1.md). The framework records a proposed research direction covering:
+
+- claim-level provenance, not merely file-level source citations;
+- distinctions among original recording, edited media, synthetic speech, transcript, translation, paraphrase, interpretation, and generated continuation;
+- safeguards against unsupported attribution of statements or positions to historical and deceased persons;
+- human–application negotiation, objections, correction, and human acceptance;
+- candidate meaning-level harm dimensions linked to Harm-Prevention Mathematics;
+- representation of local languages and varieties without treating one locality as representative of all Libya.
+
+The working term "Semantic Attribution Fabrication" (التزوير الدلالي بالإسناد) is proposed for research and is not yet a validated taxonomy or legal finding.
+
 ## Scientific model under review
 
 **Functional anatomy → Physiological mechanisms → Speech production → Acoustic signal → Learning and feedback.**
 
-Initial learning sound: /b/. This is a project starting point, not evidence that a reference recording, assessment model, or validated learning unit exists.
+Speech-production anatomy and acoustics remain necessary components, but they do not by themselves establish the meaning understood by a listener or the effect on that listener.
 
 ## Boundaries
 
@@ -17,6 +40,9 @@ Initial learning sound: /b/. This is a project starting point, not evidence that
 - No unsupported accuracy percentages or automated pass/fail judgments.
 - Privacy and local operation remain foundational requirements.
 - Application implementation remains subject to the established owner-approval gates.
+- Do not infer a recipient's belief, emotion, or action merely from exposure to content.
+- Do not present generated historical dialogue as archival testimony or verified private intent.
+- Do not generalize findings from Sabha to all Libya without evidence.
 
 ## Archive contents
 
