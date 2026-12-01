@@ -1,0 +1,678 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rolling-science.example/schemas/meaning-claim-record-v0.1.schema.json",
+  "title": "Rolling Science Meaning Claim Record",
+  "description": "Proposed claim-level provenance record. Draft schema; not yet validated or adopted.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_id",
+    "record_version",
+    "record_status",
+    "claim",
+    "attribution",
+    "provenance",
+    "transformations",
+    "evidence_assessment",
+    "harm_review",
+    "decision"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "record_version": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "record_status": {
+      "enum": [
+        "draft",
+        "under_review",
+        "accepted_with_limits",
+        "rejected",
+        "superseded",
+        "withdrawn"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim_text",
+        "claim_language",
+        "claim_type"
+      ],
+      "properties": {
+        "claim_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "claim_language": {
+          "type": "string",
+          "description": "BCP-47 tag where known; local variety may require a project-specific tag."
+        },
+        "claimed_dialect_or_variety": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "claim_type": {
+          "enum": [
+            "verbatim_quote",
+            "transcript",
+            "translation",
+            "paraphrase",
+            "summary",
+            "interpretation",
+            "inference",
+            "generated_continuation",
+            "fictional_reconstruction",
+            "unknown"
+          ]
+        },
+        "timecode_start_ms": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "timecode_end_ms": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "context_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ambiguities": [
+          {
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "attribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attributed_to",
+        "attribution_status"
+      ],
+      "properties": {
+        "attributed_to": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "represented_person_type": {
+          "enum": [
+            "living_person",
+            "deceased_person",
+            "historical_figure",
+            "organization",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "attribution_status": {
+          "enum": [
+            "verified",
+            "partially_supported",
+            "disputed",
+            "unsupported",
+            "fictional_or_composite",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "endorsement_claimed": {
+          "type": "boolean"
+        },
+        "endorsement_evidence_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_items",
+        "source_completeness"
+      ],
+      "properties": {
+        "source_items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source_id",
+              "source_type",
+              "locator",
+              "access_status"
+            ],
+            "properties": {
+              "source_id": {
+                "type": "string"
+              },
+              "source_type": {
+                "enum": [
+                  "original_audio",
+                  "original_video",
+                  "archive_document",
+                  "published_text",
+                  "transcript",
+                  "dataset_item",
+                  "human_report",
+                  "model_output",
+                  "other"
+                ]
+              },
+              "locator": {
+                "type": "string",
+                "description": "Stable URL, repository path, archive reference, or local controlled identifier."
+              },
+              "access_status": {
+                "enum": [
+                  "inspected",
+                  "metadata_only",
+                  "reported_not_inspected",
+                  "inaccessible",
+                  "unknown"
+                ]
+              },
+              "creator_or_custodian": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "source_date": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "recording_or_publication_context": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "rights_and_consent_status": {
+                "enum": [
+                  "documented_authorized",
+                  "documented_restricted",
+                  "public_domain_claimed_not_verified",
+                  "unknown",
+                  "not_applicable"
+                ]
+              }
+            }
+          }
+        },
+        "source_completeness": {
+          "enum": [
+            "complete_for_this_claim",
+            "partial",
+            "fragmentary",
+            "unknown"
+          ]
+        },
+        "chain_of_custody_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "transformations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "step_id",
+          "operation",
+          "agent_type",
+          "input_refs",
+          "output_ref",
+          "disclosure"
+        ],
+        "properties": {
+          "step_id": {
+            "type": "string"
+          },
+          "operation": {
+            "enum": [
+              "denoise",
+              "edit",
+              "segment",
+              "transcribe",
+              "translate",
+              "transliterate",
+              "summarize",
+              "paraphrase",
+              "interpret",
+              "voice_synthesis",
+              "face_or_avatar_generation",
+              "lip_sync",
+              "contextualize",
+              "other"
+            ]
+          },
+          "agent_type": {
+            "enum": [
+              "human",
+              "application",
+              "human_application_joint",
+              "unknown"
+            ]
+          },
+          "agent_label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "input_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "output_ref": {
+            "type": "string"
+          },
+          "parameters_or_version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "changes_reported": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "disclosure": {
+            "enum": [
+              "visible_to_recipient",
+              "available_on_request",
+              "not_disclosed",
+              "not_applicable",
+              "unknown"
+            ]
+          }
+        }
+      }
+    },
+    "evidence_assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "support_level",
+        "supporting_refs",
+        "contradicting_refs",
+        "reviewer_type",
+        "unresolved_questions"
+      ],
+      "properties": {
+        "support_level": {
+          "enum": [
+            "direct_primary_support",
+            "multiple_independent_supports",
+            "partial_support",
+            "indirect_support",
+            "no_adequate_support",
+            "conflicting_evidence",
+            "not_assessed"
+          ]
+        },
+        "supporting_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "contradicting_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reviewer_type": {
+          "enum": [
+            "self_review",
+            "independent_human_review",
+            "application_assisted_review",
+            "automated_check",
+            "not_reviewed"
+          ]
+        },
+        "reviewer_id_or_role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "uncertainty_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unresolved_questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "harm_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "review_status",
+        "dimensions",
+        "recipient_effect_status"
+      ],
+      "properties": {
+        "review_status": {
+          "enum": [
+            "not_started",
+            "screened",
+            "under_review",
+            "completed_with_limits"
+          ]
+        },
+        "dimensions": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "meaning_loss": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "meaning_distortion": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "attribution_error": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "context_loss": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "meaning_insertion": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "meaning_recovery": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "transformation_note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "evidence_strength_note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "recipient_effect_status": {
+          "enum": [
+            "not_studied",
+            "possible_only",
+            "self_reported",
+            "observed_under_protocol",
+            "causal_effect_not_established",
+            "unknown"
+          ]
+        },
+        "recipient_effect_evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ethics_and_consent_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "negotiation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event_id",
+          "actor_type",
+          "event_type",
+          "statement",
+          "timestamp"
+        ],
+        "properties": {
+          "event_id": {
+            "type": "string"
+          },
+          "actor_type": {
+            "enum": [
+              "human",
+              "application",
+              "reviewer",
+              "owner",
+              "unknown"
+            ]
+          },
+          "actor_role": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "event_type": {
+            "enum": [
+              "proposal",
+              "question",
+              "objection",
+              "correction",
+              "evidence_added",
+              "concession",
+              "unresolved_disagreement",
+              "decision_request"
+            ]
+          },
+          "statement": {
+            "type": "string"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision_status",
+        "decision_authority",
+        "publication_label"
+      ],
+      "properties": {
+        "decision_status": {
+          "enum": [
+            "pending",
+            "accepted",
+            "accepted_with_limits",
+            "rejected",
+            "deferred",
+            "withdrawn"
+          ]
+        },
+        "decision_authority": {
+          "enum": [
+            "authorized_human",
+            "joint_record_no_final_acceptance",
+            "application_recommendation_only",
+            "unknown"
+          ]
+        },
+        "decision_maker_role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "decision_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "decision_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "publication_label": {
+          "enum": [
+            "archival_source",
+            "verified_quote",
+            "supported_paraphrase",
+            "interpretation",
+            "inference",
+            "synthetic_reconstruction",
+            "fictional_example",
+            "unverified_attribution",
+            "do_not_publish"
+          ]
+        },
+        "required_disclosures": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "harm_math_link": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "U": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "L": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "G": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "R": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "T": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "V": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "measurement_units_and_method": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "not_measured_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}
