@@ -24,7 +24,12 @@ Keep primary source material distinct from secondary summaries and our own inter
 
 ## Current contents
 
-- [Meaning Governance Framework v0.1](MEANING_GOVERNANCE_FRAMEWORK_v0.1.md) — working framework for sound-to-meaning transformation, attribution integrity, human–application negotiation, harm-prevention mathematics, recipient effects, and local-language representation. Proposed, not yet validated or approved as a technical specification.
+- [Meaning Governance Framework v0.1](MEANING_GOVERNANCE_FRAMEWORK_v0.1.md) — working framework for sound-to-meaning transformation, attribution integrity, human–application negotiation, harm-prevention mathematics, recipient effects, and local-language representation.
+- [Meaning Transformation Test Plan v0.1](MEANING_TRANSFORMATION_TEST_PLAN_v0.1.md) — proposed, non-deceptive test protocol for transformations such as transcription, translation, paraphrase, context removal, and attribution.
+- [Meaning Claim Record schema and data dictionary](../schemas/README.md) — proposed claim-level provenance structure and fictional example.
+
+All three are working drafts. None is a validated theory, approved production standard, or authorization to collect participant data.
+
 - Alnatiq review drafts are stored under [Projects / Alnatiq](../projects/alnatiq/README.md).
 
 A reusable [evidence record template](../templates/EVIDENCE_RECORD_TEMPLATE.md) is available.
