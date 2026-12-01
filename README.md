@@ -21,8 +21,10 @@ Its purpose is not to force every subject into one theory or one score. It is to
 ## Repository map
 
 - [Documentation hub](docs/README.md) — how the knowledge base is organized.
-- [Research archive](docs/research/README.md) — research records, evidence, and review work.
-- [Meaning Governance Framework v0.1](docs/research/MEANING_GOVERNANCE_FRAMEWORK_v0.1.md) — working research framework for sound-to-meaning pathways, claim-level provenance, attribution, human–application negotiation, harm-prevention mathematics, and local-language representation.
+- [Research archive](docs/research/README.md) — research records, evidence reviews, and test protocols.
+- [Meaning Governance Framework v0.1](docs/research/MEANING_GOVERNANCE_FRAMEWORK_v0.1.md) — working framework for sound-to-meaning pathways, claim-level provenance, attribution, human–application negotiation, harm-prevention mathematics, and local-language representation.
+- [Meaning Transformation Test Plan v0.1](docs/research/MEANING_TRANSFORMATION_TEST_PLAN_v0.1.md) — proposed non-deceptive corpus and protocol for examining loss, distortion, insertion, context, and attribution across transformations.
+- [Meaning Claim Record schema](docs/schemas/README.md) — proposed claim-level provenance data model and fictional example.
 - [Projects](docs/projects/README.md) — project-specific material, including Alnatiq and the proposed RS-L local research environment.
 - [Methodology](docs/methodology/README.md) — provenance, measurement, uncertainty, and reproducibility.
 - [Mathematical research](docs/mathematics/README.md) — a working area for studying gain, loss, damage, and دفعية / دفع الضرر without premature formalization.
@@ -32,7 +34,7 @@ Its purpose is not to force every subject into one theory or one score. It is to
 
 ## Current research directions
 
-Rolling Science may host multiple independent but linkable research directions. Alnatiq (الناطق) is one current educational and research project connecting speech production with acoustic signals, language, meaning formation, and learning. The broader research direction includes the governance of meaning attribution and its possible effects on recipients. See [the Alnatiq project area](docs/projects/alnatiq/README.md) and the [Meaning Governance Framework](docs/research/MEANING_GOVERNANCE_FRAMEWORK_v0.1.md).
+Rolling Science may host multiple independent but linkable research directions. Alnatiq (الناطق) is one current educational and research project connecting speech production with acoustic signals, language, meaning formation, and learning. The broader research direction includes the governance of meaning attribution and its possible effects on recipients. See [the Alnatiq project area](docs/projects/alnatiq/README.md), the [Meaning Governance Framework](docs/research/MEANING_GOVERNANCE_FRAMEWORK_v0.1.md), and the [test plan](docs/research/MEANING_TRANSFORMATION_TEST_PLAN_v0.1.md).
 
 ## Visitor access and introspection
 
