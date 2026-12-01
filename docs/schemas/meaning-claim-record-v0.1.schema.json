@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://rolling-science.example/schemas/meaning-claim-record-v0.1.schema.json",
+  "$id": "urn:rolling-science:schema:meaning-claim-record:0.1",
   "title": "Rolling Science Meaning Claim Record",
   "description": "Proposed claim-level provenance record. Draft schema; not yet validated or adopted.",
   "type": "object",
