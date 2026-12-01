@@ -16,11 +16,13 @@ Its purpose is not to force every subject into one theory or one score. It is to
 - Preserve traceability of knowledge, decisions, transformations, and changes.
 - Prefer practical, testable contributions over unsupported general claims.
 - Support adaptation, localization, and independent development across environments.
+- Govern not only the production of outputs, but also the transformation, attribution, and reception of meaning.
 
 ## Repository map
 
 - [Documentation hub](docs/README.md) — how the knowledge base is organized.
 - [Research archive](docs/research/README.md) — research records, evidence, and review work.
+- [Meaning Governance Framework v0.1](docs/research/MEANING_GOVERNANCE_FRAMEWORK_v0.1.md) — working research framework for sound-to-meaning pathways, claim-level provenance, attribution, human–application negotiation, harm-prevention mathematics, and local-language representation.
 - [Projects](docs/projects/README.md) — project-specific material, including Alnatiq and the proposed RS-L local research environment.
 - [Methodology](docs/methodology/README.md) — provenance, measurement, uncertainty, and reproducibility.
 - [Mathematical research](docs/mathematics/README.md) — a working area for studying gain, loss, damage, and دفعية / دفع الضرر without premature formalization.
@@ -30,7 +32,7 @@ Its purpose is not to force every subject into one theory or one score. It is to
 
 ## Current research directions
 
-Rolling Science may host multiple independent but linkable research directions. Alnatiq (الناطق) is one current educational project connecting functional anatomy and physiology of speech production with acoustic signals and learning. Its status and boundaries are documented in [the Alnatiq project area](docs/projects/alnatiq/README.md).
+Rolling Science may host multiple independent but linkable research directions. Alnatiq (الناطق) is one current educational and research project connecting speech production with acoustic signals, language, meaning formation, and learning. The broader research direction includes the governance of meaning attribution and its possible effects on recipients. See [the Alnatiq project area](docs/projects/alnatiq/README.md) and the [Meaning Governance Framework](docs/research/MEANING_GOVERNANCE_FRAMEWORK_v0.1.md).
 
 ## Visitor access and introspection
 
