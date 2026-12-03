@@ -11,7 +11,19 @@ This directory defines how a participating application or human reviewer can ide
 2. Read [ACCESS_PROTOCOL.md](ACCESS_PROTOCOL.md) before reporting access success.
 3. Read [OVIP](ovip/README.md) for the proposed open visit and introspection data contract.
 4. Use [READER_PACK_MANIFEST.template.json](READER_PACK_MANIFEST.template.json) when preparing an offline package.
-5. Record the exact source commit and per-file status in the session record defined by the AIC protocol.
+5. Read [the multi-recipient design test](reader-pack/RS-ACCESS-DESIGN-TEST-001.md) for the proposed one-index / recipient-specific-manifest experiment.
+6. Record the exact source commit and per-file status in the session record defined by the AIC protocol.
+
+## Index and delivery artifacts
+
+Keep these concepts distinct:
+
+- **Canonical source:** the original file at its authoritative repository path and pinned commit.
+- **Index / source manifest:** metadata and stable references to canonical sources; it does not duplicate source text.
+- **Recipient delivery manifest:** a derived, purpose- and recipient-scoped selection with inclusion/exclusion reasons and use restrictions.
+- **Reader Pack archive:** an optional derived offline copy. It is not a canonical source and must carry exact provenance and integrity metadata.
+
+The proposed multi-recipient design test defaults to `LINK_ONLY`. A future `BUNDLED_COPY` mode would require explicit authorization and must not be confused with the index itself.
 
 ## Supported access modes
 
@@ -42,4 +54,4 @@ A package without a source commit or file checksums may be used for exploratory 
 
 ## Status
 
-The read-only access protocol and OVIP materials are proposed drafts. They are not yet an owner-approved operational release. OVIP documentation does not mean a visitor portal or report-intake service has been deployed.
+The read-only access protocol and OVIP materials are proposed drafts. The multi-recipient design test is proposed and not executed. They are not yet an owner-approved operational release. OVIP documentation does not mean a visitor portal or report-intake service has been deployed.
