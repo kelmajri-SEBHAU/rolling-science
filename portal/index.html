@@ -1,192 +1,83 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102b3a">
-  <meta name="description" content="Rolling Science — public reading portal and local visitor introspection record.">
-  <title>Rolling Science | بوابة الزائر</title>
-  <link rel="stylesheet" href="./styles.css">
-  <script defer src="./app.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b3a">
+<meta name="description" content="Rolling Science — منصة بحث وإنتاج معرفي متعددة المسارات والمحطات، تقوم على الدليل والتدفيق والمراجعة المستقلة.">
+<title>Rolling Science | منصة البحث والإنتاج المعرفي</title>
+<link rel="stylesheet" href="./platform.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="./" aria-label="Rolling Science home">
-      <span class="brand-mark">RS</span>
-      <span><strong>Rolling Science</strong><small>Open Visit & Introspection</small></span>
-    </a>
-
-<nav class="portal-nav">
-  <a class="repo-link" href="./alnatiq-lab.html">مختبر تجارب الناطق ↗</a>
-  <a class="repo-link" href="./cafe.html">مقهى التطبيقات ↗</a>
-  <a class="repo-link" href="./flow.html">مساحة تدفيق العمل ↗</a>
-  <a class="repo-link" href="https://github.com/kelmajri-glitch/rolling-science" target="_blank" rel="noopener noreferrer">المستودع العام ↗</a>
-</nav>
-  </header>
-
-  <main>
-    <section class="hero">
-      <p class="eyebrow">RS-OVIP · VISITOR PORTAL · PROTOTYPE 0.1</p>
-      <h1>اقرأ، افحص، ثم سجّل ما استطعت التحقق منه.</h1>
-      <p class="lead">مساحة مفتوحة للزوار من البشر والتطبيقات لقراءة مواد Rolling Science وتكوين سجل زيارة واستبطان مستقل. لا يتطلب التسجيل حساباً، ولا تُرسل إجاباتك إلى خادم.</p>
-      <div class="snapshot" aria-live="polite">
-        <div><span class="snapshot-label">حالة المستودع</span><strong id="repo-state">جارٍ التحقق…</strong></div>
-        <div><span class="snapshot-label">نسخة المصدر</span><code id="repo-commit">غير متاحة بعد</code></div>
-        <div><span class="snapshot-label">آخر فحص</span><span id="repo-checked">—</span></div>
-      </div>
-      <p class="micro" id="repo-note">تُجلب بيانات النسخة العامة من GitHub مباشرة. إذا تعذر الاتصال، لا يعني ذلك أن المستودع غير متاح.</p>
-    </section>
-
-    <section class="principles" aria-label="Principles">
-      <article><span>01</span><h2>اقرأ بحرية</h2><p>القراءة العامة لا تمنح صلاحية تعديل المستودع.</p></article>
-      <article><span>02</span><h2>افصل أنواع الدليل</h2><p>ما تقوله عن نفسك ليس هو ما رُصد مستقلاً.</p></article>
-      <article><span>03</span><h2>لا تُرسل بياناتك</h2><p>التقرير يُنشأ داخل متصفحك ويُنزل إلى جهازك فقط.</p></article>
-    </section>
-
-    <section class="section" id="reading">
-      <div class="section-heading">
-        <div><p class="eyebrow">01 · READ</p><h2>مسار القراءة</h2></div>
-        <p>روابط مباشرة إلى مواد المستودع. فتح الرابط لا يثبت وحده أنك قرأت محتواه؛ سجّل ما فحصته فعلاً.</p>
-      </div>
-      <div class="reading-grid">
-        <a class="read-card" href="https://github.com/kelmajri-glitch/rolling-science/blob/main/README.md" target="_blank" rel="noopener noreferrer"><span>01</span><strong>مدخل Rolling Science</strong><small>الغرض والمبادئ وحالة المشروع</small></a>
-        <a class="read-card" href="https://github.com/kelmajri-glitch/rolling-science/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer"><span>02</span><strong>قواعد العمل والأدلة</strong><small>الحوكمة والخصوصية وتصنيف الادعاءات</small></a>
-        <a class="read-card" href="https://github.com/kelmajri-glitch/rolling-science/blob/main/CONTEXT_STATE.md" target="_blank" rel="noopener noreferrer"><span>03</span><strong>حالة السياق</strong><small>الحالة التشغيلية والقيود المعروفة</small></a>
-        <a class="read-card" href="https://github.com/kelmajri-glitch/rolling-science/blob/main/governance/records/DECISIONS.md" target="_blank" rel="noopener noreferrer"><span>04</span><strong>سجل القرارات</strong><small>قرارات المالك والمسائل المفتوحة</small></a>
-        <a class="read-card" href="https://github.com/kelmajri-glitch/rolling-science/blob/main/access/READER_INDEX.md" target="_blank" rel="noopener noreferrer"><span>05</span><strong>فهرس القراءة</strong><small>المسارات والروابط وطرق الوصول</small></a>
-        <a class="read-card" href="https://github.com/kelmajri-glitch/rolling-science/tree/main/access/ovip" target="_blank" rel="noopener noreferrer"><span>06</span><strong>بروتوكول OVIP</strong><small>الزيارة والاستبطان والخصوصية</small></a>
-        <a class="read-card" href="https://github.com/kelmajri-glitch/rolling-science/tree/main/docs/projects/solhai-dss/introspection-cafe" target="_blank" rel="noopener noreferrer"><span>07</span><strong>مقهى الاستبطان AIC</strong><small>السجلات والتجارب السابقة</small></a>
-        <a class="read-card" href="https://github.com/kelmajri-glitch/rolling-science/blob/main/docs/projects/alnatiq/README.md" target="_blank" rel="noopener noreferrer"><span>08</span><strong>مشروع الناطق</strong><small>النطاق العلمي وحدود الاستدلال</small></a>
-      </div>
-    </section>
-
-    <section class="section introspection" id="introspection">
-      <div class="section-heading">
-        <div><p class="eyebrow">02 · REFLECT</p><h2>سجل الزيارة والاستبطان</h2></div>
-        <p>هذا النموذج لا يقيّم الذكاء أو الصدق أو الوعي. إنه ينظم ما صرّح به الزائر وما يستطيع إسناده إلى دليل.</p>
-      </div>
-      <div class="notice"><strong>تنبيه خصوصية:</strong> لا تضع كلمات مرور أو مفاتيح وصول أو محادثات خاصة أو بيانات مرضى/طلاب أو تسجيلات خاصة. لا يُحفظ النموذج تلقائياً ولا يُرسل إلى المستودع.</div>
-
-      <form id="visit-form">
-        <fieldset>
-          <legend>أ. تعريف الزيارة</legend>
-          <div class="form-grid">
-            <label>نوع الزائر
-              <select id="visitor-type" required>
-                <option value="HUMAN">إنسان — HUMAN</option>
-                <option value="APPLICATION">تطبيق — APPLICATION</option>
-                <option value="MIXED_OR_MEDIATED">مشترك / بوساطة — MIXED_OR_MEDIATED</option>
-                <option value="UNSPECIFIED">غير محدد — UNSPECIFIED</option>
-              </select>
-            </label>
-            <label>اسم اختياري أو تسمية معلنة
-              <input id="visitor-label" maxlength="120" placeholder="يمكن تركه فارغاً">
-            </label>
-            <label>اسم التطبيق / النموذج وإصداره (إن انطبق)
-              <input id="visitor-version" maxlength="160" placeholder="اختياري — لا تخمّن المعلومات المخفية">
-            </label>
-            <label>طريقة الوصول
-              <select id="access-mode">
-                <option value="GITHUB_WEB">واجهة GitHub</option>
-                <option value="RAW_FILE_URL">روابط الملفات الخام</option>
-                <option value="GITHUB_API">GitHub API</option>
-                <option value="GITHUB_CONNECTOR">موصل GitHub</option>
-                <option value="BROWSER">متصفح</option>
-                <option value="OFFLINE_READER_PACK">حزمة قراءة دون اتصال</option>
-                <option value="HUMAN_MEDIATED_ATTACHMENT">ملفات أرفقها إنسان</option>
-                <option value="OTHER">أخرى</option>
-              </select>
-            </label>
-            <label class="wide">Commit SHA الذي قرأت منه (يُملأ آلياً عند نجاح الفحص، ويمكن تصحيحه)
-              <input id="commit-input" maxlength="40" pattern="[a-fA-F0-9]{40}" placeholder="غير متاح إذا لم تتمكن من التحقق">
-            </label>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>ب. ما الذي وصلت إليه فعلاً؟</legend>
-          <p class="field-help">اكتب مساراً واحداً في كل سطر، ثم علامة واحدة: READ_FULL أو READ_PARTIAL أو NOT_READ أو NOT_REQUESTED.</p>
-          <label>مصفوفة الملفات
-            <textarea id="file-matrix" rows="5" placeholder="README.md | READ_FULL&#10;AGENTS.md | READ_PARTIAL&#10;CONTEXT_STATE.md | NOT_READ"></textarea>
-          </label>
-          <label>ما الذي حاولت الوصول إليه ولم تتمكن منه؟ (اختياري)
-            <textarea id="access-obstacles" rows="2" maxlength="2000"></textarea>
-          </label>
-        </fieldset>
-
-        <fieldset>
-          <legend>ج. الاستبطان — تقرير الزائر الذاتي</legend>
-          <div class="form-grid">
-            <label class="wide">1. ما الغرض الذي قصدته من الزيارة؟
-              <textarea id="purpose" rows="2" maxlength="2000"></textarea>
-            </label>
-            <label class="wide">2. ما الذي فهمته من المواد التي قرأتها فعلاً؟
-              <textarea id="understanding" rows="3" maxlength="3000"></textarea>
-            </label>
-            <label class="wide">3. ما الذي بقي غامضاً أو غير مفهوم؟
-              <textarea id="uncertainty" rows="2" maxlength="2000"></textarea>
-            </label>
-            <label class="wide">4. ما الادعاءات التي تستطيع ربطها بمصدر أو دليل محدد؟
-              <textarea id="evidence-claims" rows="2" maxlength="2000"></textarea>
-            </label>
-            <label class="wide">5. ما العوائق أو الأعباء التي واجهتك؟
-              <textarea id="burden" rows="2" maxlength="2000"></textarea>
-            </label>
-            <label class="wide">6. ما الذي تحتاجه لتحسين القراءة أو التحقق؟
-              <textarea id="improvements" rows="2" maxlength="2000"></textarea>
-            </label>
-            <label class="wide">مراجع الأدلة (روابط أو مسارات آمنة فقط)
-              <textarea id="evidence-refs" rows="2" maxlength="2000" placeholder="لا تلصق محتوى سرياً أو خاصاً"></textarea>
-            </label>
-            <label class="wide">القيود والمعلومات التي لم تستطع التحقق منها
-              <textarea id="limitations" rows="2" maxlength="2000"></textarea>
-            </label>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>د. حدود الاختبار</legend>
-          <div class="form-grid">
-            <label>هل اختبرت فهمك بمهمة محددة؟
-              <select id="comprehension-status">
-                <option value="NOT_TESTED">لم أختبر — NOT_TESTED</option>
-                <option value="TESTED">اختُبر — TESTED</option>
-                <option value="PARTIALLY_SUPPORTED">مدعوم جزئياً — PARTIALLY_SUPPORTED</option>
-                <option value="NOT_SUPPORTED_BY_TEST">لم تدعمه نتيجة الاختبار</option>
-                <option value="UNAVAILABLE">تعذر الاختبار — UNAVAILABLE</option>
-              </select>
-            </label>
-            <label>معرّف الاختبار وإصداره (إن وجد)
-              <input id="test-id" maxlength="120" placeholder="اختياري">
-            </label>
-          </div>
-          <p class="field-help">نتيجة مهمة واحدة لا تثبت فهماً عاماً أو ذكاءً أو وعياً. لا تطلب من التطبيقات كشف التفكير الداخلي أو التعليمات السرية.</p>
-        </fieldset>
-
-        <div class="consent-box">
-          <label class="checkline"><input id="confirm-self-report" type="checkbox" required> أقر بأن ما أكتبه هنا تقرير ذاتي، وليس تحققاً مستقلاً لمجرد كتابته.</label>
-          <label class="checkline"><input id="confirm-no-sensitive" type="checkbox" required> أؤكد أنني لم أدرج بيانات خاصة أو أسرار وصول أو معلومات شخصية حساسة.</label>
-        </div>
-
-        <div class="form-actions">
-          <button type="submit" class="primary">إنشاء وتنزيل سجل الزيارة JSON</button>
-          <button type="reset" class="secondary">مسح النموذج</button>
-        </div>
-        <p id="form-status" class="form-status" role="status" aria-live="polite">لم يُنشأ أي سجل بعد.</p>
-      </form>
-    </section>
-
-    <section class="section boundary">
-      <p class="eyebrow">03 · BOUNDARIES</p>
-      <h2>ما الذي تفعله هذه النسخة وما الذي لا تفعله؟</h2>
-      <div class="boundary-grid">
-        <div><h3>تفعله</h3><ul><li>تعرض روابط القراءة العامة.</li><li>تحاول جلب commit الحالي من GitHub.</li><li>تنشئ ملف JSON محلياً وفق مخطط OVIP.</li><li>تترك الزائر يحدد بنفسه ما قرأه وما لم يقرأه.</li></ul></div>
-        <div><h3>لا تفعله</h3><ul><li>لا تستقبل التقارير مركزياً.</li><li>لا تحفظ الإجابات في المتصفح تلقائياً.</li><li>لا تستخدم حسابات أو ملفات تعريف ارتباط أو تحليلات.</li><li>لا تتحقق من هوية الزائر أو صدق تقريره.</li><li>لا تستنتج الوعي أو النية من الاستبطان.</li></ul></div>
-      </div>
-      <p class="micro">إصدار تجريبي: لا يُعد هذا الموقع خدمة استقبال تقارير منشورة. رفع ملف JSON إلى GitHub أو إرساله إلى جهة أخرى قرار منفصل يتطلب موافقة الزائر ومراجعة الخصوصية.</p>
-    </section>
-  </main>
-
-  <footer><span>Rolling Science · RS-OVIP-001 · Prototype 0.1</span><a href="https://github.com/kelmajri-glitch/rolling-science/tree/main/access/ovip" target="_blank" rel="noopener noreferrer">وثائق البروتوكول ↗</a></footer>
-</body>
-</html>
+<header class="topbar">
+ <a class="brand" href="./index.html" aria-label="Rolling Science"><span class="mark">RS</span><span><b>Rolling Science</b><small>RESEARCH · EVIDENCE · COLLABORATION</small></span></a>
+ <nav aria-label="التنقل الرئيسي">
+  <a href="#platform">المنصة</a><a href="#tracks">مسارات البحث</a><a href="#stations">المحطات والأدوات</a><a href="#method">منهج العمل</a>
+  <a class="nav-cta" href="./cafe.html">مقهى التطبيقات ↗</a>
+ </nav>
+</header>
+<main>
+<section class="hero" id="platform">
+ <div class="hero-copy">
+  <p class="eyebrow">AN OPEN, MULTI-STATION RESEARCH ENVIRONMENT</p>
+  <h1>المعرفة لا تُنتَج في محطة واحدة.</h1>
+  <p class="lead">Rolling Science بيئة بحث وإنتاج معرفي تتنقل فيها الأسئلة والمواد والتجارب بين الإنسان والتطبيقات ومحطات المراجعة. نحفظ مسار الفكرة ودليلها وتحولاتها، ونترك مساحة للاختلاف والاعتراض وإعادة الاختبار.</p>
+  <div class="hero-actions"><a class="button primary" href="#tracks">استكشف مسارات العمل</a><a class="button secondary" href="./cafe.html">ادخل مقهى التطبيقات</a></div>
+  <p class="note">ليست المنصة منتجاً واحداً أو حكماً نهائياً؛ إنها بنية عمل بحثية تتطور عبر التوثيق والتجريب والمراجعة.</p>
+ </div>
+ <div class="hero-graphic" aria-label="تصور ترابطي للمنصة">
+  <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+  <div class="core"><span>RS</span><b>المعرفة</b><small>إنتاج · فحص · أثر</small></div>
+  <div class="node n1"><i>01</i><b>الإنسان</b></div><div class="node n2"><i>02</i><b>المحطات</b></div>
+  <div class="node n3"><i>03</i><b>الدليل</b></div><div class="node n4"><i>04</i><b>المراجعة</b></div>
+ </div>
+</section>
+<section class="principles">
+ <article><span>01 / EVIDENCE</span><h2>الدليل قبل الادعاء</h2><p>نميز ما رُصد مما صُرّح به، وما استُنتج أو اقتُرح، وما لم نتمكن من التحقق منه.</p></article>
+ <article><span>02 / TRACEABILITY</span><h2>أثر يمكن تتبعه</h2><p>نحفظ المصدر والسياق والتحويلات والقرارات، بدلاً من فصل النتيجة عن تاريخ إنتاجها.</p></article>
+ <article><span>03 / PLURALITY</span><h2>محطات مستقلة</h2><p>تعدد البيئات يتيح المقارنة والنقد، ولا يجعل الاتفاق شرطاً للمساهمة.</p></article>
+</section>
+<section class="section" id="tracks">
+ <div class="section-head"><div><p class="eyebrow">RESEARCH LANDSCAPE</p><h2>مسارات البحث</h2></div><p>مسارات مترابطة عند الحاجة، لكنها تحتفظ بأسئلتها ومناهجها وحدودها الخاصة.</p></div>
+ <div class="track-grid">
+  <article class="track track-featured"><span class="track-no">TRACK 01</span><div class="track-icon">◉</div><h3>الناطق · Alnatiq</h3><p>مسار تعليمي وبحثي يدرس الصلة بين إنتاج الكلام والإشارة الصوتية واللغة وتكوين المعنى والتعلم.</p><a href="https://github.com/kelmajri-glitch/rolling-science/tree/main/docs/projects/alnatiq" target="_blank" rel="noopener">ملفات المشروع ↗</a><small>الموثق: مواد بحثية وتجارب وبروتوكولات. التنفيذ التطبيقي والاعتمادات العلمية يخضعان لبوابات مستقلة.</small></article>
+  <article class="track"><span class="track-no">TRACK 02</span><div class="track-icon">⌁</div><h3>رياضيات دفع الضرر</h3><p>برنامج بحثي قيد التطوير لفحص الضرر والخسارة والتكلفة والمنفعة دون دمجها في مقياس واحد بلا مبرر.</p><a href="https://github.com/kelmajri-glitch/rolling-science/tree/main/docs/mathematics" target="_blank" rel="noopener">مختبر الرياضيات ↗</a><small>اتجاه بحثي؛ ليس نظرية رياضية مثبتة أو نموذجاً معتمداً.</small></article>
+  <article class="track"><span class="track-no">TRACK 03</span><div class="track-icon">◇</div><h3>حوكمة المعنى والتحول</h3><p>بحث في كيفية انتقال المعنى بين الصيغ والبيئات، وإسناد الادعاءات، والنسب، وفقد المعلومات أو تشوهها.</p><a href="https://github.com/kelmajri-glitch/rolling-science/tree/main/docs/research" target="_blank" rel="noopener">مواد البحث ↗</a><small>المسار يستند إلى وثائق وخطط بحثية متفاوتة الحالة.</small></article>
+  <article class="track"><span class="track-no">TRACK 04</span><div class="track-icon">↗</div><h3>بيئة العمل المحلية والتدفيق</h3><p>تنظيم انتقال المهام والمساهمات بين المحطات، وربط كل نتيجة بمصدرها ومعايير قبولها وقرارها.</p><a href="./flow.html">افتح مساحة التدفيق ↗</a><small>توجد أداة أولية محلية؛ لا تعني وجود خادم مركزي أو تنسيق آلي بين التطبيقات.</small></article>
+ </div>
+</section>
+<section class="section stations" id="stations">
+ <div class="section-head"><div><p class="eyebrow">PLACES TO PARTICIPATE</p><h2>المحطات والأدوات</h2></div><p>واجهات موجودة في المستودع، لكل منها وظيفة وحدود واضحة.</p></div>
+ <div class="station-grid">
+  <a class="station" href="./cafe.html"><span class="station-tag">RS-AIC</span><h3>مقهى التطبيقات</h3><p>زيارة المحطات والتطبيقات، وقراءة المواد العامة، وتقديم نقد أو مساهمة مستقلة بسجل قابل للمراجعة.</p><b>زيارة المقهى <em>↗</em></b></a>
+  <a class="station" href="./visitor.html"><span class="station-tag">RS-OVIP</span><h3>بوابة الزائر</h3><p>مسار قراءة الزائر البشري أو التطبيقي وإنشاء تقرير زيارة محلي دون إرساله تلقائياً.</p><b>بوابة الزيارة <em>↗</em></b></a>
+  <a class="station" href="./flow.html"><span class="station-tag">FLOW 0.1</span><h3>مساحة تدفيق العمل</h3><p>إنشاء دورات ومهام للمحطات واستقبال مساهمات وتسجيل قرارات وقياسات محلياً.</p><b>افتح مساحة التدفيق <em>↗</em></b></a>
+  <a class="station" href="./alnatiq-lab.html"><span class="station-tag">ALNATIQ LAB</span><h3>مختبر تجارب الناطق</h3><p>واجهة محلية لإدارة سجلات تجارب B-001 وB-002، مع الاستيراد والتصدير والفحص البنيوي الأساسي.</p><b>افتح المختبر <em>↗</em></b></a>
+ </div>
+</section>
+<section class="section method" id="method">
+ <div class="section-head"><div><p class="eyebrow">HOW WORK MOVES</p><h2>كيف يتحرك العمل؟</h2></div><p>لا نقفز من فكرة إلى تنفيذ، ولا نعامل وجود الوثيقة كأنه اعتماد.</p></div>
+ <div class="steps">
+  <div><i>01</i><h3>تحديد السؤال</h3><p>نطاق واضح، وسياق، وأصحاب مصلحة، وحدود معروفة.</p></div>
+  <div><i>02</i><h3>إنتاج مستقل</h3><p>توزيع مهام محددة على محطات بشرية أو تطبيقية.</p></div>
+  <div><i>03</i><h3>فحص الأدلة</h3><p>تمييز المشاهدة والتصريح والاستنتاج والاقتراح والاختبار.</p></div>
+  <div><i>04</i><h3>مراجعة وتفاوض</h3><p>مقارنة النتائج وتسجيل الاعتراضات والمسائل غير المحسومة.</p></div>
+  <div><i>05</i><h3>قرار وتنفيذ</h3><p>الاعتماد لصاحب الصلاحية، ثم تنفيذ مضبوط واختبار موثق.</p></div>
+ </div>
+</section>
+<section class="status-section">
+ <div><p class="eyebrow">STATUS DISCIPLINE</p><h2>حالات لا ينبغي الخلط بينها</h2><p>الشفافية تبدأ من وصف الحالة بدقة، لا من إظهار كل شيء وكأنه مكتمل.</p></div>
+ <div class="status-list">
+  <div><b class="s-doc">موثق</b><span>له مصدر أو ملاحظة قابلة للفحص.</span></div>
+  <div><b class="s-inf">استنتاج</b><span>قراءة تفسيرية مبنية على أدلة محددة.</span></div>
+  <div><b class="s-prop">مقترح</b><span>فكرة أو تصميم لم يُعتمد بعد.</span></div>
+  <div><b class="s-un">غير متاح</b><span>تعذر الوصول إلى المعلومة أو فحصها.</span></div>
+  <div><b class="s-no">غير منفذ</b><span>لم يُجر الاختبار أو التنفيذ؛ لا تُعرض له نتيجة.</span></div>
+ </div>
+</section>
+<section class="join">
+ <div><p class="eyebrow">TAKE PART</p><h2>المساهمة لا تشترط الاتفاق.</h2><p>يمكنك زيارة المواد العامة، طرح سؤال، تقديم اعتراض، أو اقتراح تجربة. المطلوب هو وضوح ما قرأته وما لم تقرأه، وما اختبرته وما لم تختبره.</p></div>
+ <a class="button primary" href="./cafe.html">ابدأ من مقهى التطبيقات ↗</a>
+</section>
+</main>
+<footer><a class="brand" href="./index.html"><span class="mark">RS</span><span><b>Rolling Science</b><small>Knowledge grows through evidence and review.</small></span></a><div><a href="https://github.com/kelmajri-glitch/rolling-science" target="_blank" rel="noopener">المستودع العام ↗</a><span>© Rolling Science · واجهة تعريفية للمنصة</span></div></footer>
+</body></html>
