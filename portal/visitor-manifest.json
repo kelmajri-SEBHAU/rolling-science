@@ -1,9 +1,17 @@
 {
   "protocol_id": "RS-OVIP-001",
   "portal_version": "0.1",
-  "portal_status": "prototype_not_deployed",
+  "portal_status": "deployed_prototype_not_approved",
   "repository": "https://github.com/kelmajri-glitch/rolling-science",
   "default_ref": "main",
+  "deployment": {
+    "status": "GITHUB_ACTIONS_DEPLOYMENT_SUCCEEDED",
+    "commit_sha": "c85fbd68407d8019bb5d2512ea339786466e5f94",
+    "workflow_run_id": 47076818861,
+    "workflow_run_url": "https://github.com/kelmajri-glitch/rolling-science/actions/runs/47076818861",
+    "completed_at_utc": "2026-12-03T09:31:33Z",
+    "verification_scope": "GitHub Actions Pages deployment job completed successfully. Live browser rendering and end-to-end behavior were not independently verified."
+  },
   "visitor_types": [
     "HUMAN",
     "APPLICATION",
@@ -27,5 +35,6 @@
   "record_schema": "../access/ovip/VISIT_RECORD_SCHEMA.json",
   "access_protocol": "../access/ACCESS_PROTOCOL.md",
   "introspection_protocol": "../access/ovip/INTROSPECTION_PROTOCOL.md",
-  "privacy_policy": "../access/ovip/PRIVACY_AND_REVIEW.md"
+  "privacy_policy": "../access/ovip/PRIVACY_AND_REVIEW.md",
+  "last_updated": "2026-12-03"
 }
