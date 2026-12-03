@@ -24,4 +24,4 @@ jobs:
       - name: Check research page JavaScript syntax
         run: node --check portal/research-pages.js
       - name: Run research page structure tests
-        run: python -m unittest tests.test_research_pages -v
+        run: python -m unittest discover -s tests -p 'test_research_pages.py' -v
