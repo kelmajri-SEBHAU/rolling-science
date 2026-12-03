@@ -5,12 +5,25 @@
   "repository": "https://github.com/kelmajri-glitch/rolling-science",
   "default_ref": "main",
   "deployment": {
-    "status": "GITHUB_ACTIONS_DEPLOYMENT_SUCCEEDED",
-    "commit_sha": "c85fbd68407d8019bb5d2512ea339786466e5f94",
-    "workflow_run_id": 47076818861,
-    "workflow_run_url": "https://github.com/kelmajri-glitch/rolling-science/actions/runs/47076818861",
-    "completed_at_utc": "2026-12-03T09:31:33Z",
-    "verification_scope": "GitHub Actions Pages deployment job completed successfully. Live browser rendering and end-to-end behavior were not independently verified."
+    "status": "LATEST_ATTEMPT_FAILED_PREVIOUS_REVISION_LAST_CONFIRMED_DEPLOYED",
+    "latest_attempt": {
+      "status": "GITHUB_ACTIONS_DEPLOYMENT_FAILED",
+      "commit_sha": "9cad9985b45e7e7234e8dc54bcfab603f1313415",
+      "workflow_run_id": 47078239307,
+      "workflow_run_url": "https://github.com/kelmajri-glitch/rolling-science/actions/runs/47078239307",
+      "completed_at_utc": "2026-12-03T09:40:03Z",
+      "failed_step": "Deploy to GitHub Pages",
+      "observed_detail": "The Pages artifact upload step succeeded and reported artifact github-pages (artifact ID 15703684213). The subsequent deploy-pages step reported that it found zero artifacts named github-pages for this workflow run. The cause is not established."
+    },
+    "last_successful": {
+      "status": "GITHUB_ACTIONS_DEPLOYMENT_SUCCEEDED",
+      "commit_sha": "c85fbd68407d8019bb5d2512ea339786466e5f94",
+      "workflow_run_id": 47076818861,
+      "workflow_run_url": "https://github.com/kelmajri-glitch/rolling-science/actions/runs/47076818861",
+      "completed_at_utc": "2026-12-03T09:31:33Z"
+    },
+    "live_revision_status": "UNVERIFIED",
+    "verification_scope": "GitHub Actions metadata and job logs were inspected. The last confirmed successful deployment is the earlier commit. The current main revision deployment failed. The exact revision currently served by the public Pages URL was not independently checked in a browser."
   },
   "visitor_types": [
     "HUMAN",
