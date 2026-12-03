@@ -18,6 +18,25 @@
 - `alnatiq-lab.html` / `alnatiq-lab.js` / `alnatiq-lab.css` — local experiment-record interface for B-001/B-002.
 - `AI_VISITOR_PILOT.md` — pilot scope, evidence rules, safeguards, and acceptance criteria.
 
+
+- `alnatiq-research.html`, `harm-research.html`, `meaning-research.html`, and `flow-research.html` — four experimental research pages linked from the public landing page.
+- `research-pages.css` / `research-pages.js` — shared presentation, source display, and local-only negotiation-record interactions for the four experimental pages.
+
+## Experimental research pages — prototype 0.1
+
+The four pages use a shared two-layer design: a subject-specific presentation layer and a source/evidence/negotiation layer. The persistent experimental notice is rendered on every page. The landing page links to all four pages.
+
+- **Alnatiq:** a conceptual speech-to-meaning research map and a user-triggered synthetic 440 Hz tone generated in the browser. The tone is not a human recording, speech sample, anatomical measurement, or experimental result.
+- **Harm-Prevention Mathematics:** separate illustrative gain and loss controls. Their values are synthetic and are not combined into a harm score.
+- **Meaning Governance:** an explicitly synthetic example showing how removing a qualifier and narrowing context can change a statement.
+- **Local Work and Flow:** an explicitly simulated task handoff, pending response, and human review sequence. It does not represent a live station.
+
+The contribution form on each page stores drafts in browser `localStorage` under a page-specific key and supports manual JSON export/deletion. The record is not submitted to GitHub, a server, or an external station. A local contribution is not independently reviewed, accepted, approved by GP-001, or published. Browser storage can be lost when site data is cleared and is not a backup.
+
+All examples are authored synthetic fixtures or conceptual diagrams. No new station responses, human recordings, participant data, measured values, or experimental results are included. Media beyond the locally generated tone is not embedded; no third-party media rights or consent are implied.
+
+These pages are a static front-end prototype. They do not implement central intake, authentication, moderation, server-side history, station synchronization, live telemetry, video capture, or automatic publication. Their display is not a replacement for the canonical research documents.
+
 ## Functional boundaries
 
 - **Public landing page:** introduces research tracks and links to portal tools. It is not itself a workflow engine or an approval register.

@@ -1,0 +1,27 @@
+name: Test Experimental Research Pages
+
+on:
+  pull_request:
+    paths:
+      - "portal/**"
+      - "tests/test_research_pages.py"
+      - ".github/workflows/test-research-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  research-pages:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check research page JavaScript syntax
+        run: node --check portal/research-pages.js
+      - name: Run research page structure tests
+        run: python -m unittest discover -s tests -p 'test_research_pages.py' -v
