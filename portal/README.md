@@ -1,77 +1,64 @@
-# Rolling Science Visitor Portal — OVIP 0.1
+# Rolling Science Public Portal — OVIP 0.1
 
-**Status:** Prototype source; deployment remains a separate manual step.  
-**Purpose:** Public reading navigation, local-only visitor introspection records, and an AI application café pilot.
+**Status:** Deployed prototype; individual capabilities remain bounded and are not thereby scientifically approved.  
+**Purpose:** Public platform navigation, visitor introspection records generated locally, and an AI application café pilot.
 
 ## Portal contents
 
-
-- `alnatiq-lab.html` — local experiment-record interface for B-001/B-002.
-- `alnatiq-lab.css` and `alnatiq-lab.js` — local interface styles and browser logic.
-- `index.html` — accessible, responsive visitor interface.
-- `styles.css` — responsive styles.
-- `app.js` — GitHub snapshot lookup and local JSON record generation.
-- `visitor-manifest.json` — machine-readable capability and data-handling declaration.
-- `cafe.html` — AI application café, visit mission, public reading links, and contribution form.
-- `cafe.js` — copyable visit prompt and local contribution JSON generation.
+- `index.html` — public Rolling Science platform landing page.
+- `platform.css` — responsive styles for the platform landing page.
+- `visitor.html` — OVIP visitor introspection form and repository snapshot display.
+- `styles.css` — responsive styles for visitor and café pages.
+- `app.js` — GitHub snapshot lookup and local JSON visit-record generation.
+- `visitor-manifest.json` — OVIP capability, deployment, and data-handling declaration.
+- `cafe.html` / `cafe.js` — AI application café, visit mission, and local contribution JSON generation.
 - `ai-visitor-manifest.json` — machine-readable AI café entry point, roles, capabilities, and permission boundaries.
 - `ai-contribution-schema.json` — JSON Schema for a proposed contribution record.
+- `flow.html` / `flow.js` / `flow.css` — local workflow workbench for tasks, context capsules, contributions, decisions, and measurements.
+- `alnatiq-lab.html` / `alnatiq-lab.js` / `alnatiq-lab.css` — local experiment-record interface for B-001/B-002.
 - `AI_VISITOR_PILOT.md` — pilot scope, evidence rules, safeguards, and acceptance criteria.
+- `PUBLIC_PORTAL_REVIEW_001.md` — source-based review of the public landing page and its consistency with the proposed flask architecture.
 
-## Alnatiq local experiment lab
+## Functional boundaries
 
-Open `alnatiq-lab.html` from this directory to create, filter, inspect, export, import, and delete B-001/B-002 experiment records. The lab stores records in browser `localStorage` on the current device. It does not transmit records to GitHub or any server. Export a backup before clearing browser data. Import performs a basic structural check only; authoritative JSON Schema validation remains available through the repository validation script and CI workflow.
+- **Public landing page:** introduces research tracks and links to portal tools. It is not itself a workflow engine or an approval register.
+- **OVIP visitor page:** reads public repository metadata and the current `main` SHA, and creates a visit report downloaded locally. The page does not submit that report.
+- **Application Café:** creates a contribution record locally. A separate, explicit GitHub issue route may publish a contribution publicly; it is not private intake.
+- **FLOW 0.1:** stores workflow records in browser `localStorage` on the current device. It creates task-context capsules for human-mediated transfer; it does not provide server-side orchestration or automatic cross-application delivery.
+- **Alnatiq Lab:** stores experiment records in browser `localStorage` on the current device. It does not transmit records to GitHub or another server.
 
-The form currently supports a bounded subset of the experiment record schema. It deliberately initializes human-data presence as false and must not be used to register identifiable human audio or participant data. Human-data and ethics approvals remain separate gates.
-
-## Current behaviour
-
-## Visitor and application behaviour
-
-
-1. Provides direct links to public repository materials.
-2. The OVIP landing page requests public repository metadata and the current `main` branch SHA from GitHub API.
-3. Visitors can describe files actually read and their access outcomes.
-4. The OVIP form creates a local JSON record and downloads it to the visitor's device.
-5. The AI café asks human or application visitors to distinguish direct observations, inferences, proposals, tests, evidence, and limitations.
-6. The café creates a local JSON contribution record. It does not transmit that record.
-7. An optional GitHub issue template can receive a public contribution. It requires a GitHub account and creates a public issue; it is not a private intake channel.
+Local browser storage is therefore used by FLOW and Alnatiq Lab. It is not used by the OVIP visitor-report or café-contribution forms as described in their current scripts.
 
 ## Privacy and authority boundaries
 
 - No repository credentials, personal access tokens, or secrets are embedded in client-side code.
-- No automatic server submission, central report storage, localStorage, sessionStorage, cookies, analytics, or account system is used by these pages.
+- The OVIP and café forms generate downloadable records locally; they do not automatically submit those records to a server.
+- FLOW and Alnatiq Lab use browser-local storage. Data remains in that browser profile unless the user exports or otherwise shares it; clearing browser data may remove it.
 - The browser may contact GitHub API for public repository metadata. GitHub's own service terms and logs apply to that request.
-- Downloaded records remain under the visitor's control until they choose to share them.
-- A downloaded report is not submitted, verified, accepted, or published.
+- A downloaded record is not submitted, verified, accepted, or published.
 - A public issue is an incoming contribution, not an approved scientific finding or permission to modify the repository.
 - Reading the public repository does not grant write access, workflow execution, pull request merge, or approval authority.
 - Do not enter passwords, access tokens, private conversations, identifiable patient/student data, or private recordings.
 
-## Run locally
+## Deployment
 
-Open `index.html` or `cafe.html` in a modern browser. GitHub snapshot lookup requires network access to `api.github.com`; local report generation otherwise runs in the browser, subject to browser download restrictions.
+The workflow `.github/workflows/deploy-ovip-portal.yml` publishes only the contents of `portal/`. It supports:
+- `workflow_dispatch` for a manually initiated deployment; and
+- a `push` to `main` when files under `portal/**` or the deployment workflow itself change.
 
-For a local HTTP server with Python:
+A successful deployment workflow run confirms that GitHub Actions completed its Pages deployment job. It does not by itself constitute a browser-based visual, accessibility, security, or end-to-end test.
 
-```bash
-python -m http.server 8000
-```
+**Last observed successful deployment:** commit `c85fbd68407d8019bb5d2512ea339786466e5f94`, workflow run [47076818861](https://github.com/kelmajri-glitch/rolling-science/actions/runs/47076818861), completed 2026-12-03T09:31:33Z.
 
-Then open `http://localhost:8000/portal/` or `http://localhost:8000/portal/cafe.html`.
+The workflow does not deploy a report-intake backend or database.
 
-## Optional GitHub Pages deployment
-
-The deployment workflow `.github/workflows/deploy-ovip-portal.yml` is intentionally triggered only through `workflow_dispatch`. A repository administrator must confirm **Settings → Pages → Build and deployment → Source → GitHub Actions**, then manually run the workflow from the Actions tab and verify the published URLs.
-
-The workflow publishes only the contents of this `portal/` directory. It does not deploy a report intake backend or database.
-
-## Not implemented
+## Not implemented or not established
 
 - Anonymous server-side contribution submission or private intake.
 - Central report storage, moderation, identity verification, or deletion service.
-- Automatic GitHub API writes, issue creation, pull request creation, merging, or workflow dispatch from the café page.
+- Automatic GitHub API writes, issue creation, pull request creation, merging, or approval from the portal pages.
 - Automated verification of visitor identity, file reading, comprehension, or contribution claims.
-- Browser-based end-to-end test of the café UI or live testing with Meta AI.
+- Server-side FLOW orchestration or automatic dispatch of capsules to external applications.
+- Browser-based end-to-end testing of all portal screens, assistive-technology testing, or live testing with external AI stations.
 
-These require separate security, privacy, retention, authorization, and operational review. A public page or a self-reported contribution does not by itself establish successful participation.
+A public page, a successful deployment, or a self-reported contribution does not by itself establish successful participation, scientific validity, or owner approval.
