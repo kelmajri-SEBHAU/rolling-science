@@ -13,13 +13,29 @@ class VisitorPortalSmokeTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertTrue((PORTAL / name).is_file())
 
-    def test_manifest_declares_local_only_collection(self):
+    def test_manifest_reports_deployment_and_local_only_collection_separately(self):
         manifest = json.loads((PORTAL / "visitor-manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["portal_status"], "prototype_not_deployed")
+        self.assertEqual(manifest["portal_status"], "deployed_prototype_not_approved")
         self.assertFalse(manifest["data_collection"]["server_submission"])
         self.assertFalse(manifest["data_collection"]["local_storage"])
         self.assertFalse(manifest["data_collection"]["cookies"])
         self.assertFalse(manifest["data_collection"]["analytics"])
+
+        deployment = manifest["deployment"]
+        self.assertEqual(
+            deployment["status"],
+            "LATEST_ATTEMPT_FAILED_PREVIOUS_REVISION_LAST_CONFIRMED_DEPLOYED",
+        )
+        latest = deployment["latest_attempt"]
+        self.assertEqual(latest["status"], "GITHUB_ACTIONS_DEPLOYMENT_FAILED")
+        self.assertEqual(latest["commit_sha"], "9cad9985b45e7e7234e8dc54bcfab603f1313415")
+        self.assertEqual(latest["workflow_run_id"], 47078239307)
+        self.assertEqual(latest["failed_step"], "Deploy to GitHub Pages")
+        self.assertIn("cause is not established", latest["observed_detail"])
+        last_success = deployment["last_successful"]
+        self.assertEqual(last_success["commit_sha"], "c85fbd68407d8019bb5d2512ea339786466e5f94")
+        self.assertEqual(last_success["workflow_run_id"], 47076818861)
+        self.assertEqual(deployment["live_revision_status"], "UNVERIFIED")
 
     def test_visit_schema_is_valid_json_and_supports_report_answers(self):
         schema = json.loads((ROOT / "access/ovip/VISIT_RECORD_SCHEMA.json").read_text(encoding="utf-8"))
@@ -33,8 +49,8 @@ class VisitorPortalSmokeTests(unittest.TestCase):
         js = (PORTAL / "app.js").read_text(encoding="utf-8")
         html = (PORTAL / "index.html").read_text(encoding="utf-8")
         self.assertNotRegex(js, re.compile(r"localStorage|sessionStorage|sendBeacon", re.I))
-        self.assertNotRegex(js, re.compile(r"method\s*:\s*['\"]POST['\"]", re.I))
-        self.assertNotRegex(html, re.compile(r"<form[^>]+action\s*=", re.I))
+        self.assertNotRegex(js, re.compile(r"method\\s*:\\s*['\\\"]POST['\\\"]", re.I))
+        self.assertNotRegex(html, re.compile(r"<form[^>]+action\\s*=", re.I))
         self.assertNotRegex(html, re.compile(r"google-analytics|gtag|hotjar", re.I))
 
     def test_portal_downloads_json_locally(self):
