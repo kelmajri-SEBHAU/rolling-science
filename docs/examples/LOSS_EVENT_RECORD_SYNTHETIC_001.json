@@ -1,0 +1,56 @@
+{
+  "record_id": "RS-HPM-LOSS-SYNTH-001",
+  "record_version": "0.1",
+  "created_at": "2026-12-02T00:00:00Z",
+  "event_time": null,
+  "context": "Fictional example for demonstrating separate recording of benefits and losses during a software transition.",
+  "event_description": "A hypothetical team moves a learning prototype from a framework-dependent build path to a locally opened HTML prototype. The example records possible portability gain and a feature-preservation question without asserting that either occurred in a real project.",
+  "knowledge_status": "HYPOTHESIS",
+  "scope": {
+    "system_or_project": "Synthetic learning application",
+    "process_stage": "Implementation transition",
+    "time_window": "Illustrative only",
+    "location_or_environment": "Fictional local development environment"
+  },
+  "affected_parties": [
+    {
+      "role_or_group": "Learners",
+      "relationship": "BOTH",
+      "description": "May gain easier access while encountering different feature or device limitations."
+    },
+    {
+      "role_or_group": "Developer",
+      "relationship": "BOTH",
+      "description": "May reduce setup friction while assuming new maintenance and testing work."
+    }
+  ],
+  "dimensions": {
+    "U": {"description": "Time and effort would need to be recorded from actual logs or contemporaneous notes.", "status": "NOT_MEASURED", "quantity": null, "source_refs": [], "uncertainty": "No measurement exists in this synthetic example."},
+    "L": {"description": "Possible loss of a feature during transition; not established until a before/after feature inventory is completed.", "status": "HYPOTHESIS", "quantity": null, "source_refs": [], "uncertainty": "Potential loss only; no numeric value assigned."},
+    "G": {"description": "Potential easier local opening and reduced dependence on a build toolchain.", "status": "HYPOTHESIS", "quantity": null, "source_refs": [], "uncertainty": "Requires usability and compatibility testing."},
+    "R": {"description": "No recovery claim is made; feature and data restoration would need separate evidence.", "status": "UNKNOWN", "quantity": null, "source_refs": [], "uncertainty": "Unknown is not zero."},
+    "T": {"description": "The prototype is represented in a different technical form.", "status": "HYPOTHESIS", "quantity": null, "source_refs": [], "uncertainty": "A complete transformation map has not been produced."},
+    "V": {"description": "No external evidence is supplied because this is a fictional example.", "status": "NOT_AVAILABLE", "quantity": null, "source_refs": [], "uncertainty": "Do not cite as an observed case."}
+  },
+  "harm_qualia": [],
+  "loss_character": ["POTENTIAL", "UNRESOLVED"],
+  "response_stages": [
+    {"stage": "DETECTION", "status": "NOT_STARTED", "started_at": null, "completed_at": null, "action": "Compare required features and data before and after transition.", "outcome": "Not performed in this synthetic example.", "evidence_refs": []},
+    {"stage": "CONTAINMENT", "status": "NOT_STARTED", "started_at": null, "completed_at": null, "action": "Preserve the prior version and avoid overwriting source materials.", "outcome": "Illustrative safeguard only.", "evidence_refs": []},
+    {"stage": "REPAIR", "status": "UNKNOWN", "started_at": null, "completed_at": null, "action": "Restore or redesign any confirmed missing capability if justified.", "outcome": "No repair is claimed.", "evidence_refs": []}
+  ],
+  "candidate_indicator_notes": {
+    "H_detection_gap": "Not calculated. P and S are not measured; E is not measured and is reserved for detection in the provisional expression.",
+    "H_merge": "Kept separate; no operational definition or value supplied.",
+    "H_delay": "Kept separate; no operational definition or value supplied.",
+    "numeric_values_withheld_reason": "Synthetic example; no empirical data or validated scales."
+  },
+  "limitations": [
+    "This is a fictional example, not a report about the Alnatiq project or any real person.",
+    "No numeric score is calculated.",
+    "Potential gain and potential loss are both hypotheses.",
+    "Detection, containment, and repair are separate."
+  ],
+  "source_refs": [],
+  "privacy_class": "PUBLIC"
+}
