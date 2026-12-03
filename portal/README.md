@@ -17,7 +17,6 @@
 - `flow.html` / `flow.js` / `flow.css` — local workflow workbench for tasks, context capsules, contributions, decisions, and measurements.
 - `alnatiq-lab.html` / `alnatiq-lab.js` / `alnatiq-lab.css` — local experiment-record interface for B-001/B-002.
 - `AI_VISITOR_PILOT.md` — pilot scope, evidence rules, safeguards, and acceptance criteria.
-- `PUBLIC_PORTAL_REVIEW_001.md` — source-based review of the public landing page and its consistency with the proposed flask architecture.
 
 ## Functional boundaries
 
@@ -62,3 +61,15 @@ The workflow does not deploy a report-intake backend or database.
 - Browser-based end-to-end testing of all portal screens, assistive-technology testing, or live testing with external AI stations.
 
 A public page, a successful deployment, or a self-reported contribution does not by itself establish successful participation, scientific validity, or owner approval.
+
+## Public portal consistency review — 2026-12-03
+
+A static source review compared the public landing page with the user-supplied external station review and the proposed flask / knowledge-vessel direction.
+
+- The landing page already states that a document's existence is not approval. The public status legend is a simplified introduction, not the full provenance vocabulary.
+- The flask / knowledge-vessel proposals are intentionally not listed as public tools while their status and boundaries remain proposed.
+- Keep the functional separation explicit: OVIP records visitor reading/introspection; FLOW 0.1 organizes local tasks, context capsules, contributions, decisions, and measurements; any future flask/index layer would be limited to provenance indexing and recipient-purpose-scoped packaging metadata, not task orchestration, visitor reporting, approval, or execution.
+- The named flask/KV draft identifiers in the external review were not found as canonical paths in the inspected `main` tree; their descriptions remain externally supplied and unverified as repository artifacts.
+- The public landing page now clarifies that visible presence does not establish completion, testing, or approval, and that transfer does not transfer approval.
+
+Review scope and limitations: source-level inspection and GitHub Actions deployment metadata only. No browser visual inspection, accessibility audit, full interaction test, or security test was performed. See the PR description for the evidence basis and outstanding checks.
