@@ -1,0 +1,73 @@
+{
+  "record_id": "RS-MEANING-TEST-001",
+  "record_version": "0.1",
+  "record_status": "draft",
+  "claim": {
+    "claim_text": "The speaker supports policy X.",
+    "claim_language": "en",
+    "claimed_dialect_or_variety": null,
+    "claim_type": "interpretation",
+    "timecode_start_ms": null,
+    "timecode_end_ms": null,
+    "context_note": "Hypothetical test sentence; no real speaker or historical person is represented.",
+    "ambiguities": ["The source wording, if any, has not been supplied."]
+  },
+  "attribution": {
+    "attributed_to": null,
+    "represented_person_type": "not_applicable",
+    "attribution_status": "unknown",
+    "endorsement_claimed": false,
+    "endorsement_evidence_note": null
+  },
+  "provenance": {
+    "source_items": [],
+    "source_completeness": "unknown",
+    "chain_of_custody_note": "Synthetic test record created to exercise the schema."
+  },
+  "transformations": [],
+  "evidence_assessment": {
+    "support_level": "not_assessed",
+    "supporting_refs": [],
+    "contradicting_refs": [],
+    "reviewer_type": "not_reviewed",
+    "reviewer_id_or_role": null,
+    "uncertainty_note": "No source material is present.",
+    "unresolved_questions": ["What exact source supports this interpretation?"]
+  },
+  "harm_review": {
+    "review_status": "not_started",
+    "dimensions": {
+      "meaning_loss": null,
+      "meaning_distortion": null,
+      "attribution_error": null,
+      "context_loss": null,
+      "meaning_insertion": null,
+      "meaning_recovery": null,
+      "transformation_note": null,
+      "evidence_strength_note": null
+    },
+    "recipient_effect_status": "not_studied",
+    "recipient_effect_evidence_refs": [],
+    "ethics_and_consent_note": null
+  },
+  "negotiation": [],
+  "decision": {
+    "decision_status": "pending",
+    "decision_authority": "unknown",
+    "decision_maker_role": null,
+    "decision_reason": null,
+    "decision_date": null,
+    "publication_label": "fictional_example",
+    "required_disclosures": ["Hypothetical example; not a factual attribution."]
+  },
+  "harm_math_link": {
+    "U": null,
+    "L": null,
+    "G": null,
+    "R": null,
+    "T": null,
+    "V": "No evidence supplied; no measurements performed.",
+    "measurement_units_and_method": null,
+    "not_measured_reason": "This example tests record structure only."
+  }
+}

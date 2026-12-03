@@ -11,6 +11,7 @@
 | Record architecture | Local station records and a possible later shared aggregate record may be explored. | Not a final decision on record ownership or centralization. |
 | RGP-001 Article 11 numbering | Conflicting descriptions remain. | Unresolved pending original text. |
 | Source matching | Complete approved originals were not available for line-by-line comparison. | Not performed. |
+| Meaning governance direction — 2026-12-01 | The owner directed that Rolling Science / Alnatiq address the transition from sound to meaning and the possible effects of meaning on a listener; human–application negotiation; Harm-Prevention Mathematics; local-language representation; and governance against unsupported or fabricated meaning attribution, including attribution to historical or scientific figures. | Direction captured in [Meaning Governance Framework v0.1](../../docs/research/MEANING_GOVERNANCE_FRAMEWORK_v0.1.md). The framework is a working draft, not a validated theory, approved technical specification, or implementation authorization. |
 
 ## Decision discipline
 
