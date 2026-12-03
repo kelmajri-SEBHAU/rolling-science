@@ -47,9 +47,20 @@ The workflow `.github/workflows/deploy-ovip-portal.yml` publishes only the conte
 
 A successful deployment workflow run confirms that GitHub Actions completed its Pages deployment job. It does not by itself constitute a browser-based visual, accessibility, security, or end-to-end test.
 
-**Last observed successful deployment:** commit `c85fbd68407d8019bb5d2512ea339786466e5f94`, workflow run [47076818861](https://github.com/kelmajri-glitch/rolling-science/actions/runs/47076818861), completed 2026-12-03T09:31:33Z.
+### Deployment evidence as of 2026-12-03
+
+- **Last confirmed successful deployment:** commit `c85fbd68407d8019bb5d2512ea339786466e5f94`, run [47076818861](https://github.com/kelmajri-glitch/rolling-science/actions/runs/47076818861), completed at `2026-12-03T09:31:33Z`.
+- **Latest deployment attempt for main:** commit `9cad9985b45e7e7234e8dc54bcfab603f1313415`, run [47078239307](https://github.com/kelmajri-glitch/rolling-science/actions/runs/47078239307), failed at `Deploy to GitHub Pages`.
+- **Observed failure detail:** the artifact upload step succeeded and reported artifact `github-pages` (ID `15703684213`); the following `deploy-pages` step reported that it found zero artifacts with that name for the run. The cause has not been established.
+- **Live revision:** not independently verified in a browser. Do not assume the current public URL serves the latest `main` commit.
+
+The visitor manifest records the latest failed attempt and the last confirmed successful deployment separately. It does not equate a failed deployment attempt with the portal being absent, nor does it claim that the current `main` revision is live.
 
 The workflow does not deploy a report-intake backend or database.
+
+## Automated checks
+
+The OVIP smoke-test workflow runs on relevant pull requests, manual dispatch, and pushes to `main` that change portal files, the visit schema, its tests, or the workflow itself. These checks cover a limited set of file, schema, local-download, and script-syntax expectations. They are not browser, accessibility, security, or end-to-end tests.
 
 ## Not implemented or not established
 
@@ -64,12 +75,9 @@ A public page, a successful deployment, or a self-reported contribution does not
 
 ## Public portal consistency review — 2026-12-03
 
-A static source review compared the public landing page with the user-supplied external station review and the proposed flask / knowledge-vessel direction.
-
-- The landing page already states that a document's existence is not approval. The public status legend is a simplified introduction, not the full provenance vocabulary.
-- The flask / knowledge-vessel proposals are intentionally not listed as public tools while their status and boundaries remain proposed.
+- The landing page states that a document's existence is not approval. Its public status legend is a simplified introduction, not the full provenance vocabulary.
+- Flask / knowledge-vessel proposals are intentionally not listed as public tools while their status and boundaries remain proposed.
 - Keep the functional separation explicit: OVIP records visitor reading/introspection; FLOW 0.1 organizes local tasks, context capsules, contributions, decisions, and measurements; any future flask/index layer would be limited to provenance indexing and recipient-purpose-scoped packaging metadata, not task orchestration, visitor reporting, approval, or execution.
-- The named flask/KV draft identifiers in the external review were not found as canonical paths in the inspected `main` tree; their descriptions remain externally supplied and unverified as repository artifacts.
-- The public landing page now clarifies that visible presence does not establish completion, testing, or approval, and that transfer does not transfer approval.
+- The exact flask/KV draft identifiers supplied in an external station review were not found as canonical paths in the inspected `main` tree; their descriptions remain externally supplied and unverified as repository artifacts.
 
-Review scope and limitations: source-level inspection and GitHub Actions deployment metadata only. No browser visual inspection, accessibility audit, full interaction test, or security test was performed. See the PR description for the evidence basis and outstanding checks.
+Review scope and limitations: source-level inspection and GitHub Actions metadata/logs only. No browser visual inspection, accessibility audit, full interaction test, or security test was performed.
