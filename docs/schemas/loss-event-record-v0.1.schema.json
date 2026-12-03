@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kelmajri-glitch/rolling-science/blob/main/docs/schemas/loss-event-record-v0.1.schema.json",
+  "title": "Rolling Science Loss Event Record v0.1",
+  "description": "Proposed record for separately documenting use, loss, gain, recovery, transformation, and verification. It does not define a composite score.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["record_id", "record_version", "event_description", "knowledge_status", "dimensions"],
+  "properties": {
+    "record_id": {"type": "string", "minLength": 1},
+    "record_version": {"const": "0.1"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "event_time": {"type": ["string", "null"], "format": "date-time"},
+    "context": {"type": "string"},
+    "event_description": {"type": "string", "minLength": 1},
+    "knowledge_status": {
+      "enum": ["DOCUMENTED", "REPORTED", "OBSERVED", "INFERRED", "HYPOTHESIS", "UNKNOWN", "NOT_MEASURED", "NOT_AVAILABLE"]
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "system_or_project": {"type": "string"},
+        "process_stage": {"type": "string"},
+        "time_window": {"type": "string"},
+        "location_or_environment": {"type": "string"}
+      }
+    },
+    "affected_parties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role_or_group", "relationship"],
+        "properties": {
+          "role_or_group": {"type": "string"},
+          "relationship": {"enum": ["BENEFITS", "BEARS_BURDEN", "BOTH", "UNKNOWN"]},
+          "description": {"type": "string"}
+        }
+      }
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["U", "L", "G", "R", "T", "V"],
+      "properties": {
+        "U": {"$ref": "#/$defs/dimension"},
+        "L": {"$ref": "#/$defs/dimension"},
+        "G": {"$ref": "#/$defs/dimension"},
+        "R": {"$ref": "#/$defs/dimension"},
+        "T": {"$ref": "#/$defs/dimension"},
+        "V": {"$ref": "#/$defs/dimension"}
+      }
+    },
+    "harm_qualia": {
+      "type": "array",
+      "description": "Qualitative descriptions; not a numeric scale or exhaustive taxonomy.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["description", "source_status"],
+        "properties": {
+          "description": {"type": "string"},
+          "source_status": {"enum": ["SELF_REPORTED", "OBSERVED", "DOCUMENTED", "INFERRED", "HYPOTHESIS", "UNKNOWN"]},
+          "context": {"type": "string"},
+          "source_refs": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "loss_character": {
+      "type": "array",
+      "items": {
+        "enum": ["ACTUAL", "POTENTIAL", "AVOIDED", "TRANSFERRED", "DELAYED", "PARTIALLY_RECOVERED", "IRRECOVERABLE", "UNRESOLVED"]
+      },
+      "uniqueItems": true
+    },
+    "response_stages": {
+      "type": "array",
+      "description": "Keep detection, containment, and repair as separate records.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["stage", "status"],
+        "properties": {
+          "stage": {"enum": ["DETECTION", "CONTAINMENT", "REPAIR"]},
+          "status": {"enum": ["NOT_STARTED", "IN_PROGRESS", "COMPLETED", "FAILED", "UNKNOWN"]},
+          "started_at": {"type": ["string", "null"], "format": "date-time"},
+          "completed_at": {"type": ["string", "null"], "format": "date-time"},
+          "action": {"type": "string"},
+          "outcome": {"type": "string"},
+          "evidence_refs": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "candidate_indicator_notes": {
+      "type": "object",
+      "description": "Research notes only; no automatic computation or default numeric values.",
+      "additionalProperties": false,
+      "properties": {
+        "H_detection_gap": {"type": "string"},
+        "H_merge": {"type": "string"},
+        "H_delay": {"type": "string"},
+        "numeric_values_withheld_reason": {"type": "string"}
+      }
+    },
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "source_refs": {"type": "array", "items": {"type": "string"}},
+    "privacy_class": {"enum": ["PUBLIC", "INTERNAL", "RESTRICTED", "SENSITIVE_NOT_FOR_REPOSITORY"]}
+  },
+  "$defs": {
+    "dimension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "status"],
+      "properties": {
+        "description": {"type": "string"},
+        "status": {"enum": ["DOCUMENTED", "REPORTED", "OBSERVED", "INFERRED", "HYPOTHESIS", "UNKNOWN", "NOT_MEASURED", "NOT_AVAILABLE", "NOT_APPLICABLE"]},
+        "quantity": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["value", "unit", "method"],
+          "properties": {
+            "value": {"type": ["number", "string"]},
+            "unit": {"type": "string"},
+            "method": {"type": "string"}
+          }
+        },
+        "source_refs": {"type": "array", "items": {"type": "string"}},
+        "uncertainty": {"type": "string"},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}

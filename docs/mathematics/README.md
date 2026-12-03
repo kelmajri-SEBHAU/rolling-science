@@ -6,7 +6,7 @@ This collection supports the gradual development and critical examination of mat
 
 The terms are research-program language, not a claim that a complete or validated mathematical theory already exists.
 
-## Foundational cautions
+## Working principles
 
 1. Do not assume all outcomes can be represented by one scalar.
 2. Do not treat damage as merely negative gain without testing the assumptions.
