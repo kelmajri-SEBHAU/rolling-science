@@ -21,6 +21,10 @@ The terms are research-program language, not a claim that a complete or validate
 - [Retrospective Study of Existing Output Mathematics v0.1](OUTPUT_MATHEMATICS_RETROSPECTIVE_INVENTORY_v0.1.md) — proposes how to identify mathematical assumptions already embedded in previous products and completed work, document their traces in outputs and execution paths, and establish a historical baseline before comparing later HPM-informed work.
 - Future model records should separately document definitions, operational variables, units, baselines, affected entities, distribution, time horizon, uncertainty, sensitivity, aggregation rules, counterexamples, and failure conditions.
 
+## Current proposal records
+
+- [HPM Intent Representation 001](HPM_INTENT_REPRESENTATION_001.md) — proposed evidence-governed, time-indexed descriptive representation separating declared purpose, operational orientation, knowledge/foreseeability, framing, beneficiaries/burden-bearers, constraints, uncertainty, and evidence. Exploratory only; not validated, approved, or a scalar intent score.
+
 ## Suggested research record
 
 For each candidate model or product trace, document:
