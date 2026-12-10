@@ -55,6 +55,7 @@ This file is the top-level map of preserved research, project, and governance ma
 ## Mathematical research capsules
 
 - [Pattern representation and democratization of mathematical intuition — research capsule 001](docs/mathematics/PATTERN_REPRESENTATION_RESEARCH_CAPSULE_001.md)
+- [Reality Measured Independently × Value-Direction Vector 001](docs/mathematics/RS-HPM-REALITY-MEASUREMENT-VALUE-VECTOR-001.md) — proposed operational definition; mathematical operator remains unresolved.
 
 ## Preservation status
 
