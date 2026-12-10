@@ -1,5 +1,21 @@
 # Governance Changelog
 
+## 2026-12-10 — Proposed operational definition: independently measured reality × value-direction vector
+
+**Origin:** Owner-proposed formulation: “التعريف التشغيلي = الواقع مقاسا باستقلالية * متجه نحو القيمة”.
+
+**Changes:**
+- Added `docs/mathematics/RS-HPM-REALITY-MEASUREMENT-VALUE-VECTOR-001.md`.
+- Added the proposal to the mathematical research index and top-level archive index.
+- Preserved the multiplication sign while leaving its formal mathematical meaning open.
+- Distinguished bounded reality, measurement independence, and a value-direction vector.
+- Connected the proposal to the existing U/L/G/R/T/V records and Harm-Prevention Mathematics.
+- Added counterexamples concerning interested measurement, unequal access, value conflict, displaced harm, incomplete evidence, measurement burden, and value-vector capture.
+
+**Status:** PROPOSED — OPEN FOR REVIEW; OWNER_DECISION=PENDING_OWNER.
+
+**Boundary:** No final equation, scalar metric, universal value vector, or validated method is claimed. No changes were made to `main`.
+
 ## 2026-12-02 — Corrective review of Harm-Prevention Mathematics package
 
 **Reason:** The first package converted methodological caution into two overbroad prohibitions: no invented numerical weights for qualitative harms, and no inference of station/source from style alone. The prohibitions were not justified by the evidence boundary and prematurely closed research questions.
