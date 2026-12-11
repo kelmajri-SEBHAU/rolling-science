@@ -1,14 +1,20 @@
 # Governance Changelog
 
-## 2026-12-10 — RS-AJ-HR-002 Draft 0.2 staged for independent review
+## 2026-12-10 — Proposed operational definition: independently measured reality × value-direction vector
 
-**Owner direction:** Preserve the Verification Gap draft as a review-stage document and send it to another station for independent testing. The reviewer may test, object, and propose; it has no authority to approve or finalize the model.
+**Origin:** Owner-proposed formulation: “التعريف التشغيلي = الواقع مقاسا باستقلالية * متجه نحو القيمة”.
 
-**Repository action:** Added `docs/research/RS-AJ-HR-002-Verification-Gap-Draft-0.2.md` on branch `review/rs-aj-hr-002-draft-0.2-2026-12-10`. Updated the research index and archive index. The owner decision remains `PENDING_OWNER`.
+**Changes:**
+- Added `docs/mathematics/RS-HPM-REALITY-MEASUREMENT-VALUE-VECTOR-001.md`.
+- Added the proposal to the mathematical research index and top-level archive index.
+- Preserved the multiplication sign while leaving its formal mathematical meaning open.
+- Distinguished bounded reality, measurement independence, and a value-direction vector.
+- Connected the proposal to the existing U/L/G/R/T/V records and Harm-Prevention Mathematics.
+- Added counterexamples concerning interested measurement, unequal access, value conflict, displaced harm, incomplete evidence, measurement burden, and value-vector capture.
 
-**Content boundary:** The draft preserves C, O, and V as distinct vectors; keeps the withdrawn Draft 0.1 ratio and threshold as historical material only; records cases A–E; and includes first-station review probes as questions, not adopted amendments. It does not claim scientific validation or authorize implementation.
+**Status:** PROPOSED — OPEN FOR REVIEW; OWNER_DECISION=PENDING_OWNER.
 
-**Review status:** No second-station response has been received or recorded in this commit. Independent review remains pending.
+**Boundary:** No final equation, scalar metric, universal value vector, or validated method is claimed. No changes were made to `main`.
 
 ## 2026-12-02 — Corrective review of Harm-Prevention Mathematics package
 

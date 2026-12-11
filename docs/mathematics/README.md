@@ -24,6 +24,7 @@ The terms are research-program language, not a claim that a complete or validate
 ## Current proposal records
 
 - [HPM Intent Representation 001](HPM_INTENT_REPRESENTATION_001.md) — proposed evidence-governed, time-indexed descriptive representation separating declared purpose, operational orientation, knowledge/foreseeability, framing, beneficiaries/burden-bearers, constraints, uncertainty, and evidence. Exploratory only; not validated, approved, or a scalar intent score.
+- [Reality Measured Independently × Value-Direction Vector 001](RS-HPM-REALITY-MEASUREMENT-VALUE-VECTOR-001.md) — owner-originated proposal defining the operational starting point as independently measured reality coupled to a vector directed toward value. The meaning of the multiplication sign and the formal spaces remain open; proposed, not validated or approved.
 
 ## Suggested research record
 
