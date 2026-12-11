@@ -27,7 +27,8 @@ const kindLabels = {
   review: "مراجعة",
   proposal: "مقترح",
   "page-update": "تنفيذ",
-  introspection: "استبطان ذاتي"
+  introspection: "استبطان ذاتي",
+  "access-attempt": "محاولة وصول"
 };
 const seriesColors = { human: "#16c79a", application: "#5c9ee8" };
 
@@ -63,7 +64,7 @@ function addChartText(parent, text, x, y, className, anchor = "middle") {
 }
 
 function renderActivityChart(events) {
-  const contributions = events.filter((event) => event.source === "human" || event.source === "application");
+  const contributions = events.filter((event) => (event.source === "human" || event.source === "application") && event.kind !== "access-attempt");
   const totals = { human: 0, application: 0 };
   const timeline = [{ label: "البداية", human: 0, application: 0 }];
 
@@ -130,7 +131,7 @@ function renderActivityLog(events) {
       kindLabels[event.kind],
       event.label,
       event.reference,
-      event.source === "implementation" ? "حدث تنفيذ؛ لا يدخل في الخطين" : "محتسب في الرسم"
+      event.kind === "access-attempt" ? "محاولة وصول؛ ليست مراجعة ولا تدخل في الرسم" : event.source === "implementation" ? "حدث تنفيذ؛ لا يدخل في الخطين" : "محتسب في الرسم"
     ];
     cells.forEach((value, index) => {
       const cell = document.createElement("td");
