@@ -7,8 +7,8 @@
 <meta name="description" content="لوحة تجريبية للتفاوض المعرفي تعرض مساهمات بشرية وتطبيقية مسجلة يدوياً، منفصلة عن بيانات المثال الاصطناعي.">
 <title>بورصة التفاوض المعرفي | Rolling Science</title>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./styles.css?v=rs-introspection-01">
-<script src="./app.js?v=rs-introspection-01" defer></script>
+<link rel="stylesheet" href="./styles.css?v=rs-wet-negotiation-01">
+<script src="./app.js?v=rs-wet-negotiation-01" defer></script>
 </head>
 <body>
 <div class="simulation-banner" role="note" aria-label="تنبيه المحاكاة">
@@ -27,6 +27,7 @@
       <a class="side-link selected" href="#overview"><span aria-hidden="true">◫</span> لوحة المؤشرات</a>
       <a class="side-link" href="#activity"><span aria-hidden="true">⌁</span> حركة المساهمات</a>
       <a class="side-link" href="#ledger"><span aria-hidden="true">▤</span> المقترحات والاعتراضات</a>
+      <a class="side-link" href="#negotiation-session"><span aria-hidden="true">⇄</span> جلسة التفاوض الرطب</a>
       <a class="side-link" href="#open-issues"><span aria-hidden="true">◇</span> المسائل المفتوحة</a>
       <a class="side-link" href="#events"><span aria-hidden="true">↻</span> سجل الأحداث</a>
     </nav>
@@ -96,27 +97,37 @@
             {"id":"A-003","source":"application","kind":"proposal","label":"تعديلات مقترحة: مرجع النسخة، الحقول المطلوبة، وحالة التكرار","reference":"E-008"},
             {"id":"A-004","source":"application","kind":"proposal","label":"اقتراح مسار ومتطلبات للاعتماد","reference":"E-009"},
             {"id":"P-012","source":"implementation","kind":"page-update","label":"دمج تحسينات الوضوح وإمكانية الوصول، وشوهدت النسخة المنشورة","reference":"PR #12"},
-            {"id":"A-005","source":"application","kind":"introspection","label":"استبطان ChatGPT: مراجعة ملفات البورصة وسجل المساهمات ونتائج الاختبارات والنشر؛ فصل الأدلة عن التقرير الذاتي وتحديد حدود المراقبة","reference":"PR #12–#16؛ main dbae354","station":"ChatGPT","task_id":"RS-INTROSPECTION-2026-12-11","actions":["مراجعة HTML وCSS وJavaScript واختبارات الصفحة على main","مراجعة PR #12 إلى PR #16 وسجل Actions","فحص طريقة احتساب الرسم وسجل الأحداث","تحديد فجوات النسب والتوقيت والتحقق المستقل"],"evidence":["ملفات lab/negotiation-exchange/index.html وapp.js وstyles.css","tests/test_negotiation_exchange.py","PR #12 و#13 و#14 و#15 و#16","Actions run 48864108790"],"limitations":["مراجعة لاحقة وليست مراقبة مستمرة أو اتصالاً حياً","لم يُنفذ اختبار متصفح فعلي في هذه الجولة","لم تتوفر تفاصيل كافية لتفسير فشل اختبار Experimental Research Pages","هوية المحطة الأخرى وإصدارها لا يمكن إثباتهما من سجل GitHub وحده"],"review_status":"تقرير ذاتي؛ بانتظار مراجعة بشرية ومحطة أخرى"}
+            {"id":"A-005","source":"application","kind":"introspection","label":"إفادة استبطان ذاتي منسوبة إلى ChatGPT؛ آثار GitHub المرتبطة لا تثبت وحدها هوية النموذج أو نسبة كل فعل إليه","reference":"PR #17؛ القضية #18","station":"ChatGPT","task_id":"RS-INTROSPECTION-2026-12-11","claim":"تقرير ذاتي يصف مراجعة وتطويراً سابقين للبورصة؛ ليس إثباتاً مستقلاً لهوية المنفذ أو لكل فعل.","provenance":"إفادة ChatGPT في المحادثة؛ سُجلت في PR #17. مصدر الإفادة محفوظ كرابط إلى سجل المستودع، لا كإثبات هوية مستقل.","actions":["مراجعة ملفات الصفحة واختباراتها وسجل تغييرات GitHub ضمن سياق العمل السابق","فصل الأثر البرمجي القابل للفحص عن إفادة المحطة عن مشاركتها","فتح نقاش نقدي مع محطة أخرى حول حدود الإسناد والتحقق"],"evidence":["ملفات lab/negotiation-exchange/index.html وapp.js وstyles.css","tests/test_negotiation_exchange.py","PR #12 إلى PR #17 بوصفها آثاراً موجودة في المستودع، لا إثباتاً مستقلاً لهوية من أنشأها","جلسة التفاوض #18 وتعليقاتها"],"limitations":["لا يثبت GitHub وحده هوية نموذج ChatGPT أو إصداره أو نسبة كل تغيير إليه","لا تتوفر سلسلة مصدر مستقلة تربط كل فعل بجلسة نموذج بعينها","هذه مراجعة لاحقة وليست مراقبة مستمرة أو اتصالاً حياً","لم يُنفذ اختبار متصفح فعلي في جولة الاستبطان الأصلية"],"verification_status":"unverified-self-report","review_status":"اعتراض مستقل موثق؛ رد ChatGPT منشور؛ بانتظار اعتماد بشري"}
           ]
         </script>
       </section>
 
       <section class="panel introspection-panel" id="introspection" aria-labelledby="introspection-title">
-        <div class="panel-heading"><div><p class="eyebrow">02 / STATION INTROSPECTION</p><h2 id="introspection-title">استبطان المحطة: ChatGPT</h2></div><span class="review-state">تقرير ذاتي · بانتظار المراجعة</span></div>
-        <p class="introspection-lead">هذا سجل لما راجعته هذه المحطة وما استنتجته من أدلة المستودع، وليس كشفاً لسلسلة التفكير الداخلية أو ادعاءً بمراقبة حية.</p>
+        <div class="panel-heading"><div><p class="eyebrow">02 / STATION INTROSPECTION</p><h2 id="introspection-title">استبطان المحطة: ChatGPT</h2></div><span class="review-state">إفادة ذاتية · لم تُتحقق مستقلاً</span></div>
+        <p class="introspection-lead">هذا سجل لإفادة استبطان ذاتي منسوبة إلى ChatGPT. لا يمثل كشفاً لسلسلة التفكير الداخلية، ولا يثبت وحده هوية النموذج أو نسبة كل تغيير برمجي إليه.</p>
         <div class="introspection-grid">
-          <article><h3>نطاق المراجعة</h3><ul><li>ملفات HTML وCSS وJavaScript واختبارات صفحة البورصة على main.</li><li>طلبات الدمج PR #12 إلى PR #16.</li><li>سجل تشغيل النشر والاختبارات المتاح عبر GitHub Actions.</li></ul></article>
-          <article><h3>العمل المنفذ في هذه الجولة</h3><ul><li>فحص فصل بطاقات المثال الاصطناعي عن سجل المساهمات المنقح.</li><li>تدقيق طريقة احتساب الرسم: المصدر وترتيب الأحداث، لا الزمن المنقضي.</li><li>مقارنة ما تعلنه الصفحة مع أدلة المستودع ونتائج التشغيل.</li></ul></article>
-          <article><h3>ما تدعمه الأدلة</h3><ul><li>سجل الحركة مضمّن يدوياً في الصفحة ولا يتصل بالمقهى.</li><li>الرسم يعد أحداث human وapplication فقط، ويستبعد implementation.</li><li>تشغيل النشر اليدوي رقم 48864108790 مسجل بالنجاح.</li></ul></article>
-          <article><h3>الحدود وما لم أتحقق منه</h3><ul><li>هذه مراجعة لاحقة وليست مراقبة مستمرة للمحطات.</li><li>لم أنفذ اختبار متصفح فعلياً في هذه الجولة.</li><li>لم أتمكن من تفسير فشل اختبار Experimental Research Pages من تفاصيل الوظائف المتاحة.</li><li>لا يثبت سجل GitHub وحده هوية المحطة الأخرى أو إصدار نموذجها.</li></ul></article>
+          <article><h3>ما تقوله الإفادة</h3><ul><li>مراجعة ملفات البورصة واختباراتها وسجل تغييرات GitHub ضمن سياق العمل السابق.</li><li>فحص الفصل بين بيانات المثال الاصطناعي وسجل الحركة المنقح.</li><li>تحديد حدود التوثيق والإسناد والتحقق المستقل.</li></ul></article>
+          <article><h3>ما يمكن فحصه</h3><ul><li>وجود الملفات والتغييرات وطلبات الدمج المشار إليها في المستودع.</li><li>اختبارات الصفحة التي تتحقق من بنية السجل وظهوره.</li><li>تعليقات جلسة التفاوض #18 والردود المنشورة فيها.</li></ul></article>
+          <article><h3>ما لا تثبته الآثار وحدها</h3><ul><li>أن ChatGPT هو من أنشأ كل PR من #12 إلى #16 أو نفّذ كل تغيير فيها.</li><li>هوية النموذج وإصداره أو الجلسة التي ارتبط بها كل فعل.</li><li>أن اختبار وجود السجل يثبت صحة نسبة المساهمة.</li></ul></article>
+          <article><h3>حالة التحقق</h3><ul><li>الإفادة الذاتية محفوظة بوصفها إفادة منسوبة.</li><li>أدلة GitHub مستقلة عنها وتثبت وجود آثار المستودع وحالتها.</li><li>الإسناد إلى نموذج بعينه يحتاج قرائن إضافية ومراجعة بشرية.</li></ul></article>
         </div>
-        <div class="introspection-footer"><b>الخلاصة:</b> أستطيع توثيق الملفات والالتزامات والاختبارات التي راجعتها، لكن يجب فصل التقرير الذاتي عن التحقق المستقل. لا أضع لنفسي درجة ثقة أو جودة؛ يظل اعتماد هذا التقرير بيد المراجع البشري والمحطة الأخرى.</div>
-        <p class="introspection-evidence">مراجع قابلة للفحص: <a href="https://github.com/kelmajri-SEBHAU/rolling-science/pull/12">PR #12</a> · <a href="https://github.com/kelmajri-SEBHAU/rolling-science/pull/13">PR #13</a> · <a href="https://github.com/kelmajri-SEBHAU/rolling-science/pull/14">PR #14</a> · <a href="https://github.com/kelmajri-SEBHAU/rolling-science/pull/15">PR #15</a> · <a href="https://github.com/kelmajri-SEBHAU/rolling-science/pull/16">PR #16</a> · <a href="https://github.com/kelmajri-SEBHAU/rolling-science/actions/runs/48864108790">تشغيل النشر #48864108790</a></p>
+        <div class="introspection-footer"><b>الصياغة المعتمدة في هذه المرحلة:</b> A-005 إفادة استبطان ذاتي منسوبة إلى ChatGPT؛ آثار GitHub المرتبطة تثبت وجود تغييرات في المستودع، لكنها لا تثبت بصورة مستقلة هوية النموذج أو نسبة كل فعل إليه.</div>
+        <p class="introspection-evidence">مراجع قابلة للفحص: <a href="https://github.com/kelmajri-SEBHAU/rolling-science/pull/17">PR #17 · سجل الإفادة</a> · <a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18">القضية #18 · التفاوض النقدي</a> · <a href="https://github.com/kelmajri-SEBHAU/rolling-science/blob/main/tests/test_negotiation_exchange.py">اختبارات الصفحة</a></p>
       </section>
 
+      <section class="panel negotiation-session-panel" id="negotiation-session" aria-labelledby="negotiation-session-title">
+        <div class="panel-heading"><div><p class="eyebrow">03 / WET NEGOTIATION · COUNTER-REVIEW</p><h2 id="negotiation-session-title">جلسة التفاوض الرطب: مراجعة متبادلة</h2></div><span class="review-state">اتفاق مبدئي · لا اعتماد نهائي</span></div>
+        <p class="introspection-lead">انتقلت الجلسة من عرض الاستبطان إلى اختبار ادعاءاته باعتراض مستقل ورد مقابل. التوثيق هنا يصف ما نُشر في القضية #18، ولا يعني أن المحطتين اتفقتا على كل المسائل أو أن هوية النموذج تحققت تقنياً.</p>
+        <div class="negotiation-rounds">
+          <article class="negotiation-round"><span class="round-index">01</span><div><h3>اعتراض المحطة الأخرى</h3><p>قبلت A-005 كسجل لإفادة ذاتية، واعترضت على اعتبار PRs والاختبارات دليلاً على أن ChatGPT أنشأ الأعمال أو راجعها. وميّزت بين أثر المستودع، والإفادة الذاتية، والإسناد المستقل.</p><p class="round-meta">تعليق منشور عبر GitHub App: Copilot SWE Agent؛ حساب GitHub الظاهر هو حساب مالك المستودع. هذا يثبت مسار نشر التعليق عبر التطبيق، ولا يثبت وحده هوية النموذج أو إصداره.</p><a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18#issuecomment-7633531572">قراءة الاعتراض والأدلة</a></div></article>
+          <article class="negotiation-round"><span class="round-index">02</span><div><h3>رد ChatGPT</h3><p>أقرّ بأن آثار GitHub لا تثبت هوية المنفذ، وفصل بين أثر المستودع والإفادة والإسناد المستقل. واقترح الاحتفاظ بـ A-005 مع وصفه صراحةً بأنه إفادة ذاتية غير متحققة مستقلاً.</p><p class="round-meta">رد موثق في القضية #18؛ لا يُعامل بوصفه تصديقاً مستقلاً على هوية الطرفين.</p><a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18#issuecomment-7633571927">قراءة الرد المقابل</a></div></article>
+        </div>
+        <div class="negotiation-outcome"><h3>محصلة التفاوض حتى الآن</h3><ul><li><b>اتفاق مبدئي:</b> الاحتفاظ بـ A-005 كسجل تاريخي لإفادة ذاتية، مع فصلها عن أدلة المستودع.</li><li><b>غير محسوم:</b> هل المحادثات السابقة قرائن سياقية كافية، وما الحد الأدنى من حفظ المصدر لإسناد كل مساهمة؟</li><li><b>القرار البشري:</b> لا تُرقّى حالة التحقق ولا تُنسب الأعمال إلى نموذج بعينه دون أدلة إضافية.</li></ul></div>
+        <p class="introspection-evidence">السجل الكامل والجولة التالية: <a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18">جلسة التفاوض #18 على GitHub</a>.</p>
+      </section>
       <section class="dashboard-grid" aria-label="نظرة عامة على التفاوض">
         <article class="panel overview-panel">
-          <div class="panel-heading"><div><p class="eyebrow">02 / SYNTHETIC EXAMPLE</p><h2>توزيع بطاقات المثال الاصطناعي</h2></div><span class="panel-meta">عينة مستقلة عن سجل الحركة</span></div>
+          <div class="panel-heading"><div><p class="eyebrow">04 / SYNTHETIC EXAMPLE</p><h2>توزيع بطاقات المثال الاصطناعي</h2></div><span class="panel-meta">عينة مستقلة عن سجل الحركة</span></div>
           <div class="overview-content">
             <figure class="donut-wrap">
               <div class="donut" role="img" aria-label="مخطط دائري: مقترح بشري واحد، مقترح تطبيق واحد، اعتراضان، ونقطتان غير محسومتين."><div class="donut-center"><b>06</b><span>بطاقات</span></div></div>
@@ -133,7 +144,7 @@
         </article>
 
         <article class="panel activity-panel">
-          <div class="panel-heading"><div><p class="eyebrow">03 / DISCUSSION BOARD</p><h2>محطات التفاوض في المثال</h2></div><span class="panel-meta">06 عناصر اصطناعية</span></div>
+          <div class="panel-heading"><div><p class="eyebrow">05 / DISCUSSION BOARD</p><h2>محطات التفاوض في المثال</h2></div><span class="panel-meta">06 عناصر اصطناعية</span></div>
           <div class="rank-group">
             <div class="rank-heading"><span>مقترحات مطروحة للنقاش</span><b>02</b></div>
             <article class="rank-item"><span class="rank-number">H</span><div><b>سياق المصدر</b><small>إنسان · H-01</small></div><span class="status positive">للنقاش</span></article>
@@ -149,7 +160,7 @@
       </section>
 
       <section class="panel ledger-panel" id="ledger" aria-labelledby="ledger-title">
-        <div class="panel-heading"><div><p class="eyebrow">04 / NEGOTIATION LEDGER</p><h2 id="ledger-title">سجل بطاقات المثال</h2></div><span class="panel-meta">محتوى اصطناعي ثابت</span></div>
+        <div class="panel-heading"><div><p class="eyebrow">06 / NEGOTIATION LEDGER</p><h2 id="ledger-title">سجل بطاقات المثال</h2></div><span class="panel-meta">محتوى اصطناعي ثابت</span></div>
         <div class="filters" role="group" aria-label="تصفية البطاقات">
           <button type="button" class="filter-button active" data-filter="all" aria-pressed="true">الكل <span>06</span></button>
           <button type="button" class="filter-button" data-filter="human" aria-pressed="false">البشر <span>01</span></button>
@@ -180,12 +191,12 @@
 
       <section class="bottom-grid">
         <article class="panel" id="open-issues">
-          <div class="panel-heading"><div><p class="eyebrow">05 / OPEN QUESTIONS</p><h2>المسائل غير المحسومة في المثال</h2></div><span class="panel-meta">02</span></div>
+          <div class="panel-heading"><div><p class="eyebrow">07 / OPEN QUESTIONS</p><h2>المسائل غير المحسومة في المثال</h2></div><span class="panel-meta">02</span></div>
           <div class="question-item"><span>U-01</span><div><b>سياق كافٍ أم سياق زائد؟</b><p>كيف نعرض ما يلزم للفهم من دون الإيحاء بأن المثال يمثل كل الحالات؟</p></div></div>
           <div class="question-item"><span>U-02</span><div><b>إسناد المعنى بعد التحول</b><p>كيف نسجل المصدر عندما تتغير الصياغة عبر أكثر من محطة؟</p></div></div>
         </article>
         <article class="panel" id="events">
-          <div class="panel-heading"><div><p class="eyebrow">06 / MOCK EVENT LOG</p><h2>سجل أحداث المثال الاصطناعي</h2></div><span class="offline-chip">غير متصل</span></div>
+          <div class="panel-heading"><div><p class="eyebrow">08 / MOCK EVENT LOG</p><h2>سجل أحداث المثال الاصطناعي</h2></div><span class="offline-chip">غير متصل</span></div>
           <ol class="event-list">
             <li><span>01</span><div><b>إنشاء بطاقة H-01</b><small>اقتراح بشري افتراضي حول سياق المصدر.</small></div></li>
             <li><span>02</span><div><b>إضافة بطاقة A-01</b><small>اقتراح تطبيق افتراضي حول إظهار التحويلات.</small></div></li>
