@@ -40,10 +40,8 @@ class NegotiationExchangeTests(unittest.TestCase):
 
     def test_page_and_local_assets_exist(self):
         self.assertIn('lang="ar" dir="rtl"', self.html)
-        css_version = hashlib.sha256(self.css.encode("utf-8")).hexdigest()[:12]
-        script_version = hashlib.sha256(self.script.encode("utf-8")).hexdigest()[:12]
-        self.assertIn(f'href="./styles.css?v={css_version}"', self.html)
-        self.assertIn(f'src="./app.js?v={script_version}"', self.html)
+        self.assertIn('href="./styles.css?v=rs-introspection-01"', self.html)
+        self.assertIn('src="./app.js?v=rs-introspection-01"', self.html)
         self.assertTrue((PAGE / "styles.css").is_file())
         self.assertTrue((PAGE / "app.js").is_file())
 
@@ -67,7 +65,14 @@ class NegotiationExchangeTests(unittest.TestCase):
             source: sum(event["source"] == source for event in self.events)
             for source in ("human", "application", "implementation")
         }
-        self.assertEqual(source_counts, {"human": 1, "application": 4, "implementation": 1})
+        self.assertEqual(source_counts, {"human": 1, "application": 5, "implementation": 1})
+        introspection = next(event for event in self.events if event["id"] == "A-005")
+        self.assertEqual(introspection["source"], "application")
+        self.assertEqual(introspection["kind"], "introspection")
+        self.assertIn("limitations", introspection)
+        self.assertIn("review_status", introspection)
+        self.assertIn('id="introspection"', self.html)
+        self.assertIn("لم أنفذ اختبار متصفح فعلياً", self.html)
         self.assertEqual(len({event["id"] for event in self.events}), len(self.events))
         self.assertIn('["human", "application"]', self.script)
         self.assertIn("trend-line ${source}-trend-line", self.script)

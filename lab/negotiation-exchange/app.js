@@ -26,7 +26,8 @@ const kindLabels = {
   direction: "توجيه",
   review: "مراجعة",
   proposal: "مقترح",
-  "page-update": "تنفيذ"
+  "page-update": "تنفيذ",
+  introspection: "استبطان ذاتي"
 };
 const seriesColors = { human: "#16c79a", application: "#5c9ee8" };
 
@@ -125,7 +126,7 @@ function renderActivityLog(events) {
     const row = document.createElement("tr");
     const cells = [
       event.id,
-      actorLabels[event.source],
+      event.station ? `${actorLabels[event.source]} · ${event.station}` : actorLabels[event.source],
       kindLabels[event.kind],
       event.label,
       event.reference,
