@@ -54,7 +54,7 @@
       "station_id": "gemini",
       "display_name": "Gemini",
       "onboarding_status": "DOCUMENTED_CONFIGURATION_UNVERIFIED",
-      "station_connection_status": "CONFIGURED_UNVERIFIED",
+      "station_connection_status": "DOCUMENTED_CONFIGURATION_UNVERIFIED",
       "github_write_status": "NOT_GRANTED_BY_AIC",
       "identity_status": "NOT_VERIFIED",
       "repository_evidence": ["docs/GEMINI_STATION_SETUP.md", ".github/workflows/gemini-station.yml"],

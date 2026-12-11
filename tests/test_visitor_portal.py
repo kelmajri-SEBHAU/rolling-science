@@ -9,7 +9,17 @@ PORTAL = ROOT / "portal"
 
 class VisitorPortalSmokeTests(unittest.TestCase):
     def test_required_portal_files_exist(self):
-        for name in ("index.html", "styles.css", "app.js", "visitor-manifest.json", "README.md"):
+        for name in (
+            "index.html",
+            "styles.css",
+            "app.js",
+            "visitor-manifest.json",
+            "README.md",
+            "cafe.html",
+            "ai-visitor-manifest.json",
+            "station-connection-registry.json",
+            "AI_STATION_ONBOARDING.md",
+        ):
             with self.subTest(name=name):
                 self.assertTrue((PORTAL / name).is_file())
 
@@ -55,6 +65,9 @@ class VisitorPortalSmokeTests(unittest.TestCase):
         )
         for station in registry["stations"]:
             with self.subTest(station=station["station_id"]):
+                self.assertIn(station["onboarding_status"], registry["station_status_values"])
+                self.assertIn(station["station_connection_status"], registry["station_status_values"])
+                self.assertIn(station["github_write_status"], registry["write_status_values"])
                 self.assertEqual(station["github_write_status"], "NOT_GRANTED_BY_AIC")
                 self.assertEqual(station["identity_status"], "NOT_VERIFIED")
 

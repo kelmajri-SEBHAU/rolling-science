@@ -33,7 +33,7 @@ The four pages use a shared two-layer design: a subject-specific presentation la
 
 The contribution form on each page stores drafts in browser `localStorage` under a page-specific key and supports manual JSON export/deletion. The record is not submitted to GitHub, a server, or an external station. A local contribution is not independently reviewed, accepted, approved by GP-001, or published. Browser storage can be lost when site data is cleared and is not a backup.
 
-These pages are a static front-end prototype. They do not implement central intake, authentication, moderation, server-side history, station routing, live telemetry, video capture, or automatic publication. Their display is not a replacement for the canonical research documents.
+These pages are a static front-end prototype. They do not implement central intake, authentication, moderation, server-side history, station routing or synchronization, live telemetry, video capture, or automatic publication. Their display is not a replacement for the canonical research documents.
 
 ## Functional boundaries
 
