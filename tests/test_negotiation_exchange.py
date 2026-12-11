@@ -65,14 +65,20 @@ class NegotiationExchangeTests(unittest.TestCase):
             source: sum(event["source"] == source for event in self.events)
             for source in ("human", "application", "implementation")
         }
-        self.assertEqual(source_counts, {"human": 1, "application": 5, "implementation": 1})
+        self.assertEqual(source_counts, {"human": 3, "application": 8, "implementation": 1})
         introspection = next(event for event in self.events if event["id"] == "A-005")
         self.assertEqual(introspection["source"], "application")
         self.assertEqual(introspection["kind"], "introspection")
         self.assertIn("limitations", introspection)
         self.assertIn("review_status", introspection)
+        self.assertEqual(
+            {event["id"] for event in self.events if event["id"] in {"H-002", "H-003", "A-006", "A-007", "A-008"}},
+            {"H-002", "H-003", "A-006", "A-007", "A-008"},
+        )
+        self.assertIn("Issue #18 comment 7633571927", self.html)
+        self.assertIn("لم يظهر كتعليق مستقل في القضية عند الفحص", self.html)
         self.assertIn('id="introspection"', self.html)
-        self.assertIn("لم أنفذ اختبار متصفح فعلياً", self.html)
+        self.assertIn("لم يُنفذ اختبار متصفح فعلي في جولة الاستبطان الأصلية", self.html)
         self.assertEqual(len({event["id"] for event in self.events}), len(self.events))
         self.assertIn('["human", "application"]', self.script)
         self.assertIn("trend-line ${source}-trend-line", self.script)
@@ -95,8 +101,10 @@ class NegotiationExchangeTests(unittest.TestCase):
         self.assertIn("../lab/negotiation-exchange/", (ROOT / "portal/index.html").read_text(encoding="utf-8"))
 
     def test_page_resources_are_local_and_no_network_or_storage_apis_are_used(self):
-        for _, _, reference in self.parser.references:
-            self.assertFalse(re.match(r"^(?:https?:)?//", reference), reference)
+        for tag, name, reference in self.parser.references:
+            if re.match(r"^(?:https?:)?//", reference):
+                self.assertEqual((tag, name), ("a", "href"), reference)
+                continue
             if not reference.startswith("#"):
                 target = (PAGE / urlsplit(reference).path).resolve()
                 self.assertTrue(target.is_file(), reference)
