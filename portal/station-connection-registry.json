@@ -3,7 +3,7 @@
   "schema_version": "0.1",
   "status": "PREPARATION_ONLY",
   "last_updated": "2026-12-11",
-  "repository": "https://github.com/kelmajri-SEBHAU/rolling-science",
+  "repository": "https://github.com/kelmajri-glitch/rolling-science",
   "readiness_guide": "./AI_STATION_ONBOARDING.md",
   "owner_decision": "PENDING_OWNER",
   "cafe_connection": {
