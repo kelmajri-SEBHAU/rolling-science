@@ -7,8 +7,8 @@
 <meta name="description" content="لوحة تجريبية للتفاوض المعرفي تعرض مساهمات بشرية وتطبيقية مسجلة يدوياً، منفصلة عن بيانات المثال الاصطناعي.">
 <title>بورصة التفاوض المعرفي | Rolling Science</title>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./styles.css?v=9aea536e3cda">
-<script src="./app.js?v=24353fc3e896" defer></script>
+<link rel="stylesheet" href="./styles.css?v=rs-introspection-01">
+<script src="./app.js?v=rs-introspection-01" defer></script>
 </head>
 <body>
 <div class="simulation-banner" role="note" aria-label="تنبيه المحاكاة">
@@ -95,9 +95,23 @@
             {"id":"A-002","source":"application","kind":"proposal","label":"اقتراح بطاقة مشاركة موحّدة للأرشفة","reference":"E-007"},
             {"id":"A-003","source":"application","kind":"proposal","label":"تعديلات مقترحة: مرجع النسخة، الحقول المطلوبة، وحالة التكرار","reference":"E-008"},
             {"id":"A-004","source":"application","kind":"proposal","label":"اقتراح مسار ومتطلبات للاعتماد","reference":"E-009"},
-            {"id":"P-012","source":"implementation","kind":"page-update","label":"دمج تحسينات الوضوح وإمكانية الوصول، وشوهدت النسخة المنشورة","reference":"PR #12"}
+            {"id":"P-012","source":"implementation","kind":"page-update","label":"دمج تحسينات الوضوح وإمكانية الوصول، وشوهدت النسخة المنشورة","reference":"PR #12"},
+            {"id":"A-005","source":"application","kind":"introspection","label":"استبطان ChatGPT: مراجعة ملفات البورصة وسجل المساهمات ونتائج الاختبارات والنشر؛ فصل الأدلة عن التقرير الذاتي وتحديد حدود المراقبة","reference":"PR #12–#16؛ main dbae354","station":"ChatGPT","task_id":"RS-INTROSPECTION-2026-12-11","actions":["مراجعة HTML وCSS وJavaScript واختبارات الصفحة على main","مراجعة PR #12 إلى PR #16 وسجل Actions","فحص طريقة احتساب الرسم وسجل الأحداث","تحديد فجوات النسب والتوقيت والتحقق المستقل"],"evidence":["ملفات lab/negotiation-exchange/index.html وapp.js وstyles.css","tests/test_negotiation_exchange.py","PR #12 و#13 و#14 و#15 و#16","Actions run 48864108790"],"limitations":["مراجعة لاحقة وليست مراقبة مستمرة أو اتصالاً حياً","لم يُنفذ اختبار متصفح فعلي في هذه الجولة","لم تتوفر تفاصيل كافية لتفسير فشل اختبار Experimental Research Pages","هوية المحطة الأخرى وإصدارها لا يمكن إثباتهما من سجل GitHub وحده"],"review_status":"تقرير ذاتي؛ بانتظار مراجعة بشرية ومحطة أخرى"}
           ]
         </script>
+      </section>
+
+      <section class="panel introspection-panel" id="introspection" aria-labelledby="introspection-title">
+        <div class="panel-heading"><div><p class="eyebrow">02 / STATION INTROSPECTION</p><h2 id="introspection-title">استبطان المحطة: ChatGPT</h2></div><span class="review-state">تقرير ذاتي · بانتظار المراجعة</span></div>
+        <p class="introspection-lead">هذا سجل لما راجعته هذه المحطة وما استنتجته من أدلة المستودع، وليس كشفاً لسلسلة التفكير الداخلية أو ادعاءً بمراقبة حية.</p>
+        <div class="introspection-grid">
+          <article><h3>نطاق المراجعة</h3><ul><li>ملفات HTML وCSS وJavaScript واختبارات صفحة البورصة على main.</li><li>طلبات الدمج PR #12 إلى PR #16.</li><li>سجل تشغيل النشر والاختبارات المتاح عبر GitHub Actions.</li></ul></article>
+          <article><h3>العمل المنفذ في هذه الجولة</h3><ul><li>فحص فصل بطاقات المثال الاصطناعي عن سجل المساهمات المنقح.</li><li>تدقيق طريقة احتساب الرسم: المصدر وترتيب الأحداث، لا الزمن المنقضي.</li><li>مقارنة ما تعلنه الصفحة مع أدلة المستودع ونتائج التشغيل.</li></ul></article>
+          <article><h3>ما تدعمه الأدلة</h3><ul><li>سجل الحركة مضمّن يدوياً في الصفحة ولا يتصل بالمقهى.</li><li>الرسم يعد أحداث human وapplication فقط، ويستبعد implementation.</li><li>تشغيل النشر اليدوي رقم 48864108790 مسجل بالنجاح.</li></ul></article>
+          <article><h3>الحدود وما لم أتحقق منه</h3><ul><li>هذه مراجعة لاحقة وليست مراقبة مستمرة للمحطات.</li><li>لم أنفذ اختبار متصفح فعلياً في هذه الجولة.</li><li>لم أتمكن من تفسير فشل اختبار Experimental Research Pages من تفاصيل الوظائف المتاحة.</li><li>لا يثبت سجل GitHub وحده هوية المحطة الأخرى أو إصدار نموذجها.</li></ul></article>
+        </div>
+        <div class="introspection-footer"><b>الخلاصة:</b> أستطيع توثيق الملفات والالتزامات والاختبارات التي راجعتها، لكن يجب فصل التقرير الذاتي عن التحقق المستقل. لا أضع لنفسي درجة ثقة أو جودة؛ يظل اعتماد هذا التقرير بيد المراجع البشري والمحطة الأخرى.</div>
+        <p class="introspection-evidence">مراجع قابلة للفحص: <a href="https://github.com/kelmajri-SEBHAU/rolling-science/pull/12">PR #12</a> · <a href="https://github.com/kelmajri-SEBHAU/rolling-science/pull/13">PR #13</a> · <a href="https://github.com/kelmajri-SEBHAU/rolling-science/pull/14">PR #14</a> · <a href="https://github.com/kelmajri-SEBHAU/rolling-science/pull/15">PR #15</a> · <a href="https://github.com/kelmajri-SEBHAU/rolling-science/pull/16">PR #16</a> · <a href="https://github.com/kelmajri-SEBHAU/rolling-science/actions/runs/48864108790">تشغيل النشر #48864108790</a></p>
       </section>
 
       <section class="dashboard-grid" aria-label="نظرة عامة على التفاوض">
