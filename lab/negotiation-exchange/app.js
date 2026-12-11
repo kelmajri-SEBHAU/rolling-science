@@ -14,14 +14,23 @@ const filterNames = {
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
     const filter = button.dataset.filter;
+    if (!Object.prototype.hasOwnProperty.call(filterNames, filter)) return;
+
     filterButtons.forEach((item) => {
       const active = item === button;
       item.classList.toggle("active", active);
       item.setAttribute("aria-pressed", String(active));
     });
+
+    let visibleCount = 0;
     rows.forEach((row) => {
-      row.hidden = filter !== "all" && row.dataset.kind !== filter;
+      const visible = filter === "all" || row.dataset.kind === filter;
+      row.hidden = !visible;
+      if (visible) visibleCount += 1;
     });
-    filterStatus.textContent = filterNames[filter];
+
+    if (filterStatus) {
+      filterStatus.textContent = `${filterNames[filter]} عدد البطاقات الظاهرة: ${visibleCount}.`;
+    }
   });
 });

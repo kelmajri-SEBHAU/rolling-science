@@ -22,3 +22,28 @@ footer{display:flex;justify-content:space-between;gap:15px;padding:19px max(4vw,
 @media(max-width:620px){.simulation-banner{align-items:flex-start;justify-content:flex-start;flex-wrap:wrap;gap:2px 8px;padding:7px 12px;font-size:.68rem}.simulation-banner strong{white-space:normal}.simulation-banner>span:last-child{width:100%;padding-inline-start:16px}.topbar{display:block;padding:11px 16px}.topbar nav{margin-top:10px;gap:7px 13px}.topbar nav a{font-size:.68rem}main{width:calc(100% - 28px)}.intro{padding:34px 0 20px;gap:21px}.intro h1{font-size:2.55rem}.intro-copy{font-size:.9rem}.board-card,.panel{padding:17px}.metric{min-height:96px;padding:11px}.section-heading{align-items:flex-start}.section-heading h2{font-size:1.15rem}.unit-label{max-width:105px;text-align:left}.chart svg{min-width:520px}.chart{overflow-x:auto}.chart-key{font-size:.66rem}.filters{gap:6px}.filter-button{padding:7px 9px;font-size:.68rem}.lower-grid{grid-template-columns:1fr}.closing-note{padding:14px}footer{flex-direction:column;padding:17px 14px}}
 @media(max-width:390px){.brand small{font-size:.6rem}.metric-grid{gap:7px}.metric>span{font-size:.66rem}.filter-button{gap:5px;padding:6px 7px}.section-heading{gap:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+/* Keyboard visibility and status explanations */
+a:focus-visible,
+button:focus-visible,
+[tabindex="0"]:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:3px;
+}
+.table-wrap:focus-visible{border-color:var(--gold)}
+.status-guide{
+  margin-top:16px;
+  padding:16px 18px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:#0d202d;
+}
+.status-guide h3{margin:0 0 10px;font-size:.9rem}
+.status-guide dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.status-guide dl div{min-width:0}
+.status-guide dt{color:var(--gold);font-size:.76rem;font-weight:800}
+.status-guide dd{margin:4px 0 0;color:var(--muted);font-size:.7rem}
+.status-guide>p{margin:12px 0 0;color:var(--muted);font-size:.67rem}
+@media(max-width:620px){
+  .status-guide dl{grid-template-columns:1fr}
+}

@@ -70,6 +70,12 @@ class NegotiationExchangeTests(unittest.TestCase):
         self.assertIn("addEventListener", self.script)
         self.assertIn("@media(max-width:620px)", self.css)
         self.assertIn("prefers-reduced-motion:reduce", self.css)
+        self.assertIn(":focus-visible", self.css)
+        self.assertIn('class="status-guide"', self.html)
+        self.assertIn("H-OBJ-01", self.html)
+        self.assertIn("A-OBJ-01", self.html)
+        self.assertIn('role="status" aria-live="polite" aria-atomic="true"', self.html)
+        self.assertIn("عدد البطاقات الظاهرة", self.script)
 
 
 if __name__ == "__main__":
