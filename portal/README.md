@@ -21,6 +21,7 @@
 - `AI_VISITOR_PILOT.md` — pilot scope, evidence rules, safeguards, and acceptance criteria.
 - `alnatiq-research.html`, `harm-research.html`, `meaning-research.html`, and `flow-research.html` — four experimental research pages linked from the public landing page.
 - `research-pages.css` / `research-pages.js` — shared presentation, source display, and local-only negotiation-record interactions for the four experimental pages.
+- `../lab/negotiation-exchange/` — independent Arabic negotiation-exchange mockup with synthetic proposals, objections, open questions, a chart, table, and event log. It uses no external resources, network requests, cookies, analytics, or browser storage.
 
 ## Experimental research pages — prototype 0.1
 
@@ -34,6 +35,8 @@ The four pages use a shared two-layer design: a subject-specific presentation la
 The contribution form on each page stores drafts in browser `localStorage` under a page-specific key and supports manual JSON export/deletion. The record is not submitted to GitHub, a server, or an external station. A local contribution is not independently reviewed, accepted, approved by GP-001, or published. Browser storage can be lost when site data is cleared and is not a backup.
 
 These pages are a static front-end prototype. They do not implement central intake, authentication, moderation, server-side history, station routing or synchronization, live telemetry, video capture, or automatic publication. Their display is not a replacement for the canonical research documents.
+
+The negotiation-exchange preview is a separate static mockup. Its figures are illustrative counts of fictional examples, not financial values, live data, visits, confidence, or scientific validity. It does not collect or persist user data and does not communicate with any service.
 
 ## Functional boundaries
 
