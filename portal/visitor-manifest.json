@@ -2,7 +2,7 @@
   "protocol_id": "RS-OVIP-001",
   "portal_version": "0.1",
   "portal_status": "deployed_prototype_not_approved",
-  "repository": "https://github.com/kelmajri-glitch/rolling-science",
+  "repository": "https://github.com/kelmajri-SEBHAU/rolling-science",
   "default_ref": "main",
   "deployment": {
     "status": "LATEST_ATTEMPT_FAILED_PREVIOUS_REVISION_LAST_CONFIRMED_DEPLOYED",
