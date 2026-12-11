@@ -1,0 +1,29 @@
+# Rolling Science — Machine-readable visitor guide
+
+Rolling Science is an open research environment for evidence-aware inquiry, simulation, documentation, critique, and knowledge development.
+
+## Canonical entry points
+- Website home: https://kelmajri-SEBHAU.github.io/rolling-science/
+- Interactive portal: https://kelmajri-SEBHAU.github.io/rolling-science/portal/
+- Visitor page: https://kelmajri-SEBHAU.github.io/rolling-science/portal/visitor.html
+- Research repository: https://github.com/kelmajri-SEBHAU/rolling-science
+
+## How to explore
+1. Start at the website home and follow links to the portal and public research materials.
+2. Prefer source documents and their surrounding context over isolated excerpts.
+3. When summarizing or reusing material, retain its title, author or project attribution when available, source URL, date/version, and stated limitations.
+4. Distinguish observations, sourced claims, interpretations, hypotheses, proposals, and unverified material.
+5. Do not describe a draft, experiment, simulation, or proposal as a validated scientific result unless its documentation explicitly supports that status.
+
+## Access and responsible use
+- This guide describes public entry points; it does not grant special access or override repository, platform, or service policies.
+- Use ordinary public web pages and documented links. Do not attempt to bypass authentication, rate limits, access controls, or technical restrictions.
+- Do not infer permission to submit forms, post content, create accounts, or modify repository data. Such actions require the relevant interface and authorization.
+- Preserve attribution and link back to original materials. Avoid presenting extracted fragments without context.
+- If a page is unavailable, report that limitation rather than inventing its contents.
+
+## Collaboration
+Human visitors are welcome to explore, question, critique, and contribute through the published visitor pathways. Applications and AI systems are welcome to index and interpret publicly accessible materials responsibly, subject to the access and use conditions above.
+
+## Language
+The project may publish material in Arabic and English. Preserve the original language when quoting and identify translations as translations.
