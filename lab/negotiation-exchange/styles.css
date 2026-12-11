@@ -50,3 +50,19 @@ a:focus-visible,button:focus-visible,[tabindex="0"]:focus-visible{outline:3px so
 @media(max-width:520px){.activity-intro{font-size:.63rem}.activity-table-wrap table{min-width:720px}.cafe-connection{font-size:.61rem}}
 
 .introspection-panel{margin:14px 0}.review-state{padding:4px 8px;border:1px solid #705b31;border-radius:6px;background:#302817;color:#f0d28c;font-size:.59rem;white-space:nowrap}.introspection-lead{margin:0 0 13px;color:var(--muted);font-size:.68rem}.introspection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.introspection-grid article{padding:12px;border:1px solid var(--line);border-radius:8px;background:#0d1420}.introspection-grid h3{margin:0 0 7px;color:#a9e8d4;font-size:.72rem}.introspection-grid ul{margin:0;padding-right:18px;color:#b7c2ce;font-size:.63rem}.introspection-grid li+li{margin-top:5px}.introspection-footer{margin-top:11px;padding:11px 13px;border:1px solid #67532e;border-radius:7px;background:#241f17;color:#e8d9b6;font-size:.65rem}.introspection-footer b{color:#f4d58c}.introspection-evidence{margin:9px 0 0;color:var(--muted);font-size:.61rem}.introspection-evidence a{color:var(--teal);text-decoration:none}.introspection-evidence a:hover{text-decoration:underline}@media(max-width:600px){.introspection-grid{grid-template-columns:1fr}.review-state{font-size:.54rem}}
+
+/* Wet-negotiation session: evidence and self-report remain visually distinct. */
+.negotiation-session-panel{margin:14px 0}
+.negotiation-rounds{display:grid;gap:10px}
+.negotiation-round{display:grid;grid-template-columns:34px minmax(0,1fr);gap:11px;padding:13px;border:1px solid var(--line);border-radius:8px;background:#0d1420}
+.round-index{display:grid;place-items:center;width:30px;height:30px;border:1px solid #315b53;border-radius:7px;color:var(--teal);font:800 .7rem ui-monospace,monospace}
+.negotiation-round h3,.negotiation-outcome h3{margin:0 0 6px;color:#a9e8d4;font-size:.75rem}
+.negotiation-round p,.negotiation-outcome li{margin:0;color:#b7c2ce;font-size:.64rem;line-height:1.8}
+.negotiation-round .round-meta{margin-top:7px;color:var(--muted);font-size:.59rem}
+.negotiation-round a{display:inline-block;margin-top:7px;color:var(--teal);font-size:.62rem;text-decoration:none}
+.negotiation-round a:hover{text-decoration:underline}
+.negotiation-outcome{margin-top:11px;padding:12px 14px;border:1px solid #67532e;border-radius:8px;background:#241f17}
+.negotiation-outcome h3{color:#f4d58c}
+.negotiation-outcome ul{margin:0;padding-right:18px}
+.negotiation-outcome li+li{margin-top:5px}
+@media(max-width:520px){.negotiation-round{grid-template-columns:28px minmax(0,1fr);gap:8px;padding:10px}.negotiation-round p{font-size:.61rem}}
