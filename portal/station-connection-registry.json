@@ -1,0 +1,114 @@
+{
+  "registry_id": "RS-AIC-STATION-CONNECTION-001",
+  "schema_version": "0.1",
+  "status": "PREPARATION_ONLY",
+  "last_updated": "2026-12-11",
+  "repository": "https://github.com/kelmajri-glitch/rolling-science",
+  "readiness_guide": "./AI_STATION_ONBOARDING.md",
+  "owner_decision": "PENDING_OWNER",
+  "cafe_connection": {
+    "public_repository": "PUBLIC_REPOSITORY; station-specific read verification pending",
+    "live_cafe_page": "UNVERIFIED",
+    "local_contribution_record": "IMPLEMENTED_IN_PORTAL_SOURCE; deployed behavior unverified",
+    "automatic_repository_write": false,
+    "automatic_commit_or_push": false,
+    "automatic_pull_request": false,
+    "automatic_merge_or_approval": false,
+    "credentials_in_portal": false
+  },
+  "station_status_values": [
+    "EXISTING_AIC_RECORD",
+    "REQUESTED_NOT_CONFIGURED",
+    "DOCUMENTED_CONFIGURATION_UNVERIFIED",
+    "NOT_ASSESSED"
+  ],
+  "write_status_values": [
+    "NOT_GRANTED_BY_AIC",
+    "CONFIGURED_UNVERIFIED",
+    "VERIFIED",
+    "FAILED",
+    "NOT_ASSESSED"
+  ],
+  "stations": [
+    {
+      "station_id": "chatgpt",
+      "display_name": "ChatGPT",
+      "onboarding_status": "EXISTING_AIC_RECORD",
+      "station_connection_status": "NOT_ASSESSED",
+      "github_write_status": "NOT_GRANTED_BY_AIC",
+      "identity_status": "NOT_VERIFIED",
+      "repository_evidence": ["docs/projects/solhai-dss/introspection-cafe/observations/CHATGPT_POST_INJECTION_OBSERVATION_001.md"],
+      "notes": "An existing café observation is not evidence of a reusable GitHub connector or write permission."
+    },
+    {
+      "station_id": "microsoft-copilot",
+      "display_name": "Microsoft Copilot",
+      "onboarding_status": "EXISTING_AIC_RECORD",
+      "station_connection_status": "NOT_ASSESSED",
+      "github_write_status": "NOT_GRANTED_BY_AIC",
+      "identity_status": "NOT_VERIFIED",
+      "repository_evidence": ["docs/projects/solhai-dss/introspection-cafe/observations/COPILOT_SELF_REFLECTION_001.md"],
+      "notes": "An existing self-reflection is not evidence of a repository connector or write permission."
+    },
+    {
+      "station_id": "gemini",
+      "display_name": "Gemini",
+      "onboarding_status": "DOCUMENTED_CONFIGURATION_UNVERIFIED",
+      "station_connection_status": "CONFIGURED_UNVERIFIED",
+      "github_write_status": "NOT_GRANTED_BY_AIC",
+      "identity_status": "NOT_VERIFIED",
+      "repository_evidence": ["docs/GEMINI_STATION_SETUP.md", ".github/workflows/gemini-station.yml"],
+      "notes": "A Gemini-specific workflow is present; the setup record says the owner-side App, Actions configuration, and end-to-end operation remain unverified."
+    },
+    {
+      "station_id": "deepseek",
+      "display_name": "DeepSeek",
+      "onboarding_status": "REQUESTED_NOT_CONFIGURED",
+      "station_connection_status": "NOT_ASSESSED",
+      "github_write_status": "NOT_GRANTED_BY_AIC",
+      "identity_status": "NOT_VERIFIED",
+      "repository_evidence": [],
+      "notes": "No DeepSeek-specific repository integration is verified here; external products and community connectors are outside this repository inspection."
+    },
+    {
+      "station_id": "lusha",
+      "display_name": "Lusha",
+      "onboarding_status": "REQUESTED_NOT_CONFIGURED",
+      "station_connection_status": "NOT_ASSESSED",
+      "github_write_status": "NOT_GRANTED_BY_AIC",
+      "identity_status": "NOT_VERIFIED",
+      "repository_evidence": [],
+      "notes": "Owner-provided station label. Confirm the intended product, provider, interface, and GitHub integration before capability assessment."
+    },
+    {
+      "station_id": "mistral",
+      "display_name": "Mistral",
+      "onboarding_status": "REQUESTED_NOT_CONFIGURED",
+      "station_connection_status": "NOT_ASSESSED",
+      "github_write_status": "NOT_GRANTED_BY_AIC",
+      "identity_status": "NOT_VERIFIED",
+      "repository_evidence": [],
+      "notes": "Provider-specific connection method and repository permissions have not been assessed for this project."
+    },
+    {
+      "station_id": "perplexity",
+      "display_name": "Perplexity",
+      "onboarding_status": "REQUESTED_NOT_CONFIGURED",
+      "station_connection_status": "NOT_ASSESSED",
+      "github_write_status": "NOT_GRANTED_BY_AIC",
+      "identity_status": "NOT_VERIFIED",
+      "repository_evidence": [],
+      "notes": "Provider-specific connection method and repository permissions have not been assessed for this project."
+    },
+    {
+      "station_id": "kimi",
+      "display_name": "Kimi",
+      "onboarding_status": "REQUESTED_NOT_CONFIGURED",
+      "station_connection_status": "NOT_ASSESSED",
+      "github_write_status": "NOT_GRANTED_BY_AIC",
+      "identity_status": "NOT_VERIFIED",
+      "repository_evidence": [],
+      "notes": "Provider-specific connection method and repository permissions have not been assessed for this project."
+    }
+  ]
+}

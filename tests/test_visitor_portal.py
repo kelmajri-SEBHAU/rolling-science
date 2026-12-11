@@ -37,6 +37,32 @@ class VisitorPortalSmokeTests(unittest.TestCase):
         self.assertEqual(last_success["workflow_run_id"], 47076818861)
         self.assertEqual(deployment["live_revision_status"], "UNVERIFIED")
 
+    def test_aic_station_registry_is_linked_and_does_not_grant_write_access(self):
+        manifest = json.loads((PORTAL / "ai-visitor-manifest.json").read_text(encoding="utf-8"))
+        connection = manifest["station_connection"]
+        self.assertEqual(connection["status"], "PREPARATION_ONLY")
+        self.assertFalse(connection["aic_grants_repository_write"])
+        self.assertTrue(connection["station_specific_authorization_required_for_code_changes"])
+
+        registry_path = PORTAL / connection["registry"].removeprefix("./")
+        registry = json.loads(registry_path.read_text(encoding="utf-8"))
+        self.assertEqual(registry["registry_id"], "RS-AIC-STATION-CONNECTION-001")
+        self.assertEqual(registry["status"], "PREPARATION_ONLY")
+        station_ids = {station["station_id"] for station in registry["stations"]}
+        self.assertEqual(
+            station_ids,
+            {"chatgpt", "microsoft-copilot", "gemini", "deepseek", "lusha", "mistral", "perplexity", "kimi"},
+        )
+        for station in registry["stations"]:
+            with self.subTest(station=station["station_id"]):
+                self.assertEqual(station["github_write_status"], "NOT_GRANTED_BY_AIC")
+                self.assertEqual(station["identity_status"], "NOT_VERIFIED")
+
+        cafe = (PORTAL / "cafe.html").read_text(encoding="utf-8")
+        self.assertIn("station-connection-registry.json", cafe)
+        self.assertIn("AI_STATION_ONBOARDING.md", cafe)
+        self.assertIn('value="RS-AIC-STATION-VISIT-001"', cafe)
+
     def test_visit_schema_is_valid_json_and_supports_report_answers(self):
         schema = json.loads((ROOT / "access/ovip/VISIT_RECORD_SCHEMA.json").read_text(encoding="utf-8"))
         self.assertEqual(schema["properties"]["schema_version"]["const"], "0.1")

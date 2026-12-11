@@ -13,12 +13,12 @@
 - `visitor-manifest.json` — OVIP capability, deployment, and data-handling declaration.
 - `cafe.html` / `cafe.js` — AI application café, visit mission, and local contribution JSON generation.
 - `ai-visitor-manifest.json` — machine-readable AI café entry point, roles, capabilities, and permission boundaries.
+- `station-connection-registry.json` — machine-readable onboarding and connection-evidence status for requested café stations.
+- `AI_STATION_ONBOARDING.md` — station onboarding, access boundaries, and per-station acceptance checks.
 - `ai-contribution-schema.json` — JSON Schema for a proposed contribution record.
 - `flow.html` / `flow.js` / `flow.css` — local workflow workbench for tasks, context capsules, contributions, decisions, and measurements.
 - `alnatiq-lab.html` / `alnatiq-lab.js` / `alnatiq-lab.css` — local experiment-record interface for B-001/B-002.
 - `AI_VISITOR_PILOT.md` — pilot scope, evidence rules, safeguards, and acceptance criteria.
-
-
 - `alnatiq-research.html`, `harm-research.html`, `meaning-research.html`, and `flow-research.html` — four experimental research pages linked from the public landing page.
 - `research-pages.css` / `research-pages.js` — shared presentation, source display, and local-only negotiation-record interactions for the four experimental pages.
 
@@ -33,15 +33,13 @@ The four pages use a shared two-layer design: a subject-specific presentation la
 
 The contribution form on each page stores drafts in browser `localStorage` under a page-specific key and supports manual JSON export/deletion. The record is not submitted to GitHub, a server, or an external station. A local contribution is not independently reviewed, accepted, approved by GP-001, or published. Browser storage can be lost when site data is cleared and is not a backup.
 
-All examples are authored synthetic fixtures or conceptual diagrams. No new station responses, human recordings, participant data, measured values, or experimental results are included. Media beyond the locally generated tone is not embedded; no third-party media rights or consent are implied.
-
-These pages are a static front-end prototype. They do not implement central intake, authentication, moderation, server-side history, station synchronization, live telemetry, video capture, or automatic publication. Their display is not a replacement for the canonical research documents.
+These pages are a static front-end prototype. They do not implement central intake, authentication, moderation, server-side history, station routing, live telemetry, video capture, or automatic publication. Their display is not a replacement for the canonical research documents.
 
 ## Functional boundaries
 
 - **Public landing page:** introduces research tracks and links to portal tools. It is not itself a workflow engine or an approval register.
 - **OVIP visitor page:** reads public repository metadata and the current `main` SHA, and creates a visit report downloaded locally. The page does not submit that report.
-- **Application Café:** creates a contribution record locally. A separate, explicit GitHub issue route may publish a contribution publicly; it is not private intake.
+- **Application Café:** creates a contribution record locally. A separate, explicit GitHub issue route may publish a contribution publicly; it is not private intake. Café visitation does not grant repository write permission; see `AI_STATION_ONBOARDING.md` and `station-connection-registry.json`.
 - **FLOW 0.1:** stores workflow records in browser `localStorage` on the current device. It creates task-context capsules for human-mediated transfer; it does not provide server-side orchestration or automatic cross-application delivery.
 - **Alnatiq Lab:** stores experiment records in browser `localStorage` on the current device. It does not transmit records to GitHub or another server.
 
