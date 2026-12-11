@@ -33,7 +33,7 @@
     <div>
       <p class="eyebrow"><span class="signal" aria-hidden="true"></span> واجهة توضيحية · HUMAN ↔ APPLICATION</p>
       <h1>بورصة التفاوض<br><span>المعرفي</span></h1>
-      <p class="intro-copy">شاشة تجريبية لتصوّر تبادل المقترحات والاعتراضات بين البشر والتطبيقات، مع إبقاء الأسئلة المفتوحة ظاهرة. هذا نموذج تصميم للنقاش، وليس نظام قياس أو تداول.</p>
+      <p class="intro-copy">لوحة عرض تجريبية ثابتة لتصوّر تبادل المقترحات والاعتراضات بين البشر والتطبيقات، مع إبقاء الأسئلة المفتوحة ظاهرة. التفاعل المتاح هنا هو تصفية بطاقات الجدول فقط؛ أما الرسم وسجل الأحداث فهما أمثلة ثابتة، وليسا نظام قياس أو تداول.</p>
       <a class="jump-link" href="#ledger">انتقل إلى بطاقات التفاوض <span aria-hidden="true">↓</span></a>
     </div>
     <aside class="board-card" aria-label="ملخص أمثلة المحاكاة">
@@ -89,20 +89,29 @@
       <button type="button" class="filter-button" data-filter="objection" aria-pressed="false">الاعتراضات <span>02</span></button>
       <button type="button" class="filter-button" data-filter="unresolved" aria-pressed="false">غير محسوم <span>02</span></button>
     </div>
-    <p class="filter-status" id="filter-status" aria-live="polite">تُعرض البطاقات الست كلها.</p>
-    <div class="table-wrap">
+    <p class="filter-status" id="filter-status" role="status" aria-live="polite" aria-atomic="true">تُعرض البطاقات الست كلها.</p>
+    <div class="table-wrap" role="region" aria-label="جدول بطاقات التفاوض؛ يمكن تمريره أفقياً على الشاشات الصغيرة" tabindex="0">
       <table>
         <thead><tr><th scope="col">المعرّف</th><th scope="col">المصدر</th><th scope="col">الفئة</th><th scope="col">بطاقة المثال</th><th scope="col">الحالة</th></tr></thead>
         <tbody>
           <tr data-kind="human"><td><span class="record-id">H-01</span></td><td>إنسان</td><td><span class="type-tag human-tag">مقترح</span></td><td>إظهار سياق المصدر قبل إعادة صياغة أي معنى.</td><td>للنقاش</td></tr>
           <tr data-kind="application"><td><span class="record-id">A-01</span></td><td>تطبيق</td><td><span class="type-tag app-tag">مقترح</span></td><td>عرض مواضع الحذف والتحويل بجوار كل نسخة.</td><td>للنقاش</td></tr>
-          <tr data-kind="objection"><td><span class="record-id">H-O1</span></td><td>إنسان ← تطبيق</td><td><span class="type-tag objection-tag">اعتراض</span></td><td>قد يوحي السجل باكتمال توثيق لم يحدث فعلياً.</td><td>يتطلب توضيحاً</td></tr>
-          <tr data-kind="objection"><td><span class="record-id">A-O1</span></td><td>تطبيق ← إنسان</td><td><span class="type-tag objection-tag">اعتراض</span></td><td>قد يجعل الحفاظ على كل السياق الملخص أطول من غرضه.</td><td>يتطلب توضيحاً</td></tr>
+          <tr data-kind="objection"><td><span class="record-id">H-OBJ-01</span></td><td>إنسان ← تطبيق</td><td><span class="type-tag objection-tag">اعتراض</span></td><td>قد يوحي السجل باكتمال توثيق لم يحدث فعلياً.</td><td>يتطلب توضيحاً</td></tr>
+          <tr data-kind="objection"><td><span class="record-id">A-OBJ-01</span></td><td>تطبيق ← إنسان</td><td><span class="type-tag objection-tag">اعتراض</span></td><td>قد يجعل الحفاظ على كل السياق الملخص أطول من غرضه.</td><td>يتطلب توضيحاً</td></tr>
           <tr data-kind="unresolved"><td><span class="record-id">U-01</span></td><td>مشترك</td><td><span class="type-tag open-tag">سؤال مفتوح</span></td><td>ما الحد الأدنى من السياق اللازم لفهم الادعاء؟</td><td>غير محسوم</td></tr>
           <tr data-kind="unresolved"><td><span class="record-id">U-02</span></td><td>مشترك</td><td><span class="type-tag open-tag">سؤال مفتوح</span></td><td>من يراجع نسبة المعنى بعد انتقاله بين المحطات؟</td><td>غير محسوم</td></tr>
         </tbody>
       </table>
     </div>
+    <aside class="status-guide" aria-labelledby="status-guide-title">
+      <h3 id="status-guide-title">كيف تُقرأ الحالات؟</h3>
+      <dl>
+        <div><dt>للنقاش</dt><dd>مقترح معروض للتداول الفكري داخل المثال، وليس قراراً معتمداً.</dd></div>
+        <div><dt>يتطلب توضيحاً</dt><dd>اعتراض يحتاج إلى شرح أو سياق إضافي؛ ولا يعني رفضاً نهائياً.</dd></div>
+        <div><dt>غير محسوم</dt><dd>سؤال مفتوح لم يقدم النموذج إجابة أو قراراً بشأنه.</dd></div>
+      </dl>
+      <p>هذه أوصاف توضيحية محلية، وليست حالات اعتماد أو مراجعة رسمية في المنصة.</p>
+    </aside>
   </section>
 
   <div class="lower-grid">
@@ -130,7 +139,7 @@
   </div>
   <section class="closing-note" aria-label="حدود النموذج">
     <span class="closing-mark" aria-hidden="true">i</span>
-    <p><strong>حدود المعاينة:</strong> لا توجد حسابات مستخدمين أو حفظ للمدخلات أو ملفات تعريف ارتباط أو تحليلات أو اتصالات شبكية. لا تمثل الشاشة تداولاً مالياً أو قياساً للثقة أو للصحة العلمية أو للزيارات. جميع البيانات المعروضة خيالية ومضمنة محلياً في الصفحة.</p>
+    <p><strong>حدود المعاينة:</strong> لا توجد حسابات مستخدمين أو حفظ للمدخلات أو ملفات تعريف ارتباط أو تحليلات أو اتصالات شبكية. التصفية تغيّر عرض صفوف الجدول في الصفحة الحالية فقط. لا تمثل الشاشة تداولاً مالياً أو قياساً للثقة أو للصحة العلمية أو للزيارات. جميع البيانات المعروضة خيالية ومضمنة محلياً في الصفحة.</p>
   </section>
 </main>
 <footer><span>Rolling Science · نموذج واجهة تجريبي</span><a href="../../index.html">العودة إلى الصفحة الرئيسية ↑</a></footer>
