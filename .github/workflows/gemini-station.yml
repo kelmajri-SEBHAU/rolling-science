@@ -377,7 +377,7 @@ jobs:
               if (p.merged_at) problems.push(`PR #${p.number} was merged.`);
               if (p.base.ref !== def) problems.push(`PR #${p.number} does not target ${def}.`);
               if (!p.head.ref.startsWith('gemini/')) problems.push(`PR #${p.number} branch lacks gemini/ prefix.`);
-              if (!/OWNER_DECISION\\s*=\\s*PENDING_OWNER/.test(p.body || '')) problems.push(`PR #${p.number} lacks OWNER_DECISION = PENDING_OWNER.`);
+              if (!/OWNER_DECISION\s*=\s*PENDING_OWNER/.test(p.body || '')) problems.push(`PR #${p.number} lacks OWNER_DECISION = PENDING_OWNER.`);
               const files = await github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number: p.number, per_page: 100 });
               for (const f of files) if (protectedPaths.some(re => re.test(f.filename))) problems.push(`PR #${p.number} changes protected path ${f.filename}.`);
             }
@@ -385,5 +385,5 @@ jobs:
               ? ['Verification FAILED. Do not accept this result:', ...problems.map(x => '- ' + x)]
               : [`Verification passed: exactly one linked draft PR (#${mine[0].number}) found and checked.`];
             lines.push('', 'Detective check only: this reports violations after the run and cannot prevent writes. Repository rules are the preventive control. Commit identity attribution through the Contents API still requires an end-to-end test.');
-            await github.rest.issues.createComment({ owner, repo, issue_number: issueNumber, body: lines.join('\\n') });
+            await github.rest.issues.createComment({ owner, repo, issue_number: issueNumber, body: lines.join('\n') });
             if (problems.length) core.setFailed(problems.join(' '));
