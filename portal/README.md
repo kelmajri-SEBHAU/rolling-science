@@ -36,7 +36,7 @@ The contribution form on each page stores drafts in browser `localStorage` under
 
 These pages are a static front-end prototype. They do not implement central intake, authentication, moderation, server-side history, station routing or synchronization, live telemetry, video capture, or automatic publication. Their display is not a replacement for the canonical research documents.
 
-The negotiation-exchange preview is a separate static mockup. Its figures are illustrative counts of fictional examples, not financial values, live data, visits, confidence, or scientific validity. It does not collect or persist user data and does not communicate with any service.
+The negotiation-exchange board separates its manually curated conversation-activity series from the six fictional example cards. The two line series count recorded human- and application-origin entries in event order; they do not measure traffic, engagement, confidence, quality, or scientific validity. The cafe currently downloads contribution records locally and is not connected to the exchange board. No automatic intake, user storage, or external data transfer is implemented; any future cafe connection requires an approved privacy and review design.
 
 ## Functional boundaries
 

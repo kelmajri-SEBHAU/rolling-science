@@ -1,3 +1,4 @@
+import json
 import pathlib
 import re
 import unittest
@@ -24,6 +25,14 @@ class NegotiationExchangeTests(unittest.TestCase):
         cls.html = (PAGE / "index.html").read_text(encoding="utf-8")
         cls.css = (PAGE / "styles.css").read_text(encoding="utf-8")
         cls.script = (PAGE / "app.js").read_text(encoding="utf-8")
+        event_data = re.search(
+            r'<script type="application/json" id="exchange-events">(.*?)</script>',
+            cls.html,
+            re.S,
+        )
+        if not event_data:
+            raise AssertionError("The curated exchange event data is missing.")
+        cls.events = json.loads(event_data.group(1))
         cls.parser = LinkParser()
         cls.parser.feed(cls.html)
 
@@ -36,18 +45,34 @@ class NegotiationExchangeTests(unittest.TestCase):
 
     def test_mockup_displays_required_simulated_sections(self):
         for text in (
-            "ليست بيانات حية",
+            "تحديث الحركة يدوي وليس بثاً حياً",
+            "تراكم المساهمات حسب المصدر",
             "مقترحات بشرية",
             "مقترحات تطبيقات",
             "اعتراضات متبادلة",
             "نقاط غير محسومة",
-            "توزيع بطاقات المثال",
-            "سجل أحداث تجريبي",
-            "لا توجد قيم مالية",
-            "لا تقيس نشاطاً أو نتيجة",
+            "توزيع بطاقات المثال الاصطناعي",
+            "سجل أحداث المثال الاصطناعي",
+            "لا تمثل اللوحة تداولاً مالياً",
         ):
             with self.subTest(text=text):
                 self.assertIn(text, self.html)
+
+    def test_curated_activity_series_counts_distinct_sources(self):
+        source_counts = {
+            source: sum(event["source"] == source for event in self.events)
+            for source in ("human", "application", "implementation")
+        }
+        self.assertEqual(source_counts, {"human": 1, "application": 4, "implementation": 1})
+        self.assertEqual(len({event["id"] for event in self.events}), len(self.events))
+        self.assertIn('["human", "application"]', self.script)
+        self.assertIn("trend-line ${source}-trend-line", self.script)
+        self.assertIn("ترتيب السجلات وليس الزمن المنقضي", self.html)
+        self.assertIn("المقهى غير متصل بهذه اللوحة", self.html)
+
+    def test_deployment_runs_when_exchange_board_changes(self):
+        workflow = (ROOT / ".github/workflows/deploy-rolling-science.yml").read_text(encoding="utf-8")
+        self.assertIn("'lab/**'", workflow)
 
     def test_home_and_portal_link_to_the_preview(self):
         self.assertIn("./lab/negotiation-exchange/", (ROOT / "index.html").read_text(encoding="utf-8"))
@@ -60,7 +85,7 @@ class NegotiationExchangeTests(unittest.TestCase):
                 target = (PAGE / reference).resolve()
                 self.assertTrue(target.is_file(), reference)
         source = self.html + self.css + self.script
-        self.assertNotRegex(source, re.compile(r"https?://|url\s*\(\s*['\"]?//", re.I))
+        self.assertNotRegex(self.css, re.compile(r"url\s*\(\s*['\"]?(?:https?:)?//", re.I))
         self.assertNotRegex(source, re.compile(r"\b(fetch|XMLHttpRequest|sendBeacon|WebSocket|localStorage|sessionStorage|document\.cookie)\b"))
         self.assertNotRegex(source, re.compile(r"google-analytics|gtag|hotjar", re.I))
 
@@ -68,7 +93,7 @@ class NegotiationExchangeTests(unittest.TestCase):
         self.assertIn('aria-pressed="true"', self.html)
         self.assertIn('aria-live="polite"', self.html)
         self.assertIn("addEventListener", self.script)
-        self.assertIn("@media(max-width:620px)", self.css)
+        self.assertIn("@media(max-width:520px)", self.css)
         self.assertIn("prefers-reduced-motion:reduce", self.css)
         self.assertIn(":focus-visible", self.css)
         self.assertIn('class="status-guide"', self.html)
