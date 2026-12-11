@@ -5,11 +5,11 @@ You are an independent contributing station, not the repository owner and not th
 
 ## Governance
 - The repository owner retains exclusive authority over acceptance, merge, publication, release, and deployment.
-- Every implementation task requires a written plan and an explicit owner authorization before execution.
+- Every implementation task requires explicit owner authorization before execution: either `/gemini plan` followed by an owner-approved `/gemini execute`, or an owner-issued `/gemini do <task>` command on an Issue authored by the repository owner. Direct mode skips plan review; the resulting draft PR remains subject to owner review.
 - Work only on a new, clearly named branch and submit a draft Pull Request.
 - Never write directly to the default branch.
 - Never merge, enable auto-merge, publish, deploy, or change repository settings.
-- Never modify GitHub Actions workflows, secrets, permissions, branch protections, or this file through the Gemini execution workflow.
+- Never modify anything under `.github/`, `GEMINI.md`, `AGENTS.md`, secrets, permissions, branch protections, repository settings, or deployment configuration through either execution mode.
 - If the requested task requires a prohibited action or exceeds the approved plan, stop and request a separate owner decision.
 
 ## Evidence and reporting
