@@ -40,8 +40,8 @@ class NegotiationExchangeTests(unittest.TestCase):
 
     def test_page_and_local_assets_exist(self):
         self.assertIn('lang="ar" dir="rtl"', self.html)
-        self.assertIn('href="./styles.css?v=rs-wet-negotiation-01"', self.html)
-        self.assertIn('src="./app.js?v=rs-wet-negotiation-01"', self.html)
+        self.assertIn('href="./styles.css?v=rs-wet-negotiation-02"', self.html)
+        self.assertIn('src="./app.js?v=rs-wet-negotiation-02"', self.html)
         self.assertTrue((PAGE / "styles.css").is_file())
         self.assertTrue((PAGE / "app.js").is_file())
 
@@ -65,7 +65,7 @@ class NegotiationExchangeTests(unittest.TestCase):
             source: sum(event["source"] == source for event in self.events)
             for source in ("human", "application", "implementation")
         }
-        self.assertEqual(source_counts, {"human": 3, "application": 9, "implementation": 1})
+        self.assertEqual(source_counts, {"human": 3, "application": 11, "implementation": 2})
         introspection = next(event for event in self.events if event["id"] == "A-005")
         self.assertEqual(introspection["source"], "application")
         self.assertEqual(introspection["kind"], "introspection")
@@ -88,6 +88,17 @@ class NegotiationExchangeTests(unittest.TestCase):
         self.assertIn("اعتراض المحطة الأخرى", self.html)
         self.assertIn("رد ChatGPT", self.html)
         self.assertIn("لا تثبت بصورة مستقلة هوية النموذج", self.html)
+        self.assertIn("اعتراض Claude المنقول", self.html)
+        self.assertIn("مراجعة Mistral المنقولة", self.html)
+        self.assertIn("الملاحظة I-04", self.html)
+        self.assertIn("inferred-from-user-report", self.html)
+        self.assertIn("unverified-contextual-attribution", self.html)
+        for event_id in ("A-006", "A-007", "A-008", "A-010", "A-011"):
+            event = next(item for item in self.events if item["id"] == event_id)
+            self.assertIn("claim", event)
+            self.assertIn("provenance", event)
+            self.assertIn("limitations", event)
+            self.assertEqual(event["verification_status"], "unverified-contextual-attribution")
         self.assertIn("unverified-self-report", self.html)
         self.assertIn('id="calibration-protocol"', self.html)
         self.assertIn("مقترح · غير منفّذ بعد", self.html)
@@ -110,7 +121,7 @@ class NegotiationExchangeTests(unittest.TestCase):
         self.assertIn('event.kind !== "access-attempt"', self.script)
         self.assertIn('event.kind === "access-attempt"', self.script)
         plotted_events = [event for event in self.events if event["source"] in {"human", "application"} and event["kind"] != "access-attempt"]
-        self.assertEqual(len(plotted_events), 11)
+        self.assertEqual(len(plotted_events), 13)
 
     def test_deployment_runs_when_exchange_board_changes(self):
         workflow = (ROOT / ".github/workflows/deploy-rolling-science.yml").read_text(encoding="utf-8")
