@@ -9,17 +9,72 @@ PORTAL = ROOT / "portal"
 
 class VisitorPortalSmokeTests(unittest.TestCase):
     def test_required_portal_files_exist(self):
-        for name in ("index.html", "styles.css", "app.js", "visitor-manifest.json", "README.md"):
+        for name in (
+            "index.html",
+            "styles.css",
+            "app.js",
+            "visitor-manifest.json",
+            "README.md",
+            "cafe.html",
+            "ai-visitor-manifest.json",
+            "station-connection-registry.json",
+            "AI_STATION_ONBOARDING.md",
+        ):
             with self.subTest(name=name):
                 self.assertTrue((PORTAL / name).is_file())
 
-    def test_manifest_declares_local_only_collection(self):
+    def test_manifest_reports_deployment_and_local_only_collection_separately(self):
         manifest = json.loads((PORTAL / "visitor-manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["portal_status"], "prototype_not_deployed")
+        self.assertEqual(manifest["portal_status"], "deployed_prototype_not_approved")
         self.assertFalse(manifest["data_collection"]["server_submission"])
         self.assertFalse(manifest["data_collection"]["local_storage"])
         self.assertFalse(manifest["data_collection"]["cookies"])
         self.assertFalse(manifest["data_collection"]["analytics"])
+
+        deployment = manifest["deployment"]
+        self.assertEqual(
+            deployment["status"],
+            "LATEST_ATTEMPT_FAILED_PREVIOUS_REVISION_LAST_CONFIRMED_DEPLOYED",
+        )
+        latest = deployment["latest_attempt"]
+        self.assertEqual(latest["status"], "GITHUB_ACTIONS_DEPLOYMENT_FAILED")
+        self.assertEqual(latest["commit_sha"], "9cad9985b45e7e7234e8dc54bcfab603f1313415")
+        self.assertEqual(latest["workflow_run_id"], 47078239307)
+        self.assertEqual(latest["failed_step"], "Deploy to GitHub Pages")
+        self.assertIn("cause is not established", latest["observed_detail"])
+        last_success = deployment["last_successful"]
+        self.assertEqual(last_success["commit_sha"], "c85fbd68407d8019bb5d2512ea339786466e5f94")
+        self.assertEqual(last_success["workflow_run_id"], 47076818861)
+        self.assertEqual(deployment["live_revision_status"], "UNVERIFIED")
+
+    def test_aic_station_registry_is_linked_and_does_not_grant_write_access(self):
+        manifest = json.loads((PORTAL / "ai-visitor-manifest.json").read_text(encoding="utf-8"))
+        connection = manifest["station_connection"]
+        self.assertEqual(connection["status"], "PREPARATION_ONLY")
+        self.assertFalse(connection["aic_grants_repository_write"])
+        self.assertTrue(connection["station_specific_authorization_required_for_code_changes"])
+
+        registry_path = PORTAL / connection["registry"].removeprefix("./")
+        registry = json.loads(registry_path.read_text(encoding="utf-8"))
+        self.assertEqual(registry["registry_id"], "RS-AIC-STATION-CONNECTION-001")
+        self.assertEqual(registry["status"], "PREPARATION_ONLY")
+        station_ids = {station["station_id"] for station in registry["stations"]}
+        self.assertEqual(
+            station_ids,
+            {"chatgpt", "microsoft-copilot", "gemini", "deepseek", "lusha", "mistral", "perplexity", "kimi"},
+        )
+        for station in registry["stations"]:
+            with self.subTest(station=station["station_id"]):
+                self.assertIn(station["onboarding_status"], registry["station_status_values"])
+                self.assertIn(station["station_connection_status"], registry["station_status_values"])
+                self.assertIn(station["github_write_status"], registry["write_status_values"])
+                self.assertEqual(station["github_write_status"], "NOT_GRANTED_BY_AIC")
+                self.assertEqual(station["identity_status"], "NOT_VERIFIED")
+
+        cafe = (PORTAL / "cafe.html").read_text(encoding="utf-8")
+        self.assertIn("station-connection-registry.json", cafe)
+        self.assertIn("AI_STATION_ONBOARDING.md", cafe)
+        self.assertIn('value="RS-AIC-STATION-VISIT-001"', cafe)
 
     def test_visit_schema_is_valid_json_and_supports_report_answers(self):
         schema = json.loads((ROOT / "access/ovip/VISIT_RECORD_SCHEMA.json").read_text(encoding="utf-8"))
@@ -33,8 +88,8 @@ class VisitorPortalSmokeTests(unittest.TestCase):
         js = (PORTAL / "app.js").read_text(encoding="utf-8")
         html = (PORTAL / "index.html").read_text(encoding="utf-8")
         self.assertNotRegex(js, re.compile(r"localStorage|sessionStorage|sendBeacon", re.I))
-        self.assertNotRegex(js, re.compile(r"method\s*:\s*['\"]POST['\"]", re.I))
-        self.assertNotRegex(html, re.compile(r"<form[^>]+action\s*=", re.I))
+        self.assertNotRegex(js, re.compile(r"method\\s*:\\s*['\\\"]POST['\\\"]", re.I))
+        self.assertNotRegex(html, re.compile(r"<form[^>]+action\\s*=", re.I))
         self.assertNotRegex(html, re.compile(r"google-analytics|gtag|hotjar", re.I))
 
     def test_portal_downloads_json_locally(self):
