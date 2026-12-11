@@ -41,7 +41,7 @@ class NegotiationExchangeTests(unittest.TestCase):
     def test_page_and_local_assets_exist(self):
         self.assertIn('lang="ar" dir="rtl"', self.html)
         self.assertIn('href="./styles.css?v=rs-wet-negotiation-01"', self.html)
-        self.assertIn('src="./app.js?v=rs-introspection-01"', self.html)
+        self.assertIn('src="./app.js?v=rs-wet-negotiation-01"', self.html)
         self.assertTrue((PAGE / "styles.css").is_file())
         self.assertTrue((PAGE / "app.js").is_file())
 
