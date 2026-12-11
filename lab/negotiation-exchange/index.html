@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#08141e">
-<meta name="description" content="معاينة تفاعلية تجريبية لتفاوض معرفي بين البشر والتطبيقات، ببيانات اصطناعية فقط.">
+<meta name="theme-color" content="#090d16">
+<meta name="description" content="لوحة تجريبية للتفاوض المعرفي بين البشر والتطبيقات، ببيانات اصطناعية محلية فقط.">
 <title>بورصة التفاوض المعرفي | Rolling Science</title>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./styles.css">
@@ -14,134 +14,138 @@
 <div class="simulation-banner" role="note" aria-label="تنبيه المحاكاة">
   <span class="live-dot" aria-hidden="true"></span>
   <strong>محاكاة تجريبية — ليست بيانات حية</strong>
-  <span>كل البطاقات والأرقام أمثلة اصطناعية؛ لا تمثل زيارات أو ثقة أو صحة علمية، ولا توجد قيم مالية.</span>
+  <span>الأرقام والبطاقات أمثلة اصطناعية؛ لا تمثل نشاطاً فعلياً أو ثقة أو صحة علمية أو قيماً مالية.</span>
 </div>
-<header class="topbar">
-  <a class="brand" href="../../index.html" aria-label="العودة إلى Rolling Science">
-    <span class="brand-mark" aria-hidden="true">RS</span>
-    <span><b>Rolling Science</b><small>مختبر التفاوض · معاينة 0.1</small></span>
-  </a>
-  <nav aria-label="روابط الصفحة">
-    <a href="#overview">لوحة العرض</a>
-    <a href="#ledger">سجل المقترحات</a>
-    <a href="#events">سجل الأحداث</a>
-    <a href="../../portal/index.html">بوابة المنصة</a>
-  </nav>
-</header>
-<main>
-  <section class="intro" id="overview">
-    <div>
-      <p class="eyebrow"><span class="signal" aria-hidden="true"></span> واجهة توضيحية · HUMAN ↔ APPLICATION</p>
-      <h1>بورصة التفاوض<br><span>المعرفي</span></h1>
-      <p class="intro-copy">لوحة عرض تجريبية ثابتة لتصوّر تبادل المقترحات والاعتراضات بين البشر والتطبيقات، مع إبقاء الأسئلة المفتوحة ظاهرة. التفاعل المتاح هنا هو تصفية بطاقات الجدول فقط؛ أما الرسم وسجل الأحداث فهما أمثلة ثابتة، وليسا نظام قياس أو تداول.</p>
-      <a class="jump-link" href="#ledger">انتقل إلى بطاقات التفاوض <span aria-hidden="true">↓</span></a>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="../../index.html" aria-label="العودة إلى Rolling Science">
+      <span class="brand-mark" aria-hidden="true">RS</span>
+      <span><b>Rolling Science</b><small>مختبر التفاوض المعرفي</small></span>
+    </a>
+    <p class="side-label">مساحة العمل</p>
+    <nav aria-label="التنقل داخل لوحة التفاوض">
+      <a class="side-link selected" href="#overview"><span aria-hidden="true">◫</span> لوحة المؤشرات</a>
+      <a class="side-link" href="#ledger"><span aria-hidden="true">▤</span> المقترحات والاعتراضات</a>
+      <a class="side-link" href="#open-issues"><span aria-hidden="true">◇</span> المسائل المفتوحة</a>
+      <a class="side-link" href="#events"><span aria-hidden="true">↻</span> سجل الأحداث</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <span class="side-status"><i></i> نموذج محلي مستقل</span>
+      <a href="../../portal/index.html">بوابة Rolling Science ↗</a>
     </div>
-    <aside class="board-card" aria-label="ملخص أمثلة المحاكاة">
-      <div class="board-card-head"><span>نظرة على العينة التوضيحية</span><span class="sample-tag">SYNTHETIC</span></div>
-      <div class="metric-grid">
-        <div class="metric"><span>مقترحات بشرية</span><b>01</b><small>بطاقة مثال</small></div>
-        <div class="metric"><span>مقترحات تطبيقات</span><b>01</b><small>بطاقة مثال</small></div>
-        <div class="metric"><span>اعتراضات متبادلة</span><b>02</b><small>بطاقتا مثال</small></div>
-        <div class="metric open-metric"><span>نقاط غير محسومة</span><b>02</b><small>سؤالان مفتوحان</small></div>
-      </div>
-      <p class="metric-footnote">الأعداد تصف بطاقات هذا المثال الاصطناعي حصراً؛ ولا تقيس نشاطاً أو نتيجة.</p>
-    </aside>
-  </section>
+  </aside>
 
-  <section class="panel chart-panel" aria-labelledby="chart-title">
-    <div class="section-heading">
-      <div><p class="eyebrow">01 / EXAMPLE DISTRIBUTION</p><h2 id="chart-title">توزيع بطاقات المثال</h2></div>
-      <span class="unit-label">عدد البطاقات · توضيحي فقط</span>
-    </div>
-    <div class="chart-layout">
-      <figure class="chart" aria-labelledby="chart-title chart-caption">
-        <svg viewBox="0 0 760 240" role="img" aria-labelledby="plot-title plot-desc">
-          <title id="plot-title">مخطط البطاقات الاصطناعية حسب الفئة</title>
-          <desc id="plot-desc">عمود واحد لكل فئة: مقترح بشري واحد، مقترح تطبيق واحد، اعتراضان، ومسألتان مفتوحتان. هذه أعداد أمثلة وليست مؤشرات أداء.</desc>
-          <path class="gridline" d="M75 48H730 M75 106H730 M75 164H730"/>
-          <path class="axis" d="M75 20V194H730"/>
-          <text class="axis-label" x="48" y="53">2</text><text class="axis-label" x="48" y="111">1</text><text class="axis-label" x="48" y="169">0</text>
-          <rect class="bar human-bar" x="128" y="106" width="82" height="58" rx="8"/><text class="bar-value" x="169" y="96">1</text><text class="bar-label" x="169" y="219">بشر</text>
-          <rect class="bar app-bar" x="280" y="106" width="82" height="58" rx="8"/><text class="bar-value" x="321" y="96">1</text><text class="bar-label" x="321" y="219">تطبيقات</text>
-          <rect class="bar objection-bar" x="432" y="48" width="82" height="116" rx="8"/><text class="bar-value" x="473" y="38">2</text><text class="bar-label" x="473" y="219">اعتراضات</text>
-          <rect class="bar open-bar" x="584" y="48" width="82" height="116" rx="8"/><text class="bar-value" x="625" y="38">2</text><text class="bar-label" x="625" y="219">مفتوح</text>
-        </svg>
-        <figcaption id="chart-caption">تلخيص بصري لعدد أمثلة المحاكاة المعروضة في هذه الصفحة، دون قيم أو وحدات قياس أخرى.</figcaption>
-      </figure>
-      <div class="chart-key" aria-label="مفتاح المخطط">
-        <span><i class="key-dot human-dot"></i> مقترح بشري</span>
-        <span><i class="key-dot app-dot"></i> مقترح تطبيق</span>
-        <span><i class="key-dot objection-dot"></i> اعتراض متبادل</span>
-        <span><i class="key-dot open-dot"></i> نقطة غير محسومة</span>
-      </div>
-    </div>
-  </section>
+  <div class="workspace">
+    <header class="topbar">
+      <div class="crumb"><span>Rolling Science</span><b>/</b><strong>بورصة التفاوض المعرفي</strong></div>
+      <div class="top-meta"><span class="mode-chip">AR · RTL</span><span class="system-state"><i></i> محاكاة محلية</span></div>
+    </header>
 
-  <section class="panel ledger-panel" id="ledger" aria-labelledby="ledger-title">
-    <div class="section-heading">
-      <div><p class="eyebrow">02 / NEGOTIATION BOARD</p><h2 id="ledger-title">بطاقات التفاوض</h2></div>
-      <span class="unit-label">محتوى تجريبي ثابت</span>
-    </div>
-    <div class="filters" role="group" aria-label="تصفية البطاقات">
-      <button type="button" class="filter-button active" data-filter="all" aria-pressed="true">الكل <span>06</span></button>
-      <button type="button" class="filter-button" data-filter="human" aria-pressed="false">البشر <span>01</span></button>
-      <button type="button" class="filter-button" data-filter="application" aria-pressed="false">التطبيقات <span>01</span></button>
-      <button type="button" class="filter-button" data-filter="objection" aria-pressed="false">الاعتراضات <span>02</span></button>
-      <button type="button" class="filter-button" data-filter="unresolved" aria-pressed="false">غير محسوم <span>02</span></button>
-    </div>
-    <p class="filter-status" id="filter-status" role="status" aria-live="polite" aria-atomic="true">تُعرض البطاقات الست كلها.</p>
-    <div class="table-wrap" role="region" aria-label="جدول بطاقات التفاوض؛ يمكن تمريره أفقياً على الشاشات الصغيرة" tabindex="0">
-      <table>
-        <thead><tr><th scope="col">المعرّف</th><th scope="col">المصدر</th><th scope="col">الفئة</th><th scope="col">بطاقة المثال</th><th scope="col">الحالة</th></tr></thead>
-        <tbody>
-          <tr data-kind="human"><td><span class="record-id">H-01</span></td><td>إنسان</td><td><span class="type-tag human-tag">مقترح</span></td><td>إظهار سياق المصدر قبل إعادة صياغة أي معنى.</td><td>للنقاش</td></tr>
-          <tr data-kind="application"><td><span class="record-id">A-01</span></td><td>تطبيق</td><td><span class="type-tag app-tag">مقترح</span></td><td>عرض مواضع الحذف والتحويل بجوار كل نسخة.</td><td>للنقاش</td></tr>
-          <tr data-kind="objection"><td><span class="record-id">H-OBJ-01</span></td><td>إنسان ← تطبيق</td><td><span class="type-tag objection-tag">اعتراض</span></td><td>قد يوحي السجل باكتمال توثيق لم يحدث فعلياً.</td><td>يتطلب توضيحاً</td></tr>
-          <tr data-kind="objection"><td><span class="record-id">A-OBJ-01</span></td><td>تطبيق ← إنسان</td><td><span class="type-tag objection-tag">اعتراض</span></td><td>قد يجعل الحفاظ على كل السياق الملخص أطول من غرضه.</td><td>يتطلب توضيحاً</td></tr>
-          <tr data-kind="unresolved"><td><span class="record-id">U-01</span></td><td>مشترك</td><td><span class="type-tag open-tag">سؤال مفتوح</span></td><td>ما الحد الأدنى من السياق اللازم لفهم الادعاء؟</td><td>غير محسوم</td></tr>
-          <tr data-kind="unresolved"><td><span class="record-id">U-02</span></td><td>مشترك</td><td><span class="type-tag open-tag">سؤال مفتوح</span></td><td>من يراجع نسبة المعنى بعد انتقاله بين المحطات؟</td><td>غير محسوم</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <aside class="status-guide" aria-labelledby="status-guide-title">
-      <h3 id="status-guide-title">كيف تُقرأ الحالات؟</h3>
-      <dl>
-        <div><dt>للنقاش</dt><dd>مقترح معروض للتداول الفكري داخل المثال، وليس قراراً معتمداً.</dd></div>
-        <div><dt>يتطلب توضيحاً</dt><dd>اعتراض يحتاج إلى شرح أو سياق إضافي؛ ولا يعني رفضاً نهائياً.</dd></div>
-        <div><dt>غير محسوم</dt><dd>سؤال مفتوح لم يقدم النموذج إجابة أو قراراً بشأنه.</dd></div>
-      </dl>
-      <p>هذه أوصاف توضيحية محلية، وليست حالات اعتماد أو مراجعة رسمية في المنصة.</p>
-    </aside>
-  </section>
+    <main>
+      <section class="welcome" id="overview">
+        <div>
+          <p class="eyebrow"><span class="signal" aria-hidden="true"></span> HUMAN ↔ APPLICATION · KNOWLEDGE EXCHANGE</p>
+          <h1>بورصة التفاوض <span>المعرفي</span></h1>
+          <p class="intro-copy">مساحة مرئية لتبادل المقترحات والاعتراضات بين البشر والتطبيقات، وإبقاء نقاط الاتفاق والأسئلة غير المحسومة قابلة للفحص.</p>
+        </div>
+        <div class="snapshot"><span>نطاق العينة</span><b>06 بطاقات</b><small>مثال اصطناعي ثابت · ليس سجلاً حقيقياً</small></div>
+      </section>
 
-  <div class="lower-grid">
-    <section class="panel open-panel" aria-labelledby="open-title">
-      <div class="section-heading">
-        <div><p class="eyebrow">03 / NOT SETTLED</p><h2 id="open-title">نقاط غير محسومة</h2></div>
-        <span class="count-pill">02 أمثلة</span>
-      </div>
-      <article class="open-item"><span>U-01</span><div><h3>سياق كافٍ أم سياق زائد؟</h3><p>كيف نعرض ما يلزم للفهم من دون ادعاء أن المثال يمثل كل الحالات؟</p></div></article>
-      <article class="open-item"><span>U-02</span><div><h3>إسناد المعنى بعد التحول</h3><p>ما طريقة تسجيل المصدر عندما تتغير الصياغة عبر أكثر من محطة؟</p></div></article>
-      <p class="open-note">الأسئلة أعلاه مصطنعة للتصميم، ولا تشير إلى خلاف حقيقي أو إجابة معتمدة.</p>
-    </section>
-    <section class="panel events-panel" id="events" aria-labelledby="events-title">
-      <div class="section-heading">
-        <div><p class="eyebrow">04 / MOCK EVENT LOG</p><h2 id="events-title">سجل أحداث تجريبي</h2></div>
-        <span class="sample-tag">غير متصل</span>
-      </div>
-      <ol class="event-list">
-        <li><span class="event-number">01</span><div><b>إنشاء بطاقة H-01</b><p>اقتراح بشري افتراضي حول إظهار سياق المصدر.</p></div></li>
-        <li><span class="event-number">02</span><div><b>إضافة بطاقة A-01</b><p>اقتراح تطبيق افتراضي حول إظهار التحويلات.</p></div></li>
-        <li><span class="event-number">03</span><div><b>تسجيل اعتراضين</b><p>اعتراض بشري واعتراض تطبيق ضمن السيناريو نفسه.</p></div></li>
-        <li><span class="event-number">04</span><div><b>إبقاء سؤالين مفتوحين</b><p>لا يحسم هذا النموذج أي نقطة أو يختار طرفاً.</p></div></li>
-      </ol>
-    </section>
+      <section class="metrics" aria-label="ملخص بطاقات المثال">
+        <article class="metric-card"><div class="metric-head"><span>مقترحات بشرية</span><i class="metric-icon human-icon">H</i></div><b>01</b><small>بطاقة مثال</small><span class="metric-line human-line"></span></article>
+        <article class="metric-card"><div class="metric-head"><span>مقترحات تطبيقات</span><i class="metric-icon app-icon">A</i></div><b>01</b><small>بطاقة مثال</small><span class="metric-line app-line"></span></article>
+        <article class="metric-card"><div class="metric-head"><span>اعتراضات متبادلة</span><i class="metric-icon objection-icon">!</i></div><b>02</b><small>بطاقتا مثال</small><span class="metric-line objection-line"></span></article>
+        <article class="metric-card"><div class="metric-head"><span>نقاط غير محسومة</span><i class="metric-icon open-icon">?</i></div><b>02</b><small>سؤالان مفتوحان</small><span class="metric-line open-line"></span></article>
+      </section>
+
+      <section class="dashboard-grid" aria-label="نظرة عامة على التفاوض">
+        <article class="panel overview-panel">
+          <div class="panel-heading"><div><p class="eyebrow">01 / OVERVIEW</p><h2>توزيع بطاقات المثال</h2></div><span class="panel-meta">عينة توضيحية</span></div>
+          <div class="overview-content">
+            <figure class="donut-wrap">
+              <div class="donut" role="img" aria-label="مخطط دائري: مقترح بشري واحد، مقترح تطبيق واحد، اعتراضان، ونقطتان غير محسومتين."><div class="donut-center"><b>06</b><span>بطاقات</span></div></div>
+              <figcaption>توزيع عددي للبطاقات المعروضة فقط</figcaption>
+            </figure>
+            <div class="legend">
+              <div><i class="human-swatch"></i><span>مقترح بشري</span><b>01</b></div>
+              <div><i class="app-swatch"></i><span>مقترح تطبيق</span><b>01</b></div>
+              <div><i class="objection-swatch"></i><span>اعتراض متبادل</span><b>02</b></div>
+              <div><i class="open-swatch"></i><span>نقطة غير محسومة</span><b>02</b></div>
+            </div>
+          </div>
+          <p class="panel-footnote">المخطط لا يقيس جودة الأفكار أو مستوى الثقة أو درجة الاتفاق؛ إنه تمثيل بصري لأعداد أمثلة ثابتة.</p>
+        </article>
+
+        <article class="panel activity-panel">
+          <div class="panel-heading"><div><p class="eyebrow">02 / DISCUSSION BOARD</p><h2>محطات التفاوض</h2></div><span class="panel-meta">06 عناصر</span></div>
+          <div class="rank-group">
+            <div class="rank-heading"><span>مقترحات مطروحة للنقاش</span><b>02</b></div>
+            <article class="rank-item"><span class="rank-number">H</span><div><b>سياق المصدر</b><small>إنسان · H-01</small></div><span class="status positive">للنقاش</span></article>
+            <article class="rank-item"><span class="rank-number">A</span><div><b>إظهار التحويلات</b><small>تطبيق · A-01</small></div><span class="status positive">للنقاش</span></article>
+          </div>
+          <div class="rank-group negative-group">
+            <div class="rank-heading"><span>اعتراضات تحتاج إلى توضيح</span><b>02</b></div>
+            <article class="rank-item"><span class="rank-number">!</span><div><b>اكتمال التوثيق</b><small>اعتراض بشري · H-OBJ-01</small></div><span class="status caution">توضيح</span></article>
+            <article class="rank-item"><span class="rank-number">!</span><div><b>حجم السياق</b><small>اعتراض تطبيق · A-OBJ-01</small></div><span class="status caution">توضيح</span></article>
+          </div>
+          <p class="panel-footnote">ترتيب بصري للتعريف بالعناصر، وليس تصنيفاً للأفضلية أو للصحة العلمية.</p>
+        </article>
+      </section>
+
+      <section class="panel ledger-panel" id="ledger" aria-labelledby="ledger-title">
+        <div class="panel-heading"><div><p class="eyebrow">03 / NEGOTIATION LEDGER</p><h2 id="ledger-title">سجل المقترحات والاعتراضات</h2></div><span class="panel-meta">محتوى ثابت</span></div>
+        <div class="filters" role="group" aria-label="تصفية البطاقات">
+          <button type="button" class="filter-button active" data-filter="all" aria-pressed="true">الكل <span>06</span></button>
+          <button type="button" class="filter-button" data-filter="human" aria-pressed="false">البشر <span>01</span></button>
+          <button type="button" class="filter-button" data-filter="application" aria-pressed="false">التطبيقات <span>01</span></button>
+          <button type="button" class="filter-button" data-filter="objection" aria-pressed="false">الاعتراضات <span>02</span></button>
+          <button type="button" class="filter-button" data-filter="unresolved" aria-pressed="false">غير محسوم <span>02</span></button>
+        </div>
+        <p class="filter-status" id="filter-status" role="status" aria-live="polite" aria-atomic="true">تُعرض البطاقات الست كلها.</p>
+        <div class="table-wrap" role="region" aria-label="جدول بطاقات التفاوض؛ يمكن تمريره أفقياً على الشاشات الصغيرة" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">المعرّف</th><th scope="col">المصدر</th><th scope="col">الفئة</th><th scope="col">بطاقة المثال</th><th scope="col">الحالة</th></tr></thead>
+            <tbody>
+              <tr data-kind="human"><td><span class="record-id">H-01</span></td><td>إنسان</td><td><span class="type-tag human-tag">مقترح</span></td><td>إظهار سياق المصدر قبل إعادة صياغة أي معنى.</td><td>للنقاش</td></tr>
+              <tr data-kind="application"><td><span class="record-id">A-01</span></td><td>تطبيق</td><td><span class="type-tag app-tag">مقترح</span></td><td>عرض مواضع الحذف والتحويل بجوار كل نسخة.</td><td>للنقاش</td></tr>
+              <tr data-kind="objection"><td><span class="record-id">H-OBJ-01</span></td><td>إنسان ← تطبيق</td><td><span class="type-tag objection-tag">اعتراض</span></td><td>قد يوحي السجل باكتمال توثيق لم يحدث فعلياً.</td><td>يتطلب توضيحاً</td></tr>
+              <tr data-kind="objection"><td><span class="record-id">A-OBJ-01</span></td><td>تطبيق ← إنسان</td><td><span class="type-tag objection-tag">اعتراض</span></td><td>قد يجعل الحفاظ على كل السياق الملخص أطول من غرضه.</td><td>يتطلب توضيحاً</td></tr>
+              <tr data-kind="unresolved"><td><span class="record-id">U-01</span></td><td>مشترك</td><td><span class="type-tag open-tag">سؤال مفتوح</span></td><td>ما الحد الأدنى من السياق اللازم لفهم الادعاء؟</td><td>غير محسوم</td></tr>
+              <tr data-kind="unresolved"><td><span class="record-id">U-02</span></td><td>مشترك</td><td><span class="type-tag open-tag">سؤال مفتوح</span></td><td>من يراجع نسبة المعنى بعد انتقاله بين المحطات؟</td><td>غير محسوم</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="status-guide" aria-labelledby="status-guide-title">
+          <h3 id="status-guide-title">دليل الحالات</h3>
+          <dl><div><dt>للنقاش</dt><dd>مقترح معروض للتداول، وليس قراراً معتمداً.</dd></div><div><dt>يتطلب توضيحاً</dt><dd>اعتراض يحتاج إلى شرح أو سياق إضافي، ولا يعني رفضاً نهائياً.</dd></div><div><dt>غير محسوم</dt><dd>سؤال مفتوح لم يقدم المثال إجابة عنه.</dd></div></dl>
+          <p>هذه أوصاف توضيحية محلية، وليست حالات اعتماد أو مراجعة رسمية.</p>
+        </aside>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="panel" id="open-issues">
+          <div class="panel-heading"><div><p class="eyebrow">04 / OPEN QUESTIONS</p><h2>المسائل غير المحسومة</h2></div><span class="panel-meta">02</span></div>
+          <div class="question-item"><span>U-01</span><div><b>سياق كافٍ أم سياق زائد؟</b><p>كيف نعرض ما يلزم للفهم من دون الإيحاء بأن المثال يمثل كل الحالات؟</p></div></div>
+          <div class="question-item"><span>U-02</span><div><b>إسناد المعنى بعد التحول</b><p>كيف نسجل المصدر عندما تتغير الصياغة عبر أكثر من محطة؟</p></div></div>
+        </article>
+        <article class="panel" id="events">
+          <div class="panel-heading"><div><p class="eyebrow">05 / EVENT LOG</p><h2>سجل الأحداث التجريبي</h2></div><span class="offline-chip">غير متصل</span></div>
+          <ol class="event-list">
+            <li><span>01</span><div><b>إنشاء بطاقة H-01</b><small>اقتراح بشري افتراضي حول سياق المصدر.</small></div></li>
+            <li><span>02</span><div><b>إضافة بطاقة A-01</b><small>اقتراح تطبيق افتراضي حول إظهار التحويلات.</small></div></li>
+            <li><span>03</span><div><b>تسجيل اعتراضين</b><small>اعتراض بشري واعتراض تطبيق ضمن السيناريو.</small></div></li>
+            <li><span>04</span><div><b>إبقاء سؤالين مفتوحين</b><small>لا يحسم النموذج أي نقطة أو يختار طرفاً.</small></div></li>
+          </ol>
+        </article>
+      </section>
+
+      <section class="closing-note" aria-label="حدود النموذج">
+        <span class="closing-mark" aria-hidden="true">i</span>
+        <p><strong>حدود المعاينة:</strong> لا توجد حسابات مستخدمين أو حفظ للمدخلات أو ملفات تعريف ارتباط أو تحليلات أو اتصالات شبكية. التصفية تغيّر عرض صفوف الجدول في الصفحة الحالية فقط. لا تمثل الشاشة تداولاً مالياً أو قياساً للثقة أو للصحة العلمية أو للزيارات. جميع البيانات المعروضة خيالية ومضمنة محلياً في الصفحة.</p>
+      </section>
+    </main>
+    <footer><span>Rolling Science · نموذج واجهة تجريبي</span><a href="../../index.html">العودة إلى الصفحة الرئيسية ↑</a></footer>
   </div>
-  <section class="closing-note" aria-label="حدود النموذج">
-    <span class="closing-mark" aria-hidden="true">i</span>
-    <p><strong>حدود المعاينة:</strong> لا توجد حسابات مستخدمين أو حفظ للمدخلات أو ملفات تعريف ارتباط أو تحليلات أو اتصالات شبكية. التصفية تغيّر عرض صفوف الجدول في الصفحة الحالية فقط. لا تمثل الشاشة تداولاً مالياً أو قياساً للثقة أو للصحة العلمية أو للزيارات. جميع البيانات المعروضة خيالية ومضمنة محلياً في الصفحة.</p>
-  </section>
-</main>
-<footer><span>Rolling Science · نموذج واجهة تجريبي</span><a href="../../index.html">العودة إلى الصفحة الرئيسية ↑</a></footer>
+</div>
 </body>
 </html>
