@@ -1,0 +1,76 @@
+import pathlib
+import re
+import unittest
+from html.parser import HTMLParser
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+PAGE = ROOT / "lab/negotiation-exchange"
+
+
+class LinkParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.references = []
+
+    def handle_starttag(self, tag, attrs):
+        for name, value in attrs:
+            if name in {"href", "src"} and value:
+                self.references.append((tag, name, value))
+
+
+class NegotiationExchangeTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.html = (PAGE / "index.html").read_text(encoding="utf-8")
+        cls.css = (PAGE / "styles.css").read_text(encoding="utf-8")
+        cls.script = (PAGE / "app.js").read_text(encoding="utf-8")
+        cls.parser = LinkParser()
+        cls.parser.feed(cls.html)
+
+    def test_page_and_local_assets_exist(self):
+        self.assertIn('lang="ar" dir="rtl"', self.html)
+        self.assertIn('href="./styles.css"', self.html)
+        self.assertIn('src="./app.js"', self.html)
+        self.assertTrue((PAGE / "styles.css").is_file())
+        self.assertTrue((PAGE / "app.js").is_file())
+
+    def test_mockup_displays_required_simulated_sections(self):
+        for text in (
+            "ليست بيانات حية",
+            "مقترحات بشرية",
+            "مقترحات تطبيقات",
+            "اعتراضات متبادلة",
+            "نقاط غير محسومة",
+            "توزيع بطاقات المثال",
+            "سجل أحداث تجريبي",
+            "لا توجد قيم مالية",
+            "لا تقيس نشاطاً أو نتيجة",
+        ):
+            with self.subTest(text=text):
+                self.assertIn(text, self.html)
+
+    def test_home_and_portal_link_to_the_preview(self):
+        self.assertIn("./lab/negotiation-exchange/", (ROOT / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("../lab/negotiation-exchange/", (ROOT / "portal/index.html").read_text(encoding="utf-8"))
+
+    def test_page_resources_are_local_and_no_network_or_storage_apis_are_used(self):
+        for _, _, reference in self.parser.references:
+            self.assertFalse(re.match(r"^(?:https?:)?//", reference), reference)
+            if not reference.startswith("#"):
+                target = (PAGE / reference).resolve()
+                self.assertTrue(target.is_file(), reference)
+        source = self.html + self.css + self.script
+        self.assertNotRegex(source, re.compile(r"https?://|url\s*\(\s*['\"]?//", re.I))
+        self.assertNotRegex(source, re.compile(r"\b(fetch|XMLHttpRequest|sendBeacon|WebSocket|localStorage|sessionStorage|document\.cookie)\b"))
+        self.assertNotRegex(source, re.compile(r"google-analytics|gtag|hotjar", re.I))
+
+    def test_filters_are_keyboard_accessible_and_mobile_styles_are_present(self):
+        self.assertIn('aria-pressed="true"', self.html)
+        self.assertIn('aria-live="polite"', self.html)
+        self.assertIn("addEventListener", self.script)
+        self.assertIn("@media(max-width:620px)", self.css)
+        self.assertIn("prefers-reduced-motion:reduce", self.css)
+
+
+if __name__ == "__main__":
+    unittest.main()
