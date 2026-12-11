@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/kelmajri-glitch/rolling-science/blob/main/docs/projects/alnatiq/experiments/EXPERIMENT_RECORD_SCHEMA.json",
+  "$id": "https://github.com/kelmajri-SEBHAU/rolling-science/blob/main/docs/projects/alnatiq/experiments/EXPERIMENT_RECORD_SCHEMA.json",
   "title": "Alnatiq B-001 B-002 Experiment Record",
   "description": "Proposed data contract. It does not authorize human-data collection or publication.",
   "type": "object",

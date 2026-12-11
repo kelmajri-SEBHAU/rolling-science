@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/kelmajri-glitch/rolling-science/blob/main/docs/projects/solhai-dss/introspection-cafe/protocol/SESSION_SCHEMA.json",
+  "$id": "https://github.com/kelmajri-SEBHAU/rolling-science/blob/main/docs/projects/solhai-dss/introspection-cafe/protocol/SESSION_SCHEMA.json",
   "title": "AIC Session Record",
   "type": "object",
   "additionalProperties": false,

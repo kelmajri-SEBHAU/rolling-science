@@ -66,8 +66,8 @@ A successful deployment workflow run confirms that GitHub Actions completed its 
 
 ### Deployment evidence as of 2026-12-03
 
-- **Last confirmed successful deployment:** commit `c85fbd68407d8019bb5d2512ea339786466e5f94`, run [47076818861](https://github.com/kelmajri-glitch/rolling-science/actions/runs/47076818861), completed at `2026-12-03T09:31:33Z`.
-- **Latest deployment attempt for main:** commit `9cad9985b45e7e7234e8dc54bcfab603f1313415`, run [47078239307](https://github.com/kelmajri-glitch/rolling-science/actions/runs/47078239307), failed at `Deploy to GitHub Pages`.
+- **Last confirmed successful deployment:** commit `c85fbd68407d8019bb5d2512ea339786466e5f94`, run [47076818861](https://github.com/kelmajri-SEBHAU/rolling-science/actions/runs/47076818861), completed at `2026-12-03T09:31:33Z`.
+- **Latest deployment attempt for main:** commit `9cad9985b45e7e7234e8dc54bcfab603f1313415`, run [47078239307](https://github.com/kelmajri-SEBHAU/rolling-science/actions/runs/47078239307), failed at `Deploy to GitHub Pages`.
 - **Observed failure detail:** the artifact upload step succeeded and reported artifact `github-pages` (ID `15703684213`); the following `deploy-pages` step reported that it found zero artifacts with that name for the run. The cause has not been established.
 - **Live revision:** not independently verified in a browser. Do not assume the current public URL serves the latest `main` commit.
 

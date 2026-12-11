@@ -27,7 +27,7 @@
 - **Access mode:** GITHUB_CONNECTOR / GITHUB_WEB / RAW_FILE_URL / GITHUB_API / OFFLINE_READER_PACK / HUMAN_MEDIATED_ATTACHMENT / OTHER
 - **Tool or interface version (if exposed):**
 - **Network / connector constraints:**
-- **Repository:** kelmajri-glitch/rolling-science
+- **Repository:** kelmajri-SEBHAU/rolling-science
 - **Ref / branch:**
 - **Commit SHA:**
 - **Reader Pack ID (if applicable):**

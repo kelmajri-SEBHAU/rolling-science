@@ -98,7 +98,7 @@ def main() -> None:
         "pack_id": "ROLLING-SCIENCE-READER-PACK-001",
         "created_at_utc": created,
         "source": {
-            "repository": "https://github.com/kelmajri-glitch/rolling-science",
+            "repository": "https://github.com/kelmajri-SEBHAU/rolling-science",
             "commit_sha": source_commit,
         },
         "hash_algorithm": "SHA-256",

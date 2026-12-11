@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/kelmajri-glitch/rolling-science/blob/main/docs/schemas/loss-event-record-v0.1.schema.json",
+  "$id": "https://github.com/kelmajri-SEBHAU/rolling-science/blob/main/docs/schemas/loss-event-record-v0.1.schema.json",
   "title": "Rolling Science Loss Event Record v0.1",
   "description": "Proposed record for separately documenting use, loss, gain, recovery, transformation, and verification. It does not define a composite score.",
   "type": "object",

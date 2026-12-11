@@ -1,7 +1,7 @@
 {
   "manifest_version": "0.1",
   "pack_id": "RS-READER-PACK-YYYYMMDD-001",
-  "repository": "kelmajri-glitch/rolling-science",
+  "repository": "kelmajri-SEBHAU/rolling-science",
   "source_ref": "main",
   "source_commit_sha": "REPLACE_WITH_IMMUTABLE_COMMIT_SHA",
   "generated_at_utc": "YYYY-MM-DDTHH:MM:SSZ",

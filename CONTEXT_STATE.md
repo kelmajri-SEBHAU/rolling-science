@@ -8,7 +8,7 @@
 
 ## 1. Repository identity and observed state
 
-Repository: `kelmajri-glitch/rolling-science`  
+Repository: `kelmajri-SEBHAU/rolling-science`
 Visibility: public  
 Default branch: `main`
 
