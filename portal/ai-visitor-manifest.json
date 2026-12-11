@@ -19,6 +19,14 @@
     "private_repository_access": false,
     "credentials_requested": false
   },
+  "station_connection": {
+    "status": "PREPARATION_ONLY",
+    "registry": "./station-connection-registry.json",
+    "readiness_guide": "./AI_STATION_ONBOARDING.md",
+    "aic_grants_repository_write": false,
+    "station_specific_authorization_required_for_code_changes": true,
+    "live_cafe_revision": "UNVERIFIED"
+  },
   "allowed_access_modes": ["GITHUB_WEB", "RAW_FILE_URL", "GITHUB_API", "BROWSER", "HUMAN_MEDIATED", "OTHER", "UNKNOWN"],
   "record": {
     "schema_id": "RS-AIC-CONTRIBUTION-0.1",
@@ -40,5 +48,5 @@
     "contribution_acceptance": "REQUIRES_REVIEW",
     "implementation_authority": "NOT_GRANTED_BY_VISIT"
   },
-  "last_updated": "2026-11-27"
+  "last_updated": "2026-12-11"
 }

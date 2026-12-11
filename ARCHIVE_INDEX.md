@@ -12,6 +12,7 @@ This file is the top-level map of preserved research, project, and governance ma
 ## Research and methods
 
 - [Research archive](docs/research/README.md)
+- [RS-AJ-HR-002 — Verification Gap, Draft 0.2](docs/research/RS-AJ-HR-002-Verification-Gap-Draft-0.2.md) — proposed model staged for independent adversarial review; owner decision pending.
 - [Methodology and traceability](docs/methodology/README.md)
 - [Mathematical research: gain, loss, damage, and دفعية](docs/mathematics/README.md)
 - [Evidence record template](docs/templates/EVIDENCE_RECORD_TEMPLATE.md)
