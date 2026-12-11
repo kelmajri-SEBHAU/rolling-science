@@ -66,7 +66,7 @@ Keep knowledge status separate from operational availability. A temporarily unav
 
 ## Open development and licensing
 
-The repository is public. However, public visibility alone does not grant an open-source license or establish reuse permissions. No software or content license is asserted until the owner selects and publishes the applicable terms. Third-party material must retain its own source and rights information.
+The repository and its original project materials are licensed under the MIT License; see [LICENSE](LICENSE). This project-wide choice applies to the repository's original code and content unless a file states otherwise. Third-party material remains subject to its own source, attribution, and rights information.
 
 ## Repository status
 
