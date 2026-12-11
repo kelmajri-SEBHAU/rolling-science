@@ -1,12 +1,15 @@
-# Rolling Science — Machine-readable visitor guide
+# Rolling Science (مدحرج العلوم)
 
-Rolling Science is an open research environment for evidence-aware inquiry, simulation, documentation, critique, and knowledge development.
+> Open research environment for evidence-aware inquiry, simulation, documentation, critique, and knowledge development. Maintained by Dr. Khalifa Al-Majri, Sebha University. Material is mostly in Arabic with some English.
 
-## Canonical entry points
-- Website home: https://kelmajri-SEBHAU.github.io/rolling-science/
-- Interactive portal: https://kelmajri-SEBHAU.github.io/rolling-science/portal/
-- Visitor page: https://kelmajri-SEBHAU.github.io/rolling-science/portal/visitor.html
-- Research repository: https://github.com/kelmajri-SEBHAU/rolling-science
+Guide version: 1.1 — 2026-12-11
+
+## Entry points
+- [Website home](https://kelmajri-SEBHAU.github.io/rolling-science/): overview and links to everything below (AR/EN)
+- [Interactive portal](https://kelmajri-SEBHAU.github.io/rolling-science/portal/): interactive tools and experiments; treat outputs as exploratory
+- [Visitor page](https://kelmajri-SEBHAU.github.io/rolling-science/portal/visitor.html): published pathways for questions, critique, contribution
+- [Research repository](https://github.com/kelmajri-SEBHAU/rolling-science): source documents, version history
+- [AI visitor manifest](https://kelmajri-SEBHAU.github.io/rolling-science/portal/ai-visitor-manifest.json): machine-readable pilot scope and capability boundaries
 
 ## How to explore
 1. Start at the website home and follow links to the portal and public research materials.
@@ -15,12 +18,28 @@ Rolling Science is an open research environment for evidence-aware inquiry, simu
 4. Distinguish observations, sourced claims, interpretations, hypotheses, proposals, and unverified material.
 5. Do not describe a draft, experiment, simulation, or proposal as a validated scientific result unless its documentation explicitly supports that status.
 
+## Status interpretation
+Unless a source document defines a more specific status:
+- Draft = work in progress; not automatically approved.
+- Proposal = suggested future action; not an adopted decision.
+- Simulation = model output; not direct empirical evidence.
+- Hypothesis = a claim requiring evaluation.
+- Observation = a recorded finding, with its method and context considered.
+- Validated result = a result supported by documented methodology and evidence; do not apply this label unless the source explicitly establishes that status.
+
+A document's presence in the repository does not, by itself, establish approval, verification, or authorization for implementation.
+
 ## Access and responsible use
 - This guide describes public entry points; it does not grant special access or override repository, platform, or service policies.
 - Use ordinary public web pages and documented links. Do not attempt to bypass authentication, rate limits, access controls, or technical restrictions.
 - Do not infer permission to submit forms, post content, create accounts, or modify repository data. Such actions require the relevant interface and authorization.
 - Preserve attribution and link back to original materials. Avoid presenting extracted fragments without context.
 - If a page is unavailable, report that limitation rather than inventing its contents.
+
+## Reuse and contact
+- License: MIT. Reuse is permitted under the license terms; retain the copyright notice and license text with copies or substantial portions.
+- The repository's [LICENSE](https://github.com/kelmajri-SEBHAU/rolling-science/blob/main/LICENSE) contains the full license text.
+- Corrections and critique: via the [visitor page](https://kelmajri-SEBHAU.github.io/rolling-science/portal/visitor.html) or [repository issues](https://github.com/kelmajri-SEBHAU/rolling-science/issues).
 
 ## Collaboration
 Human visitors are welcome to explore, question, critique, and contribute through the published visitor pathways. Applications and AI systems are welcome to index and interpret publicly accessible materials responsibly, subject to the access and use conditions above.
