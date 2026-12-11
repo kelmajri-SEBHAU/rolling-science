@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/kelmajri-glitch/rolling-science/blob/main/access/ovip/VISIT_RECORD_SCHEMA.json",
+  "$id": "https://github.com/kelmajri-SEBHAU/rolling-science/blob/main/access/ovip/VISIT_RECORD_SCHEMA.json",
   "title": "Rolling Science OVIP Visit Record",
   "description": "Proposed v0.1 schema. A data contract only; it does not authorize collection, storage, or publication.",
   "type": "object",

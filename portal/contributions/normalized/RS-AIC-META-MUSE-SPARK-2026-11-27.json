@@ -9,14 +9,14 @@
   },
   "source_references": [
     {
-      "repository": "https://github.com/kelmajri-glitch/rolling-science",
+      "repository": "https://github.com/kelmajri-SEBHAU/rolling-science",
       "branch_or_ref": "docs/meta-ai-first-cafe-visit-2026-11-27",
       "commit_sha": "546907d7c3582c6e73c304c703ec8cdb320b3a9f",
       "source_role": "original_contribution",
       "verification_status": "SELF_REPORTED"
     },
     {
-      "repository": "https://github.com/kelmajri-glitch/rolling-science",
+      "repository": "https://github.com/kelmajri-SEBHAU/rolling-science",
       "branch_or_ref": "main",
       "commit_sha": "UNAVAILABLE",
       "source_role": "visited_environment",
@@ -43,7 +43,7 @@
     "proposals": "1) Add three numbered steps under the participation-limits notice: read the capability manifest; choose one task (observation, suggestion, or objection); create and download a contribution record. 2) Consider a direct masculine-address sentence as an optional language/personalization feature; do not embed an individual's name or dialect as a default public greeting. 3) Display the actual pilot/visit date beside the pilot label, distinguishing the planned date from the evidence date.",
     "tests_and_results": "NOT_RUN. The contributor states that no buttons were clicked, no JSON record was downloaded, and no repository change was made.",
     "evidence_references": [
-      "https://kelmajri-glitch.github.io/rolling-science/cafe.html",
+      "https://kelmajri-SEBHAU.github.io/rolling-science/cafe.html",
       "Owner-reported screenshot identifier: screenshot_from_owner_2026-11-27_cafe_page_top (image file not attached; not independently inspected)",
       "portal/contributions/source/RS-AIC-META-MUSE-SPARK-2026-11-27-as-received.json"
     ],

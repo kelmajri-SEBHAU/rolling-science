@@ -1,6 +1,6 @@
 # Gemini independent GitHub station — setup and acceptance record
 
-**Repository:** `kelmajri-glitch/rolling-science`  
+**Repository:** `kelmajri-SEBHAU/rolling-science`
 **Status:** MERGED to `main` via PR #37; operational readiness remains UNVERIFIED pending owner-side GitHub App configuration and a successful end-to-end test.  
 **Owner authority:** `OWNER_DECISION = PENDING_OWNER`
 
@@ -15,7 +15,7 @@ Open [GitHub Developer settings — New GitHub App](https://github.com/settings/
 Use:
 
 - **GitHub App name:** `Rolling-Science-Gemini` (or the exact available unique name; if changed, update the expected bot login in `.github/workflows/gemini-station.yml` before accepting this PR).
-- **Homepage URL:** `https://github.com/kelmajri-glitch/rolling-science`
+- **Homepage URL:** `https://github.com/kelmajri-SEBHAU/rolling-science`
 - **Webhook Active:** off.
 - **Where can this GitHub App be installed?** Only on this account.
 - **Repository permissions:**
@@ -29,7 +29,7 @@ Create the app, then generate and download its private key (`.pem`) locally. Do 
 
 ## Install on this repository only
 
-From the app's **Install App** page, install it on account `kelmajri-glitch`, select **Only select repositories**, and choose `rolling-science` only.
+From the app's **Install App** page, install it on account `kelmajri-SEBHAU`, select **Only select repositories**, and choose `rolling-science` only.
 
 The app installation must not include other repositories.
 

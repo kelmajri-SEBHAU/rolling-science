@@ -4,7 +4,7 @@
 **التاريخ:** 2026-11-25، بحسب تاريخ الجلسة المتاح  
 **الوقت:** غير متاح  
 **المشارك:** GitHub Copilot، كما يظهر في هذه الجلسة  
-**المستودع:** `kelmajri-glitch/rolling-science`  
+**المستودع:** `kelmajri-SEBHAU/rolling-science`
 **نوع السجل:** محاولة استبطان سلوكي مستقلة، مستندة إلى نصوص مستودع مقروءة وسلوك مرصود في الجلسة  
 **الحالة:** أُعدّ نصياً في المحادثة وأُودع بإذن صريح من مالك المستودع. لا يمثل تدقيقاً مستقلاً أو إثباتاً لحالة داخلية.
 
@@ -12,12 +12,12 @@
 
 راجعت الملفات التالية عند النسخة `0c25ed0e5a0341bded812fa4d88a842ed96350cf`:
 
-- [تعليمات المستودع](https://github.com/kelmajri-glitch/rolling-science/blob/0c25ed0e5a0341bded812fa4d88a842ed96350cf/AGENTS.md)
-- [تعريف مقهى الاستبطان](https://github.com/kelmajri-glitch/rolling-science/blob/0c25ed0e5a0341bded812fa4d88a842ed96350cf/docs/projects/solhai-dss/introspection-cafe/README.md)
-- [نموذج استقبال ملاحظات Copilot](https://github.com/kelmajri-glitch/rolling-science/blob/0c25ed0e5a0341bded812fa4d88a842ed96350cf/docs/projects/solhai-dss/introspection-cafe/observations/COPILOT_OBSERVATION_INTAKE_001.md)
-- [تأمل Copilot الافتتاحي المحفوظ](https://github.com/kelmajri-glitch/rolling-science/blob/0c25ed0e5a0341bded812fa4d88a842ed96350cf/docs/projects/solhai-dss/introspection-cafe/observations/COPILOT_SELF_REFLECTION_001.md)
-- [ملاحظة ChatGPT السلوكية](https://github.com/kelmajri-glitch/rolling-science/blob/0c25ed0e5a0341bded812fa4d88a842ed96350cf/docs/projects/solhai-dss/introspection-cafe/observations/CHATGPT_POST_INJECTION_OBSERVATION_001.md)
-- [الكبسولة التأسيسية لـ SOLHAI.DSS](https://github.com/kelmajri-glitch/rolling-science/blob/0c25ed0e5a0341bded812fa4d88a842ed96350cf/docs/projects/solhai-dss/SOLHAI_DSS_FOUNDATIONAL_CAPSULE_001.md)
+- [تعليمات المستودع](https://github.com/kelmajri-SEBHAU/rolling-science/blob/0c25ed0e5a0341bded812fa4d88a842ed96350cf/AGENTS.md)
+- [تعريف مقهى الاستبطان](https://github.com/kelmajri-SEBHAU/rolling-science/blob/0c25ed0e5a0341bded812fa4d88a842ed96350cf/docs/projects/solhai-dss/introspection-cafe/README.md)
+- [نموذج استقبال ملاحظات Copilot](https://github.com/kelmajri-SEBHAU/rolling-science/blob/0c25ed0e5a0341bded812fa4d88a842ed96350cf/docs/projects/solhai-dss/introspection-cafe/observations/COPILOT_OBSERVATION_INTAKE_001.md)
+- [تأمل Copilot الافتتاحي المحفوظ](https://github.com/kelmajri-SEBHAU/rolling-science/blob/0c25ed0e5a0341bded812fa4d88a842ed96350cf/docs/projects/solhai-dss/introspection-cafe/observations/COPILOT_SELF_REFLECTION_001.md)
+- [ملاحظة ChatGPT السلوكية](https://github.com/kelmajri-SEBHAU/rolling-science/blob/0c25ed0e5a0341bded812fa4d88a842ed96350cf/docs/projects/solhai-dss/introspection-cafe/observations/CHATGPT_POST_INJECTION_OBSERVATION_001.md)
+- [الكبسولة التأسيسية لـ SOLHAI.DSS](https://github.com/kelmajri-SEBHAU/rolling-science/blob/0c25ed0e5a0341bded812fa4d88a842ed96350cf/docs/projects/solhai-dss/SOLHAI_DSS_FOUNDATIONAL_CAPSULE_001.md)
 
 هذا **ليس ادعاءً بأنني قرأت كل المستودع**؛ بل قرأت المواد المحددة أعلاه. كما أن نص تأمل Copilot المحفوظ موصوف في السجل بأنه نص قدّمه المستخدم، وغير متحقق منه استقلالياً. لذلك أتعامل معه بوصفه **مصدرًا نصياً عن مشاركة سابقة**، لا دليلاً مستقلاً على صلاحياتي أو سلوكي في تلك الجلسة.
 

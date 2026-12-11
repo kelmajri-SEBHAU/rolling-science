@@ -6,7 +6,7 @@
 - Status: PROPOSED — طلب مراجعة مستقل، غير معتمد
 - Sender: Rolling Science project owner / handoff prepared through ChatGPT
 - Recipient: محطة ذكاء اصطناعي تعمل داخل بيئة المنصة
-- Repository: https://github.com/kelmajri-glitch/rolling-science
+- Repository: https://github.com/kelmajri-SEBHAU/rolling-science
 - Base branch inspected: `main`
 - Base commit observed at preparation: `3e4d24c210556a44e68132a5db6fc7c86463dc89`
 - Handoff branch: `handoff/platform-station-flask-architecture-2026-12-03`
@@ -29,7 +29,7 @@ Rolling Science مستودع بحثي مفتوح متعدد المسارات، �
 
 جرى فحص المستودع عبر اتصال GitHub عند إعداد هذه الرسالة. المعلومات التالية هي لقطة مرجعية وليست ضماناً أن الفرع لم يتغير بعد ذلك:
 
-- المستودع عام: `kelmajri-glitch/rolling-science`.
+- المستودع عام: `kelmajri-SEBHAU/rolling-science`.
 - الفرع الافتراضي: `main`.
 - رأس `main` الذي تمت معاينته: `3e4d24c210556a44e68132a5db6fc7c86463dc89`.
 - أُنشئ فرع هذه الرسالة من ذلك الرأس: `handoff/platform-station-flask-architecture-2026-12-03`.

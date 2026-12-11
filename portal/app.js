@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const REPO = "kelmajri-glitch/rolling-science";
+  const REPO = "kelmajri-SEBHAU/rolling-science";
   const API = "https://api.github.com/repos/" + REPO;
   const $ = (id) => document.getElementById(id);
   let currentCommit = null;
