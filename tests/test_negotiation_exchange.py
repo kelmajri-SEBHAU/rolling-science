@@ -1,8 +1,10 @@
+import hashlib
 import json
 import pathlib
 import re
 import unittest
 from html.parser import HTMLParser
+from urllib.parse import urlsplit
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PAGE = ROOT / "lab/negotiation-exchange"
@@ -38,8 +40,10 @@ class NegotiationExchangeTests(unittest.TestCase):
 
     def test_page_and_local_assets_exist(self):
         self.assertIn('lang="ar" dir="rtl"', self.html)
-        self.assertIn('href="./styles.css"', self.html)
-        self.assertIn('src="./app.js"', self.html)
+        css_version = hashlib.sha256(self.css.encode("utf-8")).hexdigest()[:12]
+        script_version = hashlib.sha256(self.script.encode("utf-8")).hexdigest()[:12]
+        self.assertIn(f'href="./styles.css?v={css_version}"', self.html)
+        self.assertIn(f'src="./app.js?v={script_version}"', self.html)
         self.assertTrue((PAGE / "styles.css").is_file())
         self.assertTrue((PAGE / "app.js").is_file())
 
@@ -82,7 +86,7 @@ class NegotiationExchangeTests(unittest.TestCase):
         for _, _, reference in self.parser.references:
             self.assertFalse(re.match(r"^(?:https?:)?//", reference), reference)
             if not reference.startswith("#"):
-                target = (PAGE / reference).resolve()
+                target = (PAGE / urlsplit(reference).path).resolve()
                 self.assertTrue(target.is_file(), reference)
         source = self.html + self.css + self.script
         self.assertNotRegex(self.css, re.compile(r"url\s*\(\s*['\"]?(?:https?:)?//", re.I))
