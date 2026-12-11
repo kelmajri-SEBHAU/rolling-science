@@ -65,7 +65,7 @@ class NegotiationExchangeTests(unittest.TestCase):
             source: sum(event["source"] == source for event in self.events)
             for source in ("human", "application", "implementation")
         }
-        self.assertEqual(source_counts, {"human": 3, "application": 8, "implementation": 1})
+        self.assertEqual(source_counts, {"human": 3, "application": 9, "implementation": 1})
         introspection = next(event for event in self.events if event["id"] == "A-005")
         self.assertEqual(introspection["source"], "application")
         self.assertEqual(introspection["kind"], "introspection")
@@ -101,6 +101,16 @@ class NegotiationExchangeTests(unittest.TestCase):
         self.assertEqual(sum(event["source"] == "implementation" for event in self.events), 2)
         self.assertIn("issuecomment-7633531572", self.html)
         self.assertIn("issuecomment-7633571927", self.html)
+        access_attempt = next(event for event in self.events if event["id"] == "A-009")
+        self.assertEqual(access_attempt["source"], "application")
+        self.assertEqual(access_attempt["kind"], "access-attempt")
+        self.assertFalse(access_attempt["review_completed"])
+        self.assertEqual(access_attempt["outcome"], "reported-fetch-failure")
+        self.assertIn("لا يدخل هذا الحدث في عدّاد المساهمات/المراجعات المرسوم", self.html)
+        self.assertIn('event.kind !== "access-attempt"', self.script)
+        self.assertIn('event.kind === "access-attempt"', self.script)
+        plotted_events = [event for event in self.events if event["source"] in {"human", "application"} and event["kind"] != "access-attempt"]
+        self.assertEqual(len(plotted_events), 11)
 
     def test_deployment_runs_when_exchange_board_changes(self):
         workflow = (ROOT / ".github/workflows/deploy-rolling-science.yml").read_text(encoding="utf-8")
