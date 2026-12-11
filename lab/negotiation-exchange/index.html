@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090d16">
-<meta name="description" content="لوحة تجريبية للتفاوض المعرفي بين البشر والتطبيقات، ببيانات اصطناعية محلية فقط.">
+<meta name="description" content="لوحة تجريبية للتفاوض المعرفي تعرض مساهمات بشرية وتطبيقية مسجلة يدوياً، منفصلة عن بيانات المثال الاصطناعي.">
 <title>بورصة التفاوض المعرفي | Rolling Science</title>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./styles.css">
@@ -13,8 +13,8 @@
 <body>
 <div class="simulation-banner" role="note" aria-label="تنبيه المحاكاة">
   <span class="live-dot" aria-hidden="true"></span>
-  <strong>محاكاة تجريبية — ليست بيانات حية</strong>
-  <span>الأرقام والبطاقات أمثلة اصطناعية؛ لا تمثل نشاطاً فعلياً أو ثقة أو صحة علمية أو قيماً مالية.</span>
+  <strong>لوحة تجريبية — تحديث الحركة يدوي وليس بثاً حياً</strong>
+  <span>مخطط الحركة يلخص سجلات مشاركة منقحة؛ بطاقات المثال منفصلة واصطناعية. لا يقيس الزيارات أو الثقة أو الصحة العلمية أو القيم المالية.</span>
 </div>
 <div class="app-shell">
   <aside class="sidebar">
@@ -25,6 +25,7 @@
     <p class="side-label">مساحة العمل</p>
     <nav aria-label="التنقل داخل لوحة التفاوض">
       <a class="side-link selected" href="#overview"><span aria-hidden="true">◫</span> لوحة المؤشرات</a>
+      <a class="side-link" href="#activity"><span aria-hidden="true">⌁</span> حركة المساهمات</a>
       <a class="side-link" href="#ledger"><span aria-hidden="true">▤</span> المقترحات والاعتراضات</a>
       <a class="side-link" href="#open-issues"><span aria-hidden="true">◇</span> المسائل المفتوحة</a>
       <a class="side-link" href="#events"><span aria-hidden="true">↻</span> سجل الأحداث</a>
@@ -46,7 +47,7 @@
         <div>
           <p class="eyebrow"><span class="signal" aria-hidden="true"></span> HUMAN ↔ APPLICATION · KNOWLEDGE EXCHANGE</p>
           <h1>بورصة التفاوض <span>المعرفي</span></h1>
-          <p class="intro-copy">مساحة مرئية لتبادل المقترحات والاعتراضات بين البشر والتطبيقات، وإبقاء نقاط الاتفاق والأسئلة غير المحسومة قابلة للفحص.</p>
+          <p class="intro-copy">مساحة مرئية لتبادل المقترحات والاعتراضات بين البشر والتطبيقات. مخطط الحركة أدناه مبني على سجلات منقحة أُدخلت يدوياً، ومنفصل عن بطاقات المثال الاصطناعية.</p>
         </div>
         <div class="snapshot"><span>نطاق العينة</span><b>06 بطاقات</b><small>مثال اصطناعي ثابت · ليس سجلاً حقيقياً</small></div>
       </section>
@@ -58,9 +59,50 @@
         <article class="metric-card"><div class="metric-head"><span>نقاط غير محسومة</span><i class="metric-icon open-icon">?</i></div><b>02</b><small>سؤالان مفتوحان</small><span class="metric-line open-line"></span></article>
       </section>
 
+      <section class="panel activity-trend-panel" id="activity" aria-labelledby="activity-title">
+        <div class="panel-heading">
+          <div><p class="eyebrow">01 / CURATED EXCHANGE ACTIVITY</p><h2 id="activity-title">تراكم المساهمات حسب المصدر</h2></div>
+          <span class="panel-meta">ترتيب الأحداث · سجل منقح</span>
+        </div>
+        <p class="activity-intro">كل نقطة تمثل بطاقة مساهمة مسجلة، لا رسالة أو زيارة. المحور الأفقي ترتيب السجلات وليس الزمن المنقضي؛ ويظهر تحديث الصفحة والمقهى في سجل الأحداث أدناه.</p>
+        <div class="trend-scroll" role="region" aria-label="مخطط خطي قابل للتمرير أفقياً" tabindex="0">
+          <svg id="activity-chart" viewBox="0 0 820 300" role="img" aria-labelledby="activity-chart-title activity-chart-description">
+            <title id="activity-chart-title">تراكم المساهمات البشرية والتطبيقية</title>
+            <desc id="activity-chart-description">يُبنى الخطان من سجلات مساهمة منقحة ومضمنة في الصفحة، بترتيب الأحداث لا على مقياس زمني.</desc>
+            <g id="activity-chart-content"></g>
+          </svg>
+        </div>
+        <div class="trend-legend" aria-label="مفتاح المخطط">
+          <span><i class="trend-key human-key"></i> مساهمات بشرية مسجلة <b id="human-count">0</b></span>
+          <span><i class="trend-key application-key"></i> مساهمات تطبيقات مسجلة <b id="application-count">0</b></span>
+        </div>
+        <p class="panel-footnote">الأعداد توثق ما أُدرج في هذا السجل فقط. لا تعني تفاعلاً حياً، ولا تقارن الجودة أو الصحة أو الثقة.</p>
+        <div class="activity-log-heading"><h3>سجل أحداث التفاوض والعمل</h3><span class="panel-meta">مقهى التطبيقات: غير متصل</span></div>
+        <div class="table-wrap activity-table-wrap" role="region" aria-label="سجل أحداث المساهمات؛ يمكن تمريره أفقياً على الشاشات الصغيرة" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">المعرّف</th><th scope="col">المصدر</th><th scope="col">النوع</th><th scope="col">ملخص الحدث</th><th scope="col">مرجع</th><th scope="col">الاحتساب</th></tr></thead>
+            <tbody id="activity-events"></tbody>
+          </table>
+        </div>
+        <aside class="cafe-connection" role="note">
+          <strong>المقهى غير متصل بهذه اللوحة.</strong>
+          سجلات المقهى الحالية تُنشأ للتنزيل المحلي ولا تُرسل تلقائياً. يمكن إدخال مساهماته لاحقاً بعد اعتماد آلية موافقة وخصوصية ومراجعة؛ لا يوجد جمع آلي أو نقل بيانات الآن.
+        </aside>
+        <script type="application/json" id="exchange-events">
+          [
+            {"id":"H-001","source":"human","kind":"direction","label":"طلب تتبّع حركة التفاوض في المحادثة","reference":"E-001"},
+            {"id":"A-001","source":"application","kind":"review","label":"مراجعة منقولة: ملاحظة قوة واعتراض على إيحاء العنوان وحدود تحقق","reference":"E-003–E-006"},
+            {"id":"A-002","source":"application","kind":"proposal","label":"اقتراح بطاقة مشاركة موحّدة للأرشفة","reference":"E-007"},
+            {"id":"A-003","source":"application","kind":"proposal","label":"تعديلات مقترحة: مرجع النسخة، الحقول المطلوبة، وحالة التكرار","reference":"E-008"},
+            {"id":"A-004","source":"application","kind":"proposal","label":"اقتراح مسار ومتطلبات للاعتماد","reference":"E-009"},
+            {"id":"P-012","source":"implementation","kind":"page-update","label":"دمج تحسينات الوضوح وإمكانية الوصول، وشوهدت النسخة المنشورة","reference":"PR #12"}
+          ]
+        </script>
+      </section>
+
       <section class="dashboard-grid" aria-label="نظرة عامة على التفاوض">
         <article class="panel overview-panel">
-          <div class="panel-heading"><div><p class="eyebrow">01 / OVERVIEW</p><h2>توزيع بطاقات المثال</h2></div><span class="panel-meta">عينة توضيحية</span></div>
+          <div class="panel-heading"><div><p class="eyebrow">02 / SYNTHETIC EXAMPLE</p><h2>توزيع بطاقات المثال الاصطناعي</h2></div><span class="panel-meta">عينة مستقلة عن سجل الحركة</span></div>
           <div class="overview-content">
             <figure class="donut-wrap">
               <div class="donut" role="img" aria-label="مخطط دائري: مقترح بشري واحد، مقترح تطبيق واحد، اعتراضان، ونقطتان غير محسومتين."><div class="donut-center"><b>06</b><span>بطاقات</span></div></div>
@@ -77,7 +119,7 @@
         </article>
 
         <article class="panel activity-panel">
-          <div class="panel-heading"><div><p class="eyebrow">02 / DISCUSSION BOARD</p><h2>محطات التفاوض</h2></div><span class="panel-meta">06 عناصر</span></div>
+          <div class="panel-heading"><div><p class="eyebrow">03 / DISCUSSION BOARD</p><h2>محطات التفاوض في المثال</h2></div><span class="panel-meta">06 عناصر اصطناعية</span></div>
           <div class="rank-group">
             <div class="rank-heading"><span>مقترحات مطروحة للنقاش</span><b>02</b></div>
             <article class="rank-item"><span class="rank-number">H</span><div><b>سياق المصدر</b><small>إنسان · H-01</small></div><span class="status positive">للنقاش</span></article>
@@ -93,7 +135,7 @@
       </section>
 
       <section class="panel ledger-panel" id="ledger" aria-labelledby="ledger-title">
-        <div class="panel-heading"><div><p class="eyebrow">03 / NEGOTIATION LEDGER</p><h2 id="ledger-title">سجل المقترحات والاعتراضات</h2></div><span class="panel-meta">محتوى ثابت</span></div>
+        <div class="panel-heading"><div><p class="eyebrow">04 / NEGOTIATION LEDGER</p><h2 id="ledger-title">سجل بطاقات المثال</h2></div><span class="panel-meta">محتوى اصطناعي ثابت</span></div>
         <div class="filters" role="group" aria-label="تصفية البطاقات">
           <button type="button" class="filter-button active" data-filter="all" aria-pressed="true">الكل <span>06</span></button>
           <button type="button" class="filter-button" data-filter="human" aria-pressed="false">البشر <span>01</span></button>
@@ -124,12 +166,12 @@
 
       <section class="bottom-grid">
         <article class="panel" id="open-issues">
-          <div class="panel-heading"><div><p class="eyebrow">04 / OPEN QUESTIONS</p><h2>المسائل غير المحسومة</h2></div><span class="panel-meta">02</span></div>
+          <div class="panel-heading"><div><p class="eyebrow">05 / OPEN QUESTIONS</p><h2>المسائل غير المحسومة في المثال</h2></div><span class="panel-meta">02</span></div>
           <div class="question-item"><span>U-01</span><div><b>سياق كافٍ أم سياق زائد؟</b><p>كيف نعرض ما يلزم للفهم من دون الإيحاء بأن المثال يمثل كل الحالات؟</p></div></div>
           <div class="question-item"><span>U-02</span><div><b>إسناد المعنى بعد التحول</b><p>كيف نسجل المصدر عندما تتغير الصياغة عبر أكثر من محطة؟</p></div></div>
         </article>
         <article class="panel" id="events">
-          <div class="panel-heading"><div><p class="eyebrow">05 / EVENT LOG</p><h2>سجل الأحداث التجريبي</h2></div><span class="offline-chip">غير متصل</span></div>
+          <div class="panel-heading"><div><p class="eyebrow">06 / MOCK EVENT LOG</p><h2>سجل أحداث المثال الاصطناعي</h2></div><span class="offline-chip">غير متصل</span></div>
           <ol class="event-list">
             <li><span>01</span><div><b>إنشاء بطاقة H-01</b><small>اقتراح بشري افتراضي حول سياق المصدر.</small></div></li>
             <li><span>02</span><div><b>إضافة بطاقة A-01</b><small>اقتراح تطبيق افتراضي حول إظهار التحويلات.</small></div></li>
@@ -141,7 +183,7 @@
 
       <section class="closing-note" aria-label="حدود النموذج">
         <span class="closing-mark" aria-hidden="true">i</span>
-        <p><strong>حدود المعاينة:</strong> لا توجد حسابات مستخدمين أو حفظ للمدخلات أو ملفات تعريف ارتباط أو تحليلات أو اتصالات شبكية. التصفية تغيّر عرض صفوف الجدول في الصفحة الحالية فقط. لا تمثل الشاشة تداولاً مالياً أو قياساً للثقة أو للصحة العلمية أو للزيارات. جميع البيانات المعروضة خيالية ومضمنة محلياً في الصفحة.</p>
+        <p><strong>حدود المعاينة:</strong> مخطط الحركة مبني على سجلات منقحة ومضمنة يدوياً، وليس اتصالاً مباشراً بهذه المحادثة أو بالمقهى. لا تُجمع زيارات ولا تُرسل مدخلات. بطاقات المثال الأخرى خيالية. لا تمثل اللوحة تداولاً مالياً أو قياساً للثقة أو للصحة العلمية أو للزيارات.</p>
       </section>
     </main>
     <footer><span>Rolling Science · نموذج واجهة تجريبي</span><a href="../../index.html">العودة إلى الصفحة الرئيسية ↑</a></footer>
