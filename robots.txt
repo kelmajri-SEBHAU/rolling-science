@@ -1,0 +1,10 @@
+# Rolling Science — public crawler guidance
+User-agent: *
+Allow: /
+
+# These paths contain development or automation resources, not visitor pages.
+Disallow: /.github/
+Disallow: /tests/
+Disallow: /scripts/
+
+Sitemap: https://kelmajri-SEBHAU.github.io/rolling-science/sitemap.xml
