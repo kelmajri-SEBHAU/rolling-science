@@ -2,7 +2,7 @@
   "protocol_id": "RS-OVIP-001",
   "portal_version": "0.1",
   "portal_status": "deployed_prototype_not_approved",
-  "repository": "https://github.com/kelmajri-SEBHAU/rolling-science",
+  "repository": "https://github.com/kelmajri-glitch/rolling-science",
   "default_ref": "main",
   "deployment": {
     "status": "LATEST_ATTEMPT_FAILED_PREVIOUS_REVISION_LAST_CONFIRMED_DEPLOYED",
@@ -10,7 +10,7 @@
       "status": "GITHUB_ACTIONS_DEPLOYMENT_FAILED",
       "commit_sha": "9cad9985b45e7e7234e8dc54bcfab603f1313415",
       "workflow_run_id": 47078239307,
-      "workflow_run_url": "https://github.com/kelmajri-SEBHAU/rolling-science/actions/runs/47078239307",
+      "workflow_run_url": "https://github.com/kelmajri-glitch/rolling-science/actions/runs/47078239307",
       "completed_at_utc": "2026-12-03T09:40:03Z",
       "failed_step": "Deploy to GitHub Pages",
       "observed_detail": "The Pages artifact upload step succeeded and reported artifact github-pages (artifact ID 15703684213). The subsequent deploy-pages step reported that it found zero artifacts named github-pages for this workflow run. The cause is not established."
@@ -19,7 +19,7 @@
       "status": "GITHUB_ACTIONS_DEPLOYMENT_SUCCEEDED",
       "commit_sha": "c85fbd68407d8019bb5d2512ea339786466e5f94",
       "workflow_run_id": 47076818861,
-      "workflow_run_url": "https://github.com/kelmajri-SEBHAU/rolling-science/actions/runs/47076818861",
+      "workflow_run_url": "https://github.com/kelmajri-glitch/rolling-science/actions/runs/47076818861",
       "completed_at_utc": "2026-12-03T09:31:33Z"
     },
     "live_revision_status": "UNVERIFIED",
