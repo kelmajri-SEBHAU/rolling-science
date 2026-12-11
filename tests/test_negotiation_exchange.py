@@ -40,8 +40,8 @@ class NegotiationExchangeTests(unittest.TestCase):
 
     def test_page_and_local_assets_exist(self):
         self.assertIn('lang="ar" dir="rtl"', self.html)
-        self.assertIn('href="./styles.css?v=rs-introspection-01"', self.html)
-        self.assertIn('src="./app.js?v=rs-introspection-01"', self.html)
+        self.assertIn('href="./styles.css?v=rs-wet-negotiation-01"', self.html)
+        self.assertIn('src="./app.js?v=rs-wet-negotiation-01"', self.html)
         self.assertTrue((PAGE / "styles.css").is_file())
         self.assertTrue((PAGE / "app.js").is_file())
 
@@ -78,12 +78,19 @@ class NegotiationExchangeTests(unittest.TestCase):
         self.assertIn("Issue #18 comment 7633571927", self.html)
         self.assertIn("لم يظهر كتعليق مستقل في القضية عند الفحص", self.html)
         self.assertIn('id="introspection"', self.html)
-        self.assertIn("لم أنفذ اختبار متصفح فعلياً", self.html)
+        self.assertIn("لم يُنفذ اختبار متصفح فعلي في جولة الاستبطان الأصلية", self.html)
         self.assertEqual(len({event["id"] for event in self.events}), len(self.events))
         self.assertIn('["human", "application"]', self.script)
         self.assertIn("trend-line ${source}-trend-line", self.script)
         self.assertIn("ترتيب السجلات وليس الزمن المنقضي", self.html)
         self.assertIn("المقهى غير متصل بهذه اللوحة", self.html)
+        self.assertIn('id="negotiation-session"', self.html)
+        self.assertIn("اعتراض المحطة الأخرى", self.html)
+        self.assertIn("رد ChatGPT", self.html)
+        self.assertIn("لا تثبت بصورة مستقلة هوية النموذج", self.html)
+        self.assertIn("unverified-self-report", self.html)
+        self.assertIn("issuecomment-7633531572", self.html)
+        self.assertIn("issuecomment-7633571927", self.html)
 
     def test_deployment_runs_when_exchange_board_changes(self):
         workflow = (ROOT / ".github/workflows/deploy-rolling-science.yml").read_text(encoding="utf-8")
