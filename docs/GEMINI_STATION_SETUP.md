@@ -1,7 +1,7 @@
 # Gemini independent GitHub station — setup and acceptance record
 
 **Repository:** `kelmajri-glitch/rolling-science`  
-**Status:** PROPOSED — awaiting owner-created GitHub App installation and owner review of this setup PR.  
+**Status:** MERGED to `main` via PR #37; operational readiness remains UNVERIFIED pending owner-side GitHub App configuration and a successful end-to-end test.  
 **Owner authority:** `OWNER_DECISION = PENDING_OWNER`
 
 ## Purpose
@@ -56,6 +56,14 @@ Open a GitHub Issue in this repository and comment as the repository owner:
 4. Gemini verifies that the approval came from the repository owner and that a prior plan comment came from `rolling-science-gemini[bot]`. It then performs only the approved changes on a new branch and opens a **draft PR**.
 
 The workflow ignores commands from non-owners and commands posted on PR conversations. The execution job refuses to run if it cannot verify the prior plan.
+
+## Observed status snapshot — 2026-12-11
+
+- Setup PR #37 is merged into `main`.
+- Issue #38 ("Gemini Station — Connection Test") is open. Its only recorded comment is the repository owner's `/gemini plan` command.
+- No plan comment from `rolling-science-gemini[bot]` is present on Issue #38. Therefore, the plan phase has not been demonstrated to work.
+- The available GitHub connection cannot inspect or manage the GitHub App's private key or repository Actions secret values. App installation and the presence of `GEMINI_APP_CLIENT_ID`, `GEMINI_APP_PRIVATE_KEY`, and `GEMINI_API_KEY` remain unverified.
+- Do not interpret the absence of a bot response as proof of one specific cause. The App installation, repository selection, permissions, Actions configuration, and workflow run outcome still need owner-side verification.
 
 ## Acceptance tests after owner installation
 
