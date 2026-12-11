@@ -57,6 +57,34 @@ Open a GitHub Issue in this repository and comment as the repository owner:
 
 The workflow ignores commands from non-owners and commands posted on PR conversations. The execution job refuses to run if it cannot verify the prior plan.
 
+
+## Direct mode (`/gemini do`) — proposed
+
+**Status:** PROPOSED. Not operational until this PR is accepted, owner-side configuration is verified, and end-to-end tests pass. `OWNER_DECISION = PENDING_OWNER`.
+
+On an Issue authored by the repository owner, the owner may comment `/gemini do <task>`. The workflow binds the exact comment, records a default-branch baseline, and asks Gemini to create one `gemini/` branch and one draft PR. The PR must include a machine-checkable marker linking it to the Issue number and owner comment ID. The follow-up verification fails if no uniquely linked PR is found, or if the PR is not a draft, targets the wrong branch, has the wrong branch prefix, is merged, lacks the owner-pending marker, or changes protected paths.
+
+**Concurrency and retries:** the workflow-level concurrency group serializes workflow runs for the same Issue. The direct job also has a repository-wide concurrency group, so direct jobs do not execute simultaneously; however, its separate verification job may overlap a later direct job. Each verifier filters PRs using the unique Issue/comment marker, so it checks only its own request. This is not a global lock covering the entire direct-plus-verification lifecycle. Re-running the same workflow for the same owner comment is not guaranteed to be idempotent: it may create a second PR with the same marker, in which case verification must fail and the owner should inspect both PRs before retrying. Existing plan/execute behavior is otherwise unchanged.
+
+**Permissions and limits:** the App token still has repository-wide `contents: write`, `issues: write`, and `pull-requests: write`. The prompt's protected-path restrictions are not technical path-level permissions. The verify job is detective, not preventive. A Ruleset targeting `main`, with required PR review and no Gemini bypass, is required before relying on prevention of direct writes to `main`. This does not restrict writes to other branches.
+
+**Parity claim:** parity means request-to-draft-PR workflow only. It does not claim identical permissions or security properties to ChatGPT's connection.
+
+**Unverified:** App installation, App permissions, Actions variables/secrets, Gemini CLI behavior, and attribution of Contents API commits have not been verified end-to-end. No GitHub Actions acceptance test has been run by this change.
+
+### Acceptance tests (not yet run)
+- [ ] Non-owner command is ignored.
+- [ ] Owner command on an Issue not authored by the owner is ignored.
+- [ ] Command on a PR conversation is ignored.
+- [ ] Empty task fails closed.
+- [ ] Exactly one linked draft PR is produced, with Issue and comment IDs.
+- [ ] Missing PR, duplicate linked PRs, non-draft PR, wrong base/branch, missing marker, or protected-path change causes verification failure.
+- [ ] Concurrent direct jobs do not execute simultaneously; verification remains correctly isolated by the Issue/comment marker.
+- [ ] Re-running the same command cannot be mistaken for one successful unique PR; duplicate linked PRs cause verification failure.
+- [ ] Ruleset prevents Gemini App direct writes to `main`.
+- [ ] Contents API commit author/committer attribution is confirmed by an actual run.
+- [ ] Owner reviews the draft PR; no automatic merge or publication occurs.
+
 ## Observed status snapshot — 2026-12-11
 
 - Setup PR #37 is merged into `main`.
