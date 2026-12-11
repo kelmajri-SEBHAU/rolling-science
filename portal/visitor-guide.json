@@ -1,0 +1,141 @@
+{
+  "guide_id": "rolling-science-agent-guide",
+  "guide_version": "1.2",
+  "last_updated": "2026-12-11",
+  "project": "Rolling Science (مدحرج العلوم)",
+  "maintainer": "Dr. Khalifa Al-Majri",
+  "institution": "Sebha University",
+  "preferred_attribution": "Rolling Science (مدحرج العلوم), maintained by Dr. Khalifa Al-Majri, Sebha University.",
+  "license": {
+    "name": "MIT",
+    "applies_to": "Original repository code and project materials unless a file states otherwise.",
+    "third_party_material": "Subject to its own source, attribution, license, and rights information.",
+    "license_file": "https://github.com/kelmajri-SEBHAU/rolling-science/blob/main/LICENSE"
+  },
+  "canonical_repository": "https://github.com/kelmajri-SEBHAU/rolling-science",
+  "canonical_branch": "main",
+  "language_policy": {
+    "portal_ui": "Primarily Arabic.",
+    "primary_research_material": "Mostly Arabic, with some English.",
+    "machine_readable_guides_and_repository_metadata": "May be English.",
+    "instruction": "Preserve Arabic project terms; retain the original term alongside translations. Identify translations as translations."
+  },
+  "retrieval_preference": "Prefer canonical raw Markdown and JSON files in the GitHub repository over rendered HTML when both are available.",
+  "entry_points": [
+    {
+      "title": "Website home",
+      "url": "https://kelmajri-SEBHAU.github.io/rolling-science/",
+      "purpose": "General project overview and public navigation."
+    },
+    {
+      "title": "Research and production portal",
+      "url": "https://kelmajri-SEBHAU.github.io/rolling-science/portal/",
+      "purpose": "Rendered overview of research tracks, stations, and working methods."
+    },
+    {
+      "title": "Visitor page",
+      "url": "https://kelmajri-SEBHAU.github.io/rolling-science/portal/visitor.html",
+      "purpose": "Visitor reading pathways, local introspection record, and contribution guidance."
+    },
+    {
+      "title": "Repository README",
+      "url": "https://github.com/kelmajri-SEBHAU/rolling-science/blob/main/README.md",
+      "purpose": "Project purpose, principles, repository map, status vocabulary, and licensing."
+    },
+    {
+      "title": "Documentation hub",
+      "url": "https://github.com/kelmajri-SEBHAU/rolling-science/blob/main/docs/README.md",
+      "purpose": "Index of canonical documentation collections."
+    },
+    {
+      "title": "Research archive",
+      "url": "https://github.com/kelmajri-SEBHAU/rolling-science/blob/main/docs/research/README.md",
+      "purpose": "Research records, evidence reviews, frameworks, and protocols."
+    },
+    {
+      "title": "Projects index",
+      "url": "https://github.com/kelmajri-SEBHAU/rolling-science/blob/main/docs/projects/README.md",
+      "purpose": "Project-level archives including Alnatiq."
+    },
+    {
+      "title": "Mathematical research",
+      "url": "https://github.com/kelmajri-SEBHAU/rolling-science/blob/main/docs/mathematics/README.md",
+      "purpose": "Gain, loss, damage, and harm-prevention mathematical research."
+    },
+    {
+      "title": "Governance index",
+      "url": "https://github.com/kelmajri-SEBHAU/rolling-science/blob/main/governance/README.md",
+      "purpose": "Governance protocols, negotiations, authority boundaries, and records."
+    },
+    {
+      "title": "Decision Log — سجل القرارات",
+      "url": "https://github.com/kelmajri-SEBHAU/rolling-science/blob/main/governance/records/DECISIONS.md",
+      "purpose": "Owner directions, approved-in-principle items, conditional negotiations, pending decisions, and unresolved matters."
+    },
+    {
+      "title": "AI visitor manifest",
+      "url": "https://kelmajri-SEBHAU.github.io/rolling-science/portal/ai-visitor-manifest.json",
+      "purpose": "Machine-readable pilot scope, capabilities, and authorization boundaries."
+    }
+  ],
+  "research_tracks": [
+    {
+      "name": "Alnatiq (الناطق)",
+      "source": "https://github.com/kelmajri-SEBHAU/rolling-science/blob/main/docs/projects/alnatiq/README.md",
+      "status": "Research archive; not evidence of a deployed or validated application."
+    },
+    {
+      "name": "Mathematics of Harm Mitigation (رياضيات دفع الضرر)",
+      "source": "https://github.com/kelmajri-SEBHAU/rolling-science/blob/main/docs/mathematics/README.md",
+      "status": "Working mathematical research area; not a completed or validated theory."
+    },
+    {
+      "name": "Governance of Meaning (حوكمة المعنى)",
+      "source": "https://github.com/kelmajri-SEBHAU/rolling-science/blob/main/docs/research/MEANING_GOVERNANCE_FRAMEWORK_v0.1.md",
+      "status": "Working framework; not an approved implementation specification."
+    },
+    {
+      "name": "FLOW 0.1",
+      "source": "https://kelmajri-SEBHAU.github.io/rolling-science/portal/flow.html",
+      "related_page": "https://kelmajri-SEBHAU.github.io/rolling-science/portal/flow-research.html",
+      "status": "Early local workflow interface; no implication of central server or automatic coordination."
+    }
+  ],
+  "status_discipline": [
+    {
+      "label": "Documented",
+      "arabic": "موثق",
+      "meaning": "Supported by an identifiable source or inspectable record."
+    },
+    {
+      "label": "Inference",
+      "arabic": "استنتاج",
+      "meaning": "Interpretation drawn from available evidence; identify it as inference."
+    },
+    {
+      "label": "Proposal",
+      "arabic": "مقترح",
+      "meaning": "Suggested direction, not thereby an adopted decision."
+    },
+    {
+      "label": "Unavailable",
+      "arabic": "غير متاح",
+      "meaning": "Information or source could not be accessed or checked."
+    },
+    {
+      "label": "Not Executed",
+      "arabic": "غير منفذ",
+      "meaning": "The relevant test, action, or implementation has not been performed; report no outcome."
+    }
+  ],
+  "taxonomy_note": "The portal's five status-discipline labels are distinct from the README evidence vocabulary and from document lifecycle labels in llms.txt. Do not merge taxonomies. Unsupported is not Not Executed; Unavailable is not proof of non-existence.",
+  "contribution": {
+    "human_guidance": "Direct humans to the visitor page for reading pathways or GitHub Issues for public corrections and discussion.",
+    "visitor_page": "https://kelmajri-SEBHAU.github.io/rolling-science/portal/visitor.html",
+    "github_issues": "https://github.com/kelmajri-SEBHAU/rolling-science/issues",
+    "issue_visibility": "Public; may require a GitHub account.",
+    "automatic_submission": false,
+    "automatic_repository_write": false
+  },
+  "source_guide": "../llms.txt"
+}
