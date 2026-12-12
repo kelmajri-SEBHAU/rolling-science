@@ -54,6 +54,25 @@ footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--muted);f
 .rule{margin:12px 0;padding:12px 14px;border-right:3px solid var(--focus);background:#eaf0ec;border-radius:8px}
 .rule strong{display:block;margin-bottom:3px}
 @media(max-width:650px){.criterion-grid{grid-template-columns:1fr}}
+
+.relationship-figure{margin:18px 0 10px;padding:14px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#f8fbf8,#edf3ef);overflow:hidden}
+.relationship-figure svg{display:block;width:100%;height:auto}
+.relationship-figure figcaption{margin-top:8px;color:var(--muted);font-size:.84rem}
+.relationship-legend{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 2px;font-size:.84rem;color:var(--muted)}
+.relationship-legend span{display:inline-flex;align-items:center;gap:7px}
+.legend-line{display:inline-block;width:24px;height:4px;border-radius:9px;background:var(--leaf)}
+.legend-line.app{background:var(--clay)}
+.relationship-figure .gridline{stroke:#d5dfd9;stroke-width:1;stroke-dasharray:3 6}
+.relationship-figure .human-path{fill:none;stroke:#286b63;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.relationship-figure .app-path{fill:none;stroke:#a6533f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.relationship-figure .connector{stroke:#8a9a92;stroke-width:1.5;stroke-dasharray:4 5}
+.relationship-figure .point-human{fill:#286b63;stroke:#f8fbf8;stroke-width:3}
+.relationship-figure .point-app{fill:#a6533f;stroke:#f8fbf8;stroke-width:3}
+.relationship-figure .axis{stroke:#71847c;stroke-width:1.5}
+.relationship-figure .svg-label{font:14px system-ui,sans-serif;fill:#42554e}
+.relationship-figure .svg-small{font:12px system-ui,sans-serif;fill:#65766e}
+@media(max-width:600px){.relationship-figure{padding:8px}.relationship-figure .svg-label{font-size:12px}.relationship-figure .svg-small{font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -133,6 +152,35 @@ footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--muted);f
 <section class="section" aria-labelledby="relationship-vector">
 <h2 id="relationship-vector">هندسة تطور العلاقة البشرية ـ التطبيقية</h2>
 <p class="note">ننتقل من سؤال «من أجاب أفضل؟» إلى سؤال «كيف يتغير نمط العلاقة عبر جولات متتابعة؟». نمثل الإنسان والتطبيق بمسارين في فضاء متعدد الأبعاد، ثم ندرس التفاعل بينهما. الأبعاد أدناه مقترح تشغيلي أولي وليست قياسات منشورة أو نتائج مرصودة.</p>
+<figure class="relationship-figure" aria-labelledby="relationship-fig-caption">
+<svg viewBox="0 0 760 390" role="img" aria-labelledby="rel-title rel-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="rel-title">مساران متداخلان لتطور العلاقة بين الإنسان والتطبيق</title>
+<desc id="rel-desc">رسم مفاهيمي ثنائي الأبعاد لمسار الإنسان باللون الأخضر البحري ومسار التطبيق باللون الطيني، مع نقاط زمنية وروابط تبين الفروق بينهما. الرسم ليس بيانات مقاسة.</desc>
+<defs><marker id="rel-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#71847c"/></marker></defs>
+<g>
+<path class="gridline" d="M70 65H700 M70 125H700 M70 185H700 M70 245H700 M70 305H700"/>
+<path class="gridline" d="M150 35V330 M270 35V330 M390 35V330 M510 35V330 M630 35V330"/>
+<path class="axis" d="M70 330H710" marker-end="url(#rel-arrow)"/>
+<path class="axis" d="M70 330V28" marker-end="url(#rel-arrow)"/>
+<text class="svg-label" x="690" y="358" text-anchor="end">تتابع الجولات / الزمن</text>
+<text class="svg-label" x="82" y="25">تغير سلوكي</text>
+<path class="human-path" d="M95 275 C155 265 178 205 235 220 S330 260 385 175 S500 155 545 118 S640 100 680 58"/>
+<path class="app-path" d="M95 290 C155 300 190 250 235 260 S330 205 385 225 S485 205 545 175 S635 145 680 130"/>
+<g class="connector"><path d="M95 275V290 M235 220V260 M385 175V225 M545 118V175 M680 58V130"/></g>
+<g><circle class="point-human" cx="95" cy="275" r="7"/><circle class="point-human" cx="235" cy="220" r="7"/><circle class="point-human" cx="385" cy="175" r="7"/><circle class="point-human" cx="545" cy="118" r="7"/><circle class="point-human" cx="680" cy="58" r="7"/></g>
+<g><circle class="point-app" cx="95" cy="290" r="7"/><circle class="point-app" cx="235" cy="260" r="7"/><circle class="point-app" cx="385" cy="225" r="7"/><circle class="point-app" cx="545" cy="175" r="7"/><circle class="point-app" cx="680" cy="130" r="7"/></g>
+<text class="svg-label" x="675" y="42" text-anchor="end">مسار الإنسان H(t)</text>
+<text class="svg-label" x="675" y="153" text-anchor="end">مسار التطبيق A(t)</text>
+<text class="svg-small" x="95" y="318" text-anchor="middle">بداية</text>
+<text class="svg-small" x="235" y="318" text-anchor="middle">جولة 2</text>
+<text class="svg-small" x="385" y="318" text-anchor="middle">جولة 3</text>
+<text class="svg-small" x="545" y="318" text-anchor="middle">جولة 4</text>
+<text class="svg-small" x="680" y="318" text-anchor="middle">لاحقاً</text>
+</g>
+</svg>
+<div class="relationship-legend"><span><i class="legend-line"></i> مسار الإنسان H(t)</span><span><i class="legend-line app"></i> مسار التطبيق A(t)</span></div>
+<figcaption id="relationship-fig-caption">رسم تصوري توضيحي فقط: لا تمثل النقاط قياسات فعلية، ولا تعني المسافة بين المسارين نجاحاً أو فشلاً أو توافقاً نفسياً. أما البيانات المستقبلية فستُرسم من سجلات مرمّزة بعد اعتماد وحدات القياس.</figcaption>
+</figure>
 <div class="criterion-grid">
 <div class="criterion">
 <h3>g · اتجاه الهدف</h3>
