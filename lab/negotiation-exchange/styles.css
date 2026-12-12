@@ -139,3 +139,12 @@ a:focus-visible,button:focus-visible,[tabindex="0"]:focus-visible{outline:3px so
 .wet-formula>div{padding:12px;border:1px solid #34475a;border-radius:8px;background:#0b1420}.wet-formula p,.wet-current-status p{margin:6px 0 0}
 .wet-current-status{border-color:#685832;background:#211d16}.wet-current-status>b{color:#f0d28c}
 @media(max-width:760px){.wet-indicator-grid,.wet-formula{grid-template-columns:1fr}}
+
+details.slim{margin:10px 0 0;border:1px solid var(--line);border-radius:9px;background:#0d1420;overflow:hidden}
+details.slim>summary{padding:10px 13px;cursor:pointer;color:#9fb2c4;font-size:.66rem;font-weight:800;list-style:none;user-select:none}
+details.slim>summary::-webkit-details-marker{display:none}
+details.slim>summary:before{content:"▾ ";color:var(--teal)}
+details.slim[open]>summary:before{content:"▴ "}
+details.slim>summary:hover,details.slim>summary:focus-visible{color:#dce5eb;background:#101a28;outline:none}
+details.slim[open]{border-color:#2a4a44}
+details.slim-wide{margin:14px 0}
