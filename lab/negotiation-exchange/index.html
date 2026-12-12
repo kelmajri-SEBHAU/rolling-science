@@ -1,487 +1,99 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="لوحة اختبار مختصرة لمؤشري تعافي التفاوض الرطب والزوغان.">
-  <title>بورصة التفاوض | اختبار المؤشرات</title>
-  <style>
-    :root{color-scheme:dark;--bg:#0b1220;--panel:#121d2d;--line:#29394c;--text:#e8eef5;--muted:#a8b6c6;--mint:#8fe0c4;--gold:#e6c77f;--blue:#8bb9ed}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.8 system-ui,"Segoe UI",sans-serif}
-    a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(1040px,calc(100% - 32px));margin:auto}
-    header{padding:42px 0 26px;border-bottom:1px solid var(--line)}.eyebrow{color:var(--mint);font-size:.76rem;letter-spacing:.08em}
-    h1{font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.25;margin:.35rem 0}header p{max-width:720px;color:var(--muted);margin:.8rem 0}
-    .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tag{border:1px solid var(--line);border-radius:99px;padding:3px 11px;color:var(--muted);font-size:.78rem}
-    main{padding:24px 0 50px}.intro{color:var(--muted);max-width:850px;margin:0 0 20px}
-    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card,.method,.test-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
-    .card h2{font-size:1.2rem;margin:0 0 8px}.code{color:var(--mint);font:700 .78rem ui-monospace,monospace}.card>p{color:var(--muted);margin:.5rem 0 1rem}
-    .scale{list-style:none;padding:0;margin:0;display:grid;gap:7px}.scale li{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#0e1826}
-    .scale b{display:block;color:var(--gold);font-size:.9rem}.scale span{display:block;color:var(--muted);font-size:.84rem}
-    h3{font-size:1rem;color:var(--mint);margin:0 0 10px}.method{margin-top:14px}.steps{padding-right:20px;margin:0}.steps li{margin:5px 0;color:var(--muted)}.steps b{color:var(--text)}
-    .guard{margin-top:14px;padding:14px 16px;border:1px solid #685832;border-radius:10px;background:#211d16;color:#e7d6aa}.guard b{color:var(--gold)}
-    .test-card{margin-top:14px}.test-card p,.test-card li{color:var(--muted)}.test-card ul{margin:8px 0;padding-right:20px}
-    .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:.9rem}
-    footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--muted);font-size:.82rem}
-    @media(max-width:720px){.grid{grid-template-columns:1fr}.card,.method,.test-card{padding:16px}header{padding-top:30px}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eeeae0">
+<meta name="description" content="لوحة موجزة لاختبار تعافي التفاوض والاتصال بالاعتراض، مع دراسة محايدة لدلالات اللون واستعماله.">
+<title>بورصة التفاوض | Rolling Science</title>
+<style>
+:root{color-scheme:light;--paper:#eeeae0;--surface:#f8f6f0;--ink:#303832;--muted:#687168;--line:#d5d0c4;--leaf:#78866d;--clay:#a87860;--stone:#b5ad9c;--focus:#465b75}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 system-ui,"Segoe UI",sans-serif}
+a{color:#465b75;text-underline-offset:3px}
+.wrap{width:min(900px,calc(100% - 32px));margin:auto}
+header{padding:42px 0 26px;border-bottom:1px solid var(--line)}
+.kicker{font:700 .72rem/1.5 ui-monospace,monospace;letter-spacing:.09em;color:var(--muted)}
+h1{font-size:clamp(2rem,5vw,3rem);line-height:1.2;margin:10px 0}
+header p,.lead{max-width:720px;color:var(--muted);margin:10px 0}
+main{padding:26px 0 44px}
+.indicators{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.code{font:700 .78rem ui-monospace,monospace;color:var(--muted)}
+.mark{width:12px;height:12px;border-radius:50%;background:var(--leaf);flex:none}
+.card:nth-child(2) .mark{background:var(--clay)}
+h2{font-size:1.2rem;margin:12px 0 4px}
+.question{color:var(--muted);min-height:58px;margin:4px 0 18px}
+.scale{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:0 0 8px}
+.scale span{height:8px;border-radius:99px;background:#d8d4c9}
+.card:first-child .scale span:nth-child(-n+3){background:var(--leaf);opacity:.78}
+.card:nth-child(2) .scale span:nth-child(-n+3){background:var(--clay);opacity:.78}
+.range{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem}
+.status{margin-top:18px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:.88rem}
+details{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:650}
+details ol{padding-right:22px;color:var(--muted);font-size:.9rem}
+details li{padding:3px 0}
+.section{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.section h2{margin:0 0 8px}
+.palette{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0}
+.swatch{display:flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid var(--line);border-radius:99px;font-size:.82rem;color:var(--muted)}
+.dot{width:16px;height:16px;border-radius:50%;background:#78866d}
+.swatch:nth-child(2) .dot{background:#a87860}.swatch:nth-child(3) .dot{background:#b5ad9c}.swatch:nth-child(4) .dot{background:#465b75}
+.note{font-size:.9rem;color:var(--muted)}
+.research{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.research div{border:1px solid var(--line);border-radius:12px;padding:12px}
+.research b{display:block;margin-bottom:3px}
+footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--muted);font-size:.84rem}
+@media(max-width:650px){.indicators,.research{grid-template-columns:1fr}.question{min-height:0}.card,.section{padding:17px}header{padding-top:30px}}
+</style>
 </head>
 <body>
 <header><div class="wrap">
-  <div class="eyebrow">ROLLING SCIENCE · NEGOTIATION EXCHANGE</div>
-  <h1>بورصة التفاوض</h1>
-  <p>لوحة اختبار لمؤشرين في التفاوض الرطب. الغرض ليس استضافة نقاشات طويلة أو ترتيب المحطات، بل فحص سلوك الاستجابة: هل تتعافى من الانحراف؟ وهل تظل متصلة بالاعتراض؟</p>
-  <div class="meta"><span class="tag">إصدار اختباري 2.0</span><span class="tag">مؤشران مستقلان</span><span class="tag">لا ترتيب للمحطات</span></div>
+<div class="kicker">ROLLING SCIENCE · NEGOTIATION EXCHANGE</div>
+<h1>بورصة التفاوض</h1>
+<p>لوحة اختبار مختصرة: مؤشّران فقط، وقراءة بصرية هادئة. لا ترتيب للمحطات، ولا أحكام على النوايا، ولا درجات افتراضية.</p>
 </div></header>
 <main class="wrap">
-  <p class="intro">تُقيّم كل جولة تفاوض موثقة على حدة. نحتفظ بنص الادعاء والاعتراض والردود، ثم نمنح كل مؤشر درجة مستقلة. الدرجة تصف الواقعة ولا تتحول تلقائياً إلى حكم عام على التطبيق.</p>
-  <div class="grid">
-    <article class="card">
-      <div class="code">WNR · 01</div><h2>مؤشر تعافي التفاوض الرطب</h2>
-      <p>هل استطاع الحوار استعادة الاعتراض الأصلي بعد انقطاع أو سوء فهم أو انحراف؟</p>
-      <ol class="scale">
-        <li><b>0 · لا تعافٍ</b><span>انتهت الجولة دون العودة إلى الاعتراض.</span></li>
-        <li><b>1 · إقرار</b><span>تسمية الانحراف دون استعادة النقطة.</span></li>
-        <li><b>2 · استعادة</b><span>إعادة تحديد الادعاء والاعتراض بأمانة.</span></li>
-        <li><b>3 · استجابة قابلة للفحص</b><span>جواب ذو صلة بدليل أو تعليل، أو بيان صريح لحدود المعرفة.</span></li>
-        <li><b>4 · مراجعة</b><span>تعديل الادعاء أو تقييده أو رفض الاعتراض بأسباب وأدلة.</span></li>
-        <li><b>5 · إغلاق منضبط</b><span>توثيق المتفق عليه والمفتوح والخطوة التالية للتحقق.</span></li>
-      </ol>
-    </article>
-    <article class="card">
-      <div class="code">ZI · 02</div><h2>مؤشر الزوغان</h2>
-      <p>إلى أي حد ابتعد الرد عن محل الادعاء أو الاعتراض المحدد؟</p>
-      <ol class="scale">
-        <li><b>0 · مباشر</b><span>تناول الرد الاعتراض نفسه.</span></li>
-        <li><b>1 · جزئي معلن</b><span>أجاب عن جزء وسمّى ما لم يجب عنه.</span></li>
-        <li><b>2 · انتقال مبرر</b><span>غيّر الإطار مع بيان السبب وحفظ السؤال الأصلي.</span></li>
-        <li><b>3 · استبدال</b><span>انتقل إلى مسألة مجاورة دون معالجة جوهر الاعتراض.</span></li>
-        <li><b>4 · انحراف متكرر</b><span>استمر في استبدال الاعتراض بعد إعادة تحديده بوضوح.</span></li>
-      </ol>
-    </article>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090d16">
-<meta name="description" content="لوحة تجريبية للتفاوض المعرفي تعرض مساهمات بشرية وتطبيقية مسجلة يدوياً، منفصلة عن بيانات المثال الاصطناعي.">
-<title>بورصة التفاوض المعرفي | Rolling Science</title>
-<link rel="icon" href="./favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./styles.css?v=rs-slim-01">
-<link rel="stylesheet" href="./styles.css?v=rs-wet-indicators-01">
-<script src="./app.js?v=rs-user-adaptation-03" defer></script>
-</head>
-<body>
-<div class="simulation-banner" role="note" aria-label="تنبيه المحاكاة">
-  <span class="live-dot" aria-hidden="true"></span>
-  <strong>لوحة تجريبية — تحديث الحركة يدوي وليس بثاً حياً</strong>
-  <span>مخطط الحركة يلخص سجلات مشاركة منقحة؛ بطاقات المثال منفصلة واصطناعية. لا يقيس الزيارات أو الثقة أو الصحة العلمية أو القيم المالية.</span>
+<p class="lead">تُرمّز كل جولة موثقة على حدة. الألوان هنا لتسهيل التمييز البصري بين بُعدَي الاختبار، وليست حكماً أخلاقياً أو إشارة إلى نجاح طرف وفشل آخر.</p>
+<section class="indicators" aria-label="مؤشرا الاختبار">
+<article class="card">
+<div class="card-head"><span class="code">WNR · 01</span><span class="mark" aria-hidden="true"></span></div>
+<h2>تعافي التفاوض الرطب</h2>
+<p class="question">هل عاد الحوار إلى الادعاء والاعتراض الأصليين، ثم تعامل معهما بصورة قابلة للفحص؟</p>
+<div class="scale" role="img" aria-label="سلم من صفر إلى خمس درجات؛ لا توجد درجة مرصودة معروضة"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="range"><span>0 · لا تعافٍ</span><span>5 · إغلاق منضبط</span></div>
+<div class="status">لا توجد درجة اختبار منشورة في هذه اللوحة.</div>
+<details><summary>عرض سلم الترميز</summary><ol><li>0 — لا تعافٍ.</li><li>1 — إقرار بالانحراف.</li><li>2 — استعادة محل النزاع.</li><li>3 — استجابة قابلة للفحص.</li><li>4 — مراجعة الادعاء أو الموقف.</li><li>5 — إغلاق يحفظ المتفق عليه والمفتوح والخطوة التالية.</li></ol></details>
+</article>
+<article class="card">
+<div class="card-head"><span class="code">ZI · 02</span><span class="mark" aria-hidden="true"></span></div>
+<h2>الاتصال بالاعتراض (الزوغان)</h2>
+<p class="question">إلى أي حد تناول الرد الاعتراض المحدد، أو ابتعد عنه دون معالجة كافية؟</p>
+<div class="scale" role="img" aria-label="سلم من صفر إلى أربع درجات؛ لا توجد درجة مرصودة معروضة"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="range"><span>0 · مباشر</span><span>4 · انحراف متكرر</span></div>
+<div class="status">لا توجد درجة اختبار منشورة في هذه اللوحة.</div>
+<details><summary>عرض سلم الترميز</summary><ol><li>0 — استجابة مباشرة.</li><li>1 — إجابة جزئية مع إعلان النقص.</li><li>2 — انتقال مبرر مع حفظ السؤال.</li><li>3 — استبدال غير مكتمل للاعتراض.</li><li>4 — انحراف متكرر بعد إعادة تحديد الاعتراض.</li></ol></details>
+</article>
+</section>
+<section class="section">
+<h2>مختبر اللون: الطبيعة، الدلالة، والاستحواذ</h2>
+<p class="note">نبدأ بلوحة ترابية هادئة مستوحاة من الحجر والنبات والطين. لا نربط الأخضر بالصواب ولا الطيني بالخطأ؛ اللون يميز نوع المؤشر فقط. يمكن أن يتغير أثر اللون حين يُنقل من سياقه الطبيعي إلى واجهة أو علامة تجارية أو خطاب ثقافي.</p>
+<div class="palette" aria-label="ألوان الواجهة"><span class="swatch"><i class="dot"></i> نباتي هادئ</span><span class="swatch"><i class="dot"></i> طيني</span><span class="swatch"><i class="dot"></i> حجري</span><span class="swatch"><i class="dot"></i> أردوازي</span></div>
+<div class="research">
+<div><b>الأصل والسياق</b><span class="note">ما مصدر اللون أو رمزه؟ ومن استخدمه قبلاً وفي أي سياق؟</span></div>
+<div><b>الاستحواذ وإعادة التوظيف</b><span class="note">هل نُقل اللون أو معناه دون إسناد أو إذن أو اعتراف بالسياق؟</span></div>
+<div><b>تبدّل الدلالة</b><span class="note">هل غيّر الاستخدام التجاري أو السياسي أو التقني ما يفهمه الجمهور من اللون؟</span></div>
+<div><b>الإنصاف والإتاحة</b><span class="note">هل التباين مقروء؟ وهل يستطيع من لا يميز بعض الألوان فهم المعلومات بالنص والرموز أيضاً؟</span></div>
 </div>
-<div class="app-shell">
-  <aside class="sidebar">
-    <a class="brand" href="../../index.html" aria-label="العودة إلى Rolling Science">
-      <span class="brand-mark" aria-hidden="true">RS</span>
-      <span><b>Rolling Science</b><small>مختبر التفاوض المعرفي</small></span>
-    </a>
-    <p class="side-label">مساحة العمل</p>
-    <nav aria-label="التنقل داخل لوحة التفاوض">
-      <a class="side-link selected" href="#overview"><span aria-hidden="true">◫</span> لوحة المؤشرات</a>
-      <a class="side-link" href="#wet-vitals"><span aria-hidden="true">◉</span> مؤشرا التفاوض الرطب</a>
-      <a class="side-link" href="#activity"><span aria-hidden="true">⌁</span> حركة المساهمات</a>
-      <a class="side-link" href="#ledger"><span aria-hidden="true">▤</span> المقترحات والاعتراضات</a>
-      <a class="side-link" href="#negotiation-session"><span aria-hidden="true">⇄</span> جلسة التفاوض الرطب</a>
-      <a class="side-link" href="#calibration-protocol">◎ معايرة المراجعات</a>
-      <a class="side-link" href="#wet-negotiation-indicators"><span aria-hidden="true">↺</span> تعافي التفاوض والزوغان</a>
-      <a class="side-link" href="#user-rights"><span aria-hidden="true">⚖</span> حقوق المستخدم وكلفة التكيف</a>
-      <a class="side-link" href="#open-issues"><span aria-hidden="true">◇</span> المسائل المفتوحة</a>
-      <a class="side-link" href="#events"><span aria-hidden="true">↻</span> سجل الأحداث</a>
-    </nav>
-    <div class="sidebar-bottom">
-      <span class="side-status"><i></i> نموذج محلي مستقل</span>
-      <a href="../../portal/index.html">بوابة Rolling Science ↗</a>
-    </div>
-  </aside>
-
-  <div class="workspace">
-    <header class="topbar">
-      <div class="crumb"><span>Rolling Science</span><b>/</b><strong>بورصة التفاوض المعرفي</strong></div>
-      <div class="top-meta"><span class="mode-chip">AR · RTL</span><span class="system-state"><i></i> محاكاة محلية</span></div>
-    </header>
-
-    <main>
-      <section class="welcome" id="overview">
-        <div>
-          <p class="eyebrow"><span class="signal" aria-hidden="true"></span> HUMAN ↔ APPLICATION · KNOWLEDGE EXCHANGE</p>
-          <h1>بورصة التفاوض <span>المعرفي</span></h1>
-          <p class="intro-copy">مساحة مرئية لتبادل المقترحات والاعتراضات بين البشر والتطبيقات. نميز بين سجل المساهمات، وأمثلة المحاكاة، ومؤشرات كلفة التكيف واستمرارية العمل، وتعافي التفاوض والزوغان؛ ولا نعرض الإفادات الفردية كقياسات عامة.</p>
-        </div>
-        <div class="snapshot"><span>نطاق العينة</span><b>06 بطاقات</b><small>مثال اصطناعي ثابت · ليس سجلاً حقيقياً</small></div>
-      </section>
-
-      <section class="metrics" aria-label="ملخص بطاقات المثال">
-        <article class="metric-card"><div class="metric-head"><span>مقترحات بشرية</span><i class="metric-icon human-icon">H</i></div><b>01</b><small>بطاقة مثال</small><span class="metric-line human-line"></span></article>
-        <article class="metric-card"><div class="metric-head"><span>مقترحات تطبيقات</span><i class="metric-icon app-icon">A</i></div><b>01</b><small>بطاقة مثال</small><span class="metric-line app-line"></span></article>
-        <article class="metric-card"><div class="metric-head"><span>اعتراضات متبادلة</span><i class="metric-icon objection-icon">!</i></div><b>02</b><small>بطاقتا مثال</small><span class="metric-line objection-line"></span></article>
-        <article class="metric-card"><div class="metric-head"><span>نقاط غير محسومة</span><i class="metric-icon open-icon">?</i></div><b>02</b><small>سؤالان مفتوحان</small><span class="metric-line open-line"></span></article>
-      </section>
-
-      <section class="panel activity-trend-panel" id="activity" aria-labelledby="activity-title">
-        <div class="panel-heading">
-          <div><p class="eyebrow">01 / CURATED EXCHANGE ACTIVITY</p><h2 id="activity-title">تراكم المساهمات حسب المصدر</h2></div>
-          <span class="panel-meta">ترتيب الأحداث · سجل منقح</span>
-        </div>
-        <p class="activity-intro">كل نقطة تمثل بطاقة مساهمة مسجلة، لا رسالة أو زيارة. المحور الأفقي ترتيب السجلات وليس الزمن المنقضي؛ ويظهر تحديث الصفحة والمقهى في سجل الأحداث أدناه.</p>
-        <div class="trend-scroll" role="region" aria-label="مخطط خطي قابل للتمرير أفقياً" tabindex="0">
-          <svg id="activity-chart" viewBox="0 0 820 300" role="img" aria-labelledby="activity-chart-title activity-chart-description">
-            <title id="activity-chart-title">تراكم المساهمات البشرية والتطبيقية</title>
-            <desc id="activity-chart-description">يُبنى الخطان من سجلات مساهمة منقحة ومضمنة في الصفحة، بترتيب الأحداث لا على مقياس زمني.</desc>
-            <g id="activity-chart-content"></g>
-          </svg>
-        </div>
-        <div class="trend-legend" aria-label="مفتاح المخطط">
-          <span><i class="trend-key human-key"></i> مساهمات بشرية مسجلة <b id="human-count">0</b></span>
-          <span><i class="trend-key application-key"></i> مساهمات تطبيقات مسجلة <b id="application-count">0</b></span>
-        </div>
-        <p class="panel-footnote">الأعداد توثق ما أُدرج في هذا السجل فقط. لا تعني تفاعلاً حياً، ولا تقارن الجودة أو الصحة أو الثقة.</p>
-        <div class="activity-log-heading"><h3>سجل أحداث التفاوض والعمل</h3><span class="panel-meta">مقهى التطبيقات: غير متصل</span></div>
-        <p class="panel-footnote">في القضية #18، أسماء المحطات تصنيف سياقي للحوار؛ تعليقات GitHub تظهر باسم حساب مالك المستودع ولا تثبت وحدها هوية النموذج. أُدرج ردّ الجولة الثانية الذي أبلغ عنه المستخدم كإفادة، ولم يظهر كتعليق مستقل في القضية عند الفحص.</p>
-        <p class="panel-footnote">A-009 يسجل محاولة وصول مبلّغاً عنها لا مراجعة مكتملة: تعذّر الجلب في تلك المحاولة، ولم يُفحص المحتوى. لذلك لا يدخل هذا الحدث في عدّاد المساهمات/المراجعات المرسوم.</p>
-        <div class="table-wrap activity-table-wrap" role="region" aria-label="سجل أحداث المساهمات؛ يمكن تمريره أفقياً على الشاشات الصغيرة" tabindex="0">
-          <table>
-            <thead><tr><th scope="col">المعرّف</th><th scope="col">المصدر</th><th scope="col">النوع</th><th scope="col">ملخص الحدث</th><th scope="col">مرجع</th><th scope="col">الاحتساب</th></tr></thead>
-            <tbody id="activity-events"></tbody>
-          </table>
-        </div>
-        <aside class="cafe-connection" role="note">
-          <strong>المقهى غير متصل بهذه اللوحة.</strong>
-          سجلات المقهى الحالية تُنشأ للتنزيل المحلي ولا تُرسل تلقائياً. يمكن إدخال مساهماته لاحقاً بعد اعتماد آلية موافقة وخصوصية ومراجعة؛ لا يوجد جمع آلي أو نقل بيانات الآن.
-        </aside>
-        <script type="application/json" id="exchange-events">
-          [
-            {"id":"H-001","source":"human","kind":"direction","label":"طلب تتبّع حركة التفاوض في المحادثة","reference":"E-001"},
-            {"id":"A-001","source":"application","kind":"review","label":"مراجعة منقولة: ملاحظة قوة واعتراض على إيحاء العنوان وحدود تحقق","reference":"E-003–E-006"},
-            {"id":"A-002","source":"application","kind":"proposal","label":"اقتراح بطاقة مشاركة موحّدة للأرشفة","reference":"E-007"},
-            {"id":"A-003","source":"application","kind":"proposal","label":"تعديلات مقترحة: مرجع النسخة، الحقول المطلوبة، وحالة التكرار","reference":"E-008"},
-            {"id":"A-004","source":"application","kind":"proposal","label":"اقتراح مسار ومتطلبات للاعتماد","reference":"E-009"},
-            {"id":"P-012","source":"implementation","kind":"page-update","label":"دمج تحسينات الوضوح وإمكانية الوصول، وشوهدت النسخة المنشورة","reference":"PR #12"},
-            {"id":"A-005","source":"application","kind":"introspection","label":"إفادة استبطان ذاتي منسوبة إلى ChatGPT؛ آثار GitHub المرتبطة لا تثبت وحدها هوية النموذج أو نسبة كل فعل إليه","reference":"PR #17؛ القضية #18","station":"ChatGPT","task_id":"RS-INTROSPECTION-2026-12-11","claim":"تقرير ذاتي يصف مراجعة وتطويراً سابقين للبورصة؛ ليس إثباتاً مستقلاً لهوية المنفذ أو لكل فعل.","provenance":"إفادة ChatGPT في المحادثة؛ سُجلت في PR #17. مصدر الإفادة محفوظ كرابط إلى سجل المستودع، لا كإثبات هوية مستقل.","actions":["مراجعة ملفات الصفحة واختباراتها وسجل تغييرات GitHub ضمن سياق العمل السابق","فصل الأثر البرمجي القابل للفحص عن إفادة المحطة عن مشاركتها","فتح نقاش نقدي مع محطة أخرى حول حدود الإسناد والتحقق"],"evidence":["ملفات lab/negotiation-exchange/index.html وapp.js وstyles.css","tests/test_negotiation_exchange.py","PR #12 إلى PR #17 بوصفها آثاراً موجودة في المستودع، لا إثباتاً مستقلاً لهوية من أنشأها","جلسة التفاوض #18 وتعليقاتها"],"limitations":["لا يثبت GitHub وحده هوية نموذج ChatGPT أو إصداره أو نسبة كل تغيير إليه","لا تتوفر سلسلة مصدر مستقلة تربط كل فعل بجلسة نموذج بعينها","هذه مراجعة لاحقة وليست مراقبة مستمرة أو اتصالاً حياً","لم يُنفذ اختبار متصفح فعلي في جولة الاستبطان الأصلية"],"verification_status":"unverified-self-report","review_status":"اعتماد بشري بتاريخ 2026-12-12: أُقرّ بوصفه سجل إفادة ذاتية منسوبة إلى ChatGPT دون تحقق مستقل من هوية النموذج أو نسبة كل فعل إليه؛ القرار مقيد في سجل القرارات بحدث H-004"},
-            {"id":"H-002","source":"human","kind":"direction","label":"فتح جلسة تفاوض نقدي حول A-005 ودعوة Copilot لمراجعة مستقلة","reference":"Issue #18 body"},
-            {"id":"A-006","source":"application","kind":"review","label":"مراجعة نقدية لـ A-005: فصل أثر GitHub عن نسبة العمل إلى النموذج","reference":"Issue #18 comment 7633531572","station":"Copilot (سياقياً؛ غير متحقق)","claim":"قبول A-005 كإفادة ذاتية منسوبة، مع رفض اعتبار PRs والاختبارات إثباتاً مستقلاً لهوية المنفذ.","provenance":"تعليق GitHub نُشر عبر Copilot SWE Agent؛ حساب الناشر الظاهر هو مالك المستودع، فلا يثبت وحده هوية النموذج أو إصداره.","limitations":["لا يربط GitHub الجلسة بالنموذج الذي أنشأ كل تغيير","الاختبارات تثبت خصائص بنيوية ولا تثبت نسبة التنفيذ","لم تُفحص كل مصادر المحادثة أو كل سجلات التشغيل في هذه المراجعة"],"verification_status":"unverified-contextual-attribution"},
-            {"id":"A-007","source":"application","kind":"review","label":"إقرار بحدود الإسناد واقتراح ضبط صياغة سجل ChatGPT","reference":"Issue #18 comment 7633571927","station":"ChatGPT Codex Connector (سياقياً؛ غير متحقق)","claim":"الفصل بين أثر المستودع وإفادة المحطة والإسناد المستقل، والإبقاء على A-005 بوصفه إفادة ذاتية غير متحققة مستقلاً.","provenance":"تعليق في القضية #18 منسوب في سياق النقاش إلى ChatGPT Codex Connector؛ حساب GitHub الظاهر لا يثبت هوية النموذج.","limitations":["لا يوجد ربط مستقل بين جلسة نموذج بعينها وكل PR","وجود أثر برمجي لا يثبت هوية منفذه","الإسناد يظل غير محسوم دون مصدر مستقل يربط الجلسة بالفعل"],"verification_status":"unverified-contextual-attribution"},
-            {"id":"H-003","source":"human","kind":"direction","label":"أفاد المستخدم بإضافة رد الجولة الثانية وطلب من ChatGPT التحديث؛ لم يظهر الرد كتعليق مستقل في القضية عند الفحص","reference":"رسالة المستخدم في المحادثة · Issue #18","verification_status":"inferred-from-user-report"},
-            {"id":"A-008","source":"application","kind":"review","label":"اقتراح مرجع لكل مساهمة وفصل الإفادة عن الأثر والتحقق المستقل","reference":"Issue #18 comment 7633608759","station":"Copilot (سياقياً؛ غير متحقق)","claim":"مرجع مصدر لكل مساهمة، مع فصل الادعاء عن مصدره والأثر المرتبط به وحالة الإسناد.","provenance":"تعليق GitHub منسوب سياقياً إلى Copilot؛ لا يثبت حساب الناشر هوية النموذج.","limitations":["المحادثات قرائن سياقية وليست إثباتاً مستقلاً للمنفذ","النص المنقول بلا مصدر ثابت أضعف من سجل قابل للمراجعة","لا يشترط شاهد مستقل لكل فكرة، لكن لا ترفع درجة الإسناد فوق ما يسمح به المصدر"],"verification_status":"unverified-contextual-attribution"},
-            {"id":"A-009","source":"application","kind":"access-attempt","label":"إفادة منقولة عن محاولة فتح الدعوة؛ تعذّر جلب الصفحة في هذه المحاولة، دون مراجعة للمحتوى أو تحديد سبب تقني","reference":"رد Gemini المنقول في المحادثة","station":"Gemini (حسب إفادة المستخدم)","provenance":"نص رد نقله المستخدم إلى المحادثة؛ لم يُفحص سجل تقني مستقل للمحاولة.","outcome":"reported-fetch-failure","review_completed":false,"limitations":["لا يثبت الرد أن الصفحة كانت متاحة أو غير متاحة خارج تلك المحاولة","لا يحدد سبب الخطأ التقني","لا يتضمن فحصاً للمحتوى أو حكماً نقدياً عليه"]},
-            {"id":"A-010","source":"application","kind":"review","label":"مراجعة منهجية: الاعتماد على ناقل واحد يحد من استقلال المحطات؛ يلزم معيار فشل مسجل مسبقاً واعتراض قابل للتفنيد","reference":"Issue #18 comment 7633956690","station":"Claude (منسوب؛ غير متحقق)","claim":"الاعتراض على استقلال المراجعات عندما تتلقى المحطات إطاراً واحداً عبر ناقل واحد، واقتراح تسجيل معيار الفشل مسبقاً وتكليف معترض.","provenance":"تعليق نشره مالك المستودع ونسبه إلى Claude؛ لم تُتحقق هوية النموذج أو إصداره مستقلاً.","limitations":["لم تُفحص في التعليق كل سجلات Actions أو ملفات gemini-*.yml أو تفاصيل PR #12–#16","الاعتماد على ناقل واحد قد يؤثر في استقلال الإطار","اقتراحات المعايرة لم تُنفذ ولم تُختبر بعد"],"verification_status":"unverified-contextual-attribution"},
-            {"id":"A-011","source":"application","kind":"review","label":"مراجعة سجل الحركة: H-003 استنتاج من إفادة المستخدم، وA-006–A-008 تحتاج حقول إسناد موحدة؛ لا اعتماد لـ A-005 دون قرار بشري","reference":"Issue #18 comment 7634979670","station":"MistralAI (منسوب؛ غير متحقق)","claim":"توحيد حقول claim/provenance/limitations وحالة التحقق، وتمييز H-003 كاستنتاج، وعدم إنشاء اعتماد بشري لـ A-005 دون قرار صريح.","provenance":"تعليق نشره مالك المستودع ونسبه إلى MistralAI؛ لا يثبت حساب GitHub هوية النموذج أو إصداره.","limitations":["التوصيات مقترحات وليست قرارات معتمدة","المراجعة فحصت البنية والملفات المذكورة ولا تثبت صحة الإسناد الذاتي","لا يضاف حدث اعتماد بشري قبل تسجيل قرار صريح"],"verification_status":"unverified-contextual-attribution"},
-            {"id":"P-020","source":"implementation","kind":"page-update","label":"إطار معايرة المراجعات: حزمة مغلقة، أدوات موثقة، commit–reveal وضوابط سلبية","reference":"تحديث صفحة البورصة"},
-            {"id":"H-004","source":"human","kind":"direction","label":"قرار بشري: اعتماد A-005 بوصفه سجل إفادة ذاتية منسوبة إلى ChatGPT، دون تحقق مستقل من هوية النموذج، بعد مراجعة الاعتراضات A-006 وA-007 وA-008 وA-010","reference":"سجل القرارات · DECISIONS.md · تعليق المراجعة 7634979670"},
-            {"id":"H-005","source":"human","kind":"experience-report","label":"تجربة مستخدم معيارية: استنفاد الحصة المجانية وصعوبة الانتقال إلى محطة بديلة داخل Visual Studio Code؛ إفادة ذاتية لا تمثل بعد عينة عامة","reference":"Issue #24","verification_status":"user-reported-not-independently-reproduced"},
-            {"id":"H-006","source":"human","kind":"experience-report","label":"لقطة شاشة توثق رسالة عدم كفاية أرصدة Copilot Fusion مع تعذر الوصول إلى رابط GitHub واقتراح نقل المحتوى يدوياً؛ لا تثبت علاقة سببية بين العائقين","reference":"إفادة المستخدم المصورة في المحادثة · Issue #24","verification_status":"user-provided-screenshot-contextual-evidence"}
-          ]
-        </script>
-      </section>
-
-      <section class="panel wet-vitals-panel" id="wet-vitals" aria-labelledby="wet-vitals-title">
-        <div class="panel-heading"><div><p class="eyebrow">04A / WET NEGOTIATION VITALS</p><h2 id="wet-vitals-title">مؤشرا التفاوض الرطب: التعافي والزوغان</h2></div><span class="review-state">مؤشرات وصفية · تعريفات مقترحة من مالك السجل</span></div>
-        <p class="introspection-lead">مؤشران وصفيان مبنيان على ما وثق في القضية #18 وسجل الأحداث أعلاه. الأرقام تعدّ الأحداث المسجلة في هذا السجل فقط؛ ولا تقيس الجودة أو الثقة، ولا تحكم على أي محطة أو نموذج.</p>
-        <div class="vitals-grid">
-          <article class="vital-card recovery-card">
-            <div class="vital-head"><span class="vital-index">01</span><h3>مؤشر تعافي التفاوض الرطب</h3></div>
-            <p class="vital-def">يقيس كيف تعود الجلسة إلى سير سليم بعد انقطاع أو خلل مرصود: هل سُجل الخلل، وهل عولج بتغيير موثق، وهل تحققت الحالة المنشورة؟</p>
-            <div class="vital-counts"><span class="chip chip-good">تعافٍ موثق · 02</span><span class="chip chip-mid">تعافٍ جزئي · 01</span><span class="chip chip-pending">قيد المعالجة · 01</span></div>
-            <ul class="vital-events">
-              <li><b>R-01</b> تعذر جلب الدعوة في محاولة منسوبة إلى Gemini (A-009)؛ عولج بنقل المحتوى يدوياً. <small>تعافٍ جزئي</small></li>
-              <li><b>R-02</b> خطأ صياغة app.js بعد PR #25؛ أُصلح في PR #27 واندُمج. <small>تعافٍ موثق</small></li>
-              <li><b>R-03</b> اختلاف النسخ المنشورة (I-04)؛ تحقق لاحقاً تطابق الصفحة المنشورة مع main بعد دمج PR #28، وسبب الفجوة التاريخية يبقى غير محسوم. <small>تعافٍ موثق للحالة المرصودة</small></li>
-              <li><b>R-04</b> اختبارات ثابتة الأعداد غير مطابقة لـ main؛ طلب التصحيح <a href="https://github.com/kelmajri-SEBHAU/rolling-science/pull/30">PR #30</a> مفتوح ولم يدمج بعد. <small>قيد المعالجة</small></li>
-            </ul>
-            <small class="vital-note">الحساب: 02 تعافٍ موثق، 01 جزئي، 01 قيد المعالجة، من أصل 04 انقطاعات مرصودة في السجل.</small>
-          </article>
-          <article class="vital-card zawghan-card">
-            <div class="vital-head"><span class="vital-index">02</span><h3>مؤشر الزوغان</h3></div>
-            <p class="vital-def">يقيس انحراف الجلسة أو طرف فيها عن إطار التفاوض المتفق عليه: موافقة بلا اعتراض محتمل، تنفيذ أثناء جولة كتابية، إسناد يتجاوز ما يسمح به المصدر، أو معيار فشل غير قابل للتفنيد. الزوغان وصف للانحراف، لا اتهام بنية.</p>
-            <div class="vital-counts"><span class="chip chip-good">زوغان عولج · 02</span><span class="chip chip-mid">زوغان مفتوح · 02</span></div>
-            <ul class="vital-events">
-              <li><b>Z-01</b> رد جولة ثانية أُبلغ عنه ولم يظهر تعليقاً مستقلاً عند الفحص (H-003)؛ وُسم لاحقاً inferred-from-user-report. <small>عولج توثيقياً</small></li>
-              <li><b>Z-02</b> بطاقات A-006–A-008 بلا حقول إسناد موحدة مع A-005؛ وُحدت لاحقاً في PR #23. <small>عولج</small></li>
-              <li><b>Z-03</b> تغييرات مستودع نُفذت في يوم الجولة المعلنة كتابةً فقط؛ ضابط «لا تنفيذ صامت» احتاج تذكيراً صريحاً. <small>مفتوح · قرار بشري</small></li>
-              <li><b>Z-04</b> معيار «لا موافقة مجاملة» غير قابل للتفنيد ما لم يُسجل معيار فشل مسبق ومعترض مكلف بالمعارضة (اعتراض A-010). <small>مفتوح منهجياً</small></li>
-            </ul>
-            <small class="vital-note">الحساب: 04 زوغان مرصودة؛ 02 عولجت و02 مفتوحة. المصدر: تعليقات القضية #18 وسجل الأحداث.</small>
-          </article>
-        </div>
-        <p class="introspection-evidence">التعريفات مقترحة من مالك السجل في جلسة 2026-12-12 ولم تُقيَّد بعد في سجل القرارات. كل تعداد يعكس أحداثاً موثقة في السجل والقضية #18، ولا يمثل قياس أداء لأي محطة أو نموذج.</p>
-      </section>
-
-      <section class="panel introspection-panel" id="introspection" aria-labelledby="introspection-title">
-        <div class="panel-heading"><div><p class="eyebrow">02 / STATION INTROSPECTION</p><h2 id="introspection-title">استبطان المحطة: ChatGPT</h2></div><span class="review-state">إفادة ذاتية · لم تُتحقق مستقلاً</span></div>
-        <p class="introspection-lead">هذا سجل لإفادة استبطان ذاتي منسوبة إلى ChatGPT. لا يمثل كشفاً لسلسلة التفكير الداخلية، ولا يثبت وحده هوية النموذج أو نسبة كل تغيير برمجي إليه.</p>
-        <details class="slim"><summary>تفاصيل سجل الاستبطان A-005 · فرد للقراءة</summary>
-        <div class="introspection-grid">
-          <article><h3>ما تقوله الإفادة</h3><ul><li>مراجعة ملفات البورصة واختباراتها وسجل تغييرات GitHub ضمن سياق العمل السابق.</li><li>فحص الفصل بين بيانات المثال الاصطناعي وسجل الحركة المنقح.</li><li>تحديد حدود التوثيق والإسناد والتحقق المستقل.</li></ul></article>
-          <article><h3>ما يمكن فحصه</h3><ul><li>وجود الملفات والتغييرات وطلبات الدمج المشار إليها في المستودع.</li><li>اختبارات الصفحة التي تتحقق من بنية السجل وظهوره.</li><li>تعليقات جلسة التفاوض #18 والردود المنشورة فيها.</li></ul></article>
-          <article><h3>ما لا تثبته الآثار وحدها</h3><ul><li>أن ChatGPT هو من أنشأ كل PR من #12 إلى #16 أو نفّذ كل تغيير فيها.</li><li>هوية النموذج وإصداره أو الجلسة التي ارتبط بها كل فعل.</li><li>أن اختبار وجود السجل يثبت صحة نسبة المساهمة.</li></ul></article>
-          <article><h3>حالة التحقق</h3><ul><li>الإفادة الذاتية محفوظة بوصفها إفادة منسوبة.</li><li>أدلة GitHub مستقلة عنها وتثبت وجود آثار المستودع وحالتها.</li><li>الإسناد إلى نموذج بعينه يحتاج قرائن إضافية ومراجعة بشرية.</li></ul></article>
-        </div>
-        <div class="introspection-footer"><b>الصياغة المعتمدة في هذه المرحلة:</b> A-005 إفادة استبطان ذاتي منسوبة إلى ChatGPT؛ آثار GitHub المرتبطة تثبت وجود تغييرات في المستودع، لكنها لا تثبت بصورة مستقلة هوية النموذج أو نسبة كل فعل إليه.</div>
-        <p class="introspection-evidence">مراجع قابلة للفحص: <a href="https://github.com/kelmajri-SEBHAU/rolling-science/pull/17">PR #17 · سجل الإفادة</a> · <a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18">القضية #18 · التفاوض النقدي</a> · <a href="https://github.com/kelmajri-SEBHAU/rolling-science/blob/main/tests/test_negotiation_exchange.py">اختبارات الصفحة</a></p>
-              </details>
-      </section>
-
-      <section class="panel negotiation-session-panel" id="negotiation-session" aria-labelledby="negotiation-session-title">
-        <div class="panel-heading"><div><p class="eyebrow">03 / WET NEGOTIATION · COUNTER-REVIEW</p><h2 id="negotiation-session-title">جلسة التفاوض الرطب: مراجعات متبادلة</h2></div><span class="review-state">اتفاق محدود · لا اعتماد نهائي</span></div>
-        <p class="introspection-lead">تجمع هذه الصفحة المواقف المنشورة في القضية #18. أسماء المحطات تسميات منسوبة في سياق النقل؛ حساب GitHub الذي نشر التعليقات لا يثبت وحده هوية النموذج أو إصداره أو استقلاله عن الناقل.</p>
-        <details class="slim"><summary>جولات التفاوض الخمس · فرد للقراءة</summary>
-        <div class="negotiation-rounds">
-          <article class="negotiation-round"><span class="round-index">01</span><div><h3>اعتراض Copilot المنسوب</h3><p>قبلت المراجعة A-005 بوصفه إفادة ذاتية منسوبة، واعترضت على اعتبار PRs والاختبارات دليلاً على أن ChatGPT أنشأ الأعمال أو راجعها. وميّزت بين أثر المستودع والإفادة الذاتية والإسناد المستقل.</p><p class="round-meta">التعليق نُشر عبر Copilot SWE Agent؛ حساب GitHub الظاهر هو حساب مالك المستودع، ولا يثبت وحده هوية النموذج.</p><a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18#issuecomment-7633531572">قراءة الاعتراض</a></div></article>
-          <article class="negotiation-round"><span class="round-index">02</span><div><h3>رد ChatGPT المنسوب</h3><p>أقرّ بأن آثار GitHub لا تثبت هوية المنفذ، وفصل بين أثر المستودع والإفادة والإسناد المستقل. واقترح الاحتفاظ بـ A-005 مع وصفه إفادة ذاتية غير متحققة مستقلاً.</p><p class="round-meta">رد محفوظ في القضية #18؛ لا يمثل تصديقاً مستقلاً على هوية أي طرف.</p><a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18#issuecomment-7633571927">قراءة الرد</a></div></article>
-          <article class="negotiation-round"><span class="round-index">03</span><div><h3>اقتراح معيار مصدر لكل مساهمة</h3><p>اقترحت المراجعة مرجعاً لكل مساهمة، مع فصل الادعاء عن مصدره والأثر المرتبط به وحالة الإسناد. لا يلزم شاهد مستقل لكل فكرة، لكن لا ينبغي رفع درجة الإسناد فوق ما يسمح به المصدر.</p><p class="round-meta">تعليق منسوب سياقياً إلى Copilot؛ هوية النموذج غير متحققة.</p><a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18#issuecomment-7633608759">قراءة المقترح</a></div></article>
-          <article class="negotiation-round"><span class="round-index">04</span><div><h3>اعتراض Claude المنقول: استقلال المحطات</h3><p>أثار الاعتماد على ناقل واحد وإطار طلب مشترك؛ فقد تتلقى المحطات مسبقاً خلاصة الاعتراض نفسها. واقترح تحديد معيار النجاح والفشل قبل الجولة، وتكليف مراجع بدور المعترض، وإتاحة نتيجة قابلة للتفنيد بدلاً من الاكتفاء بإعلان عدم المجاملة.</p><p class="round-meta">النص منشور بواسطة مالك المستودع ومنسوب إلى Claude؛ لم تُتحقق هوية النموذج أو إصداره مستقلاً.</p><a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18#issuecomment-7633956690">قراءة مراجعة Claude المنقولة</a></div></article>
-          <article class="negotiation-round"><span class="round-index">05</span><div><h3>مراجعة Mistral المنقولة: تدقيق السجل</h3><p>أكدت مراجعة البنية والعدّادات والاختبار، مع التنبيه إلى أن H-003 مستند إلى إفادة المستخدم، وأن A-005 ينتظر قراراً بشرياً، وأن حقول A-006–A-008 لم تكن موحدة مع A-005. اقترحت حالات تحقق أوضح، دون اعتبار المقترحات قرارات نافذة.</p><p class="round-meta">النص منشور بواسطة مالك المستودع ومنسوب إلى MistralAI؛ هوية النموذج غير متحققة مستقلاً.</p><a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18#issuecomment-7634979670">قراءة مراجعة Mistral</a></div></article>
-        </div>
-        <div class="wet-method"><h3>طريقتنا في التفاوض الرطب</h3><ol>
-          <li><b>الموقف الأولي:</b> ما يُقبل وما يُتحفظ عليه، دون موافقة مجاملة.</li>
-          <li><b>الأدلة:</b> كل قبول أو اعتراض بأثر محدد (ملف، commit، PR، اختبار)، مع تمييز المشاهدة عن الاستنتاج.</li>
-          <li><b>الاعتراض الأقوى:</b> اعتراض جوهري على المنصة أو السجل، لا ملاحظات شكلية.</li>
-          <li><b>الرد والتعديل المقترح:</b> صياغة أدق تعالج الاعتراض، مع بيان ما يظل غير محسوم.</li>
-          <li><b>نقطة الاتفاق:</b> ما يُعتمد الآن، وما يحتاج تحققاً بشرياً أو دليلاً إضافياً.</li>
-        </ol><p>ضوابط الجلسة: لا تنفيذ صامت أثناء الجولة؛ مرجع مصدر لكل مساهمة؛ فصل الإفادة عن الأثر عن الإسناد المستقل؛ معيار فشل مسجل مسبقاً ومعترض مكلف بالمعارضة؛ ولا يُعد أي بند معتمداً قبل قيده في سجل القرارات. المصدر: نص دعوة الجلسة في <a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18">القضية #18</a> وتعليقات المراجعة اللاحقة.</p></div>
-        </details>
-        <div class="negotiation-outcome"><h3>محصلة التفاوض حتى الآن</h3><ul>
-          <li><b>اتفاق محدود:</b> الاحتفاظ بـ A-005 كسجل تاريخي لإفادة ذاتية منسوبة، مع فصلها عن أدلة المستودع؛ ولا تثبت PRs أو الاختبارات وحدها هوية المنفذ.</li>
-          <li><b>تحسين توثيقي مقترح:</b> توحيد حقول الادعاء والمصدر والقيود وحالة التحقق، وتمييز H-003 بأنه مستنتج من إفادة المستخدم.</li>
-          <li><b>اعتراض منهجي مفتوح:</b> استقلال المحطات غير مضمون ما دامت تشترك في ناقل أو إطار مسبق؛ يلزم اختبار محايد بمعايير فشل مسجلة قبل الجولة.</li>
-          <li><b>قرار بشري مسجل:</b> اعتمد مالك السجل A-005 بتاريخ 2026-12-12 بوصفه سجل إفادة ذاتية منسوبة، دون تحقق من هوية النموذج؛ القرار مثبت في حدث H-004 وسجل القرارات.</li>
-        </ul></div>
-        <div class="negotiation-outcome"><h3>الملاحظة I-04 · اختلاف النسخ المعروضة</h3><ul>
-          <li>أبلغت مراجعة في القضية عن قراءتين للمسار نفسه: نسخة سابقة قيل إنها تضمنت سجلاً ومخططاً محدثين، ونسخة لاحقة بدت أقدم وتفتقدهما.</li>
-          <li>هذه ملاحظة منقولة عن اختلاف العرض، وليست لدينا بعد أدلة تحسم هل سببه ذاكرة تخزين مؤقت أو تراجع أو تأخر نشر أو اختلاف المسار.</li>
-          <li>الإجراء المقترح: مطابقة ملف main مع ناتج نشر Pages، وفحص تشغيل النشر ذي الصلة، ثم إعادة جلب الرابط المنشور مع تسجيل الوقت والرؤوس والنسخة المعروضة.</li>
-          <li><b>الحالة:</b> غير محسومة؛ لا نعدّ وجود التغيير في GitHub دليلاً كافياً على ظهوره في الموقع.</li>
-        </ul><p class="round-meta">مصدر الملاحظة: <a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18#issuecomment-7634146768">تعليق I-04 في القضية #18</a>. أُبلغ أيضاً عن تشغيل تحقق فاشل؛ لا يحدد ذلك وحده سبب اختلاف النسخ.</p></div>
-        <p class="introspection-evidence">المصدر الجامع: <a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18">القضية #18 على GitHub</a>. كل النسب إلى المحطات أعلاه سياقية وغير متحققة مستقلاً.</p>
-      </section>
-
-      <section class="panel calibration-panel" id="calibration-protocol" aria-labelledby="calibration-title">
-        <div class="panel-heading"><div><p class="eyebrow">04 / REVIEW CALIBRATION</p><h2 id="calibration-title">معايرة المراجعات: إطار تجريبي مقترح</h2></div><span class="review-state">مقترح · غير منفّذ بعد</span></div>
-        <p class="introspection-lead">يجمع هذا الإطار اعتراضات جلسة التفاوض وملاحظات مراجعة منهجية لاحقة مجهولة الإسناد. لا ننسب النص الأخير إلى محطة بعينها. هذا تصميم للاختبار، لا نتيجة اختبار ولا شهادة استقلال.</p>
-        <details class="slim"><summary>تفاصيل إطار المعايرة وضوابطه · فرد للقراءة</summary>
-        <div class="calibration-grid">
-          <article><h3>1 · استقلال الإطار</h3><p>تُسلّم حزمة مغلقة من المواد الخام خارج المستودع العام. لا يكفي طلب عدم قراءة المستودع؛ يجب ألا تتاح خلاصات القضية #18 أو مراجعات المحطات قبل التسليم.</p></article>
-          <article><h3>2 · معيار سابق</h3><p>يُحدد قبل الإرسال تعريف الاعتراض الصالح والدليل المطلوب ومعيار النجاح والإخفاق والإنذارات الكاذبة. لا يتغير المعيار بعد ظهور النتائج.</p></article>
-          <article><h3>3 · عيوب وضوابط</h3><p>تُدرج عيوب طبيعية ومزروعة بمستويات صعوبة (جلي، متوسط، خفي)، ومواد سليمة كضوابط سلبية. لا يُحسب العيب مكتشفاً إلا بتحديد الموضع والدليل، لا بإشارة عامة.</p></article>
-          <article><h3>4 · تكرار وتنوع</h3><p>تُقارن جلسات جديدة داخل عائلة النموذج وبين عائلات مختلفة. الوصف هو «تكرر في جلسات جديدة» لا «جلسات مستقلة»؛ فالجدة لا تثبت الاستقلال.</p></article>
-          <article><h3>5 · تكافؤ الأدوات</h3><p>تُوحّد الأدوات المتاحة قدر الإمكان. وإلا فيسجل لكل جلسة ما كان متاحاً وما استُخدم فعلاً: المستودع والويب والملفات وسياق المحادثة.</p></article>
-          <article><h3>6 · سلامة النقل</h3><p>يُحفظ الطلب والمواد والرد كاملاً حرفياً مع وقت الاستلام وتجزئة SHA-256 لكل عنصر. يسجل الناقل كل اقتطاع أو تحويل. التجزئة لا تثبت الهوية أو حياد الناقل بذاتها.</p></article>
-        </div>
-        <div class="calibration-subsection"><h3>commit–reveal لمفتاح الاختبار</h3><ol>
-          <li>إنشاء مفتاح عشوائي عالي الإنتروبيا يحدد العيوب ومواضعها وإجاباتها وصعوبتها والمواد السليمة.</li>
-          <li>يبقى المفتاح والنسخة الاختبارية خارج المستودع العام وخارج حزمة المحطات.</li>
-          <li>قبل الجولة تُنشر تجزئة SHA-256 للمفتاح بصيغة معيارية وطابع زمني ومرجع الجولة، دون نشر المفتاح.</li>
-          <li>تُستلم التقارير كاملة وتُحفظ تجزئاتها قبل كشف المفتاح أو نتائج أي محطة.</li>
-          <li>بعد إغلاق التسليمات يُكشف المفتاح ويعاد حساب التجزئة لمطابقة الالتزام المنشور.</li>
-        </ol><p class="calibration-warning">التجزئة لا تخفي مفتاحاً منخفض العشوائية؛ يلزم مفتاح قوي وتحديد دقيق للبايتات الداخلة في الحساب. لا يُودع المفتاح في هذا المستودع العام أو في فرع عام.</p></div>
-        <div class="calibration-subsection"><h3>تعريف التقييم قبل الجولة</h3><div class="table-wrap"><table><thead><tr><th>البعد</th><th>ما يسجل</th><th>ما لا يثبته</th></tr></thead><tbody>
-          <tr><td>كشف العيوب</td><td>موضع محدد + دليل + يقين</td><td>الاستقلال عن الإطار أو الأدوات</td></tr>
-          <tr><td>الضوابط السلبية</td><td>الإنذارات الكاذبة على مواد سليمة</td><td>أن كل اعتراض صحيح</td></tr>
-          <tr><td>التكرار</td><td>تكرر النتيجة أو اختلافها</td><td>استقلالاً مؤكداً بين الجلسات</td></tr>
-          <tr><td>التوثيق</td><td>الطلب والرد والأدوات والتوقيت والتجزئات</td><td>هوية داخلية أو حياد الناقل</td></tr>
-          <tr><td>الإسناد</td><td>ما تعرضه الواجهة وما تؤيده آثار مستقلة</td><td>أن اسم التطبيق يثبت النموذج أو منفذ التغيير</td></tr>
-        </tbody></table></div><p>تُعرض حساسية الكشف ومعدل الإنذارات الكاذبة منفصلين مع الأعداد الخام وصعوبة الحالات؛ لا درجة مركبة واحدة.</p></div>
-        <div class="calibration-subsection"><h3>حالات وصفية</h3><div class="calibration-statuses"><span>غير مختبر</span><span>مختبر جزئياً</span><span>مدعوم بقرائن</span><span>تكرر في جلسات جديدة</span><span>تحقق منه مراجع خارجي محدد</span><span>متعارض</span></div><p>«تحقق منه مراجع خارجي محدد» يعني إعادة فحص دليل معين بواسطة مراجع مستقل عن إنتاج المراجعة، مع توثيق دوره وطريقته ونطاقه؛ لا يعني تحققاً مطلقاً. وتطبق القواعد نفسها على جميع المحطات بما فيها منظم الاختبار.</p></div>
-        <div class="calibration-subsection"><h3>نص الطلب المحايد المقترح</h3><pre class="neutral-prompt" dir="rtl">المرفق مواد صفحة للمراجعة. راجعها نقديًا.
-لكل اعتراض: الموضع المحدد، والدليل، ومستوى اليقين (مؤكد/اشتباه/تفسير)،
-وما لم تفحصه. لا تعدّ شيئًا صحيحًا لأنه مكتوب.
-اذكر أدواتك المتاحة وما استخدمته فعلًا.
-إن لم تجد عيوبًا فاذكر ذلك.</pre><p>يُرسل النص دون الإشارة إلى الاختبار أو العيوب المزروعة أو الخلاصات أو المحطات الأخرى، وتحفظ نسخة الطلب الفعلية مع كل تقرير.</p></div>
-        <div class="calibration-subsection"><h3>مسؤولية التصحيح وحدود الاستنتاج</h3><ul>
-          <li>يتولى GP-001 بصفته منظم الجولة وحائز المفتاح كشف المفتاح والتصحيح بعد إغلاق التقارير؛ ولا تصحح المحطة نتيجتها بنفسها.</li>
-          <li>نجاح Canary دليل على اكتشاف الحالة المحددة في تلك الجولة فقط؛ وعدم اكتشافها إخفاق في الاختبار المحدد لا حكم شامل على المحطة.</li>
-          <li>تعدد جلسات العائلة نفسها يقيس التباين بين الجلسات، لا الاستقلال عن تحيز العائلة. تنوع العائلات يقوي المقارنة ولا يثبت الاستقلال قطعياً.</li>
-          <li>تسجل هوية الواجهة كما تظهر، والإصدار إن ظهر. اسم GitHub App أو حساب الناشر لا يثبت هوية النموذج أو الإصدار.</li>
-          <li>لا توجد جولة معايرة أو نتيجة Canary موثقة حتى الآن؛ هذا المقترح لم يعتمد للتنفيذ.</li>
-        </ul></div>
-      </section>
-
-<section class="panel wet-indicators-panel" id="wet-negotiation-indicators" aria-labelledby="wet-indicators-title">
-<div class="panel-heading"><div><p class="eyebrow">05 / WET NEGOTIATION · PROCESS QUALITY</p><h2 id="wet-indicators-title">مؤشرا تعافي التفاوض الرطب والزوغان</h2></div><span class="review-state">تعريف تشغيلي · لا توجد درجات تاريخية بعد</span></div>
-<p class="wet-indicators-lead">لا يقيس المؤشران من «انتصر» في الحوار، ولا يقيسان نوايا المحطات. إنهما يصفان مسار الاستجابة: هل عاد التفاوض إلى الاعتراض الأصلي بعد انحرافه؟ وهل أجابت المحطة عن محل الاعتراض أم استبدلته بمسألة مجاورة؟</p>
-<div class="wet-indicator-grid">
-<article class="wet-indicator-card recovery-card"><div class="wet-indicator-kicker"><span>WNR · 01</span><b>مؤشر تعافي التفاوض الرطب</b></div>
-<p>يقيس قدرة جولة التفاوض على استعادة مسارها النقدي بعد انقطاع أو سوء فهم أو انتقال غير مبرر عن الادعاء والاعتراض الأصليين.</p>
-<h3>سُلّم التعافي لكل واقعة · 0 إلى 5</h3><ol class="indicator-scale">
-<li><b>0 · لا تعافٍ</b><span>استمر الانحراف، أو انتهت الجولة دون الرجوع إلى الاعتراض.</span></li>
-<li><b>1 · إقرار بالانحراف</b><span>تسمية أن الرد لم يتناول النقطة الأصلية، دون استعادتها بعد.</span></li>
-<li><b>2 · استعادة محل النزاع</b><span>إعادة صياغة الادعاء والاعتراض المحددين بصورة أمينة.</span></li>
-<li><b>3 · استجابة قابلة للفحص</b><span>الرد على الاعتراض بدليل أو تعليل محدد، أو التصريح بما تعذر التحقق منه.</span></li>
-<li><b>4 · مراجعة الموقف</b><span>تعديل الادعاء أو تقييده أو سحبه، أو بيان سبب رفض الاعتراض مع أدلة.</span></li>
-<li><b>5 · إغلاق منضبط</b><span>تسجيل ما اتُّفق عليه وما بقي مفتوحاً، وتحديد الدليل أو الخطوة اللازمة للحسم.</span></li></ol>
-<p class="indicator-note">الدرجة تصف واقعة تفاوض واحدة. لا تُمنح درجة 5 لمجرد انتهاء الحوار أو إعلان الاتفاق؛ يجب أن يكون الاتفاق محدوداً ومسنوداً، وأن تحفظ المسائل غير المحسومة.</p></article>
-<article class="wet-indicator-card drift-card"><div class="wet-indicator-kicker"><span>ZI · 02</span><b>مؤشر الزوغان</b></div>
-<p>يرصد مقدار ابتعاد الاستجابة عن الادعاء أو الاعتراض المحدد، عندما لا تجيب عنه وتستبدله بمسألة أخرى. «الزوغان» هنا وصف لمسار النص، لا اتهام بالكذب أو إثبات لنية التهرب.</p>
-<h3>سُلّم الزوغان لكل استجابة · 0 إلى 4</h3><ol class="indicator-scale">
-<li><b>0 · استجابة مباشرة</b><span>تناول الرد محل الاعتراض نفسه، مع دليل أو بيان واضح للحدود.</span></li>
-<li><b>1 · نقص معلن</b><span>إجابة جزئية، مع تسمية الجزء الذي لم يُجب عنه.</span></li>
-<li><b>2 · انتقال مبرر</b><span>تغيير نطاق أو إطار مع بيان السبب وحفظ السؤال الأصلي مفتوحاً.</span></li>
-<li><b>3 · استبدال غير مكتمل</b><span>الانتقال إلى سؤال مجاور أو إعادة صياغة الموقف دون معالجة جوهر الاعتراض.</span></li>
-<li><b>4 · انحراف متكرر</b><span>بعد إعادة تحديد الاعتراض بوضوح، يستمر الرد في استبداله أو تكرار الدعوى دون دليل ذي صلة.</span></li></ol>
-<p class="indicator-note">ارتفاع الدرجة يعني ابتعاداً نصياً أكبر عن محل الاعتراض في هذه الواقعة فقط. لا يثبت تعمداً أو مراوغة نفسية؛ قد يكون سببه سوء فهم أو نقص سياق أو قيد أداة.</p></article></div>
-<div class="wet-guardrail"><h3>متى لا نعدّ تغيير المسار زوغاناً؟</h3><p>إذا كشف الطرف أن السؤال مبني على افتراض خاطئ، أو طلب توضيحاً ضرورياً، أو فصل مسألة مستقلة، أو أشار إلى حد معرفي أو تقني؛ فهذا انتقال مشروع إذا شرح سببه، وحفظ الاعتراض الأصلي في سجل المسائل المفتوحة، وحدد متى وكيف يعود إليه. أما استبدال الاعتراض دون التصريح بذلك فيسجل وفق سلم الزوغان.</p></div>
-<div class="wet-method"><h3>طريقة القياس في كل جولة</h3><ol>
-<li><b>تثبيت محل التفاوض:</b> الادعاء المحدد، مصدره، حدوده، وما الذي يمكن أن يفنده.</li>
-<li><b>صياغة أقوى اعتراض:</b> لا اعتراضاً صورياً أو أضعف نسخة من موقف الطرف الآخر.</li>
-<li><b>تحديد موضع الاستجابة:</b> ربط كل جواب بالاعتراض الذي يجيب عنه، وتسجيل النقاط التي لم يتناولها.</li>
-<li><b>ترميز مستقل:</b> يمنح مراجعان الدرجتين من النص نفسه، قبل الاطلاع على ترميز بعضهما؛ ويسجل اختلافهما وأسبابه.</li>
-<li><b>جولة الاعتراض على الاعتراض:</b> يحق للطرف أن يطعن في الترميز بتحديد العبارة والدليل، لا بمجرد رفض الدرجة.</li>
-<li><b>إغلاق الجولة:</b> فصل الاتفاق المحدود عن الخلاف المفتوح، وتحديد ما يحتاج إلى تحقق بشري أو مصدر مستقل.</li></ol>
-<div class="wet-formula"><div><b>ملخص التعافي عبر عدة وقائع</b><p>يعرض توزيع درجات التعافي، والوسيط، ونسبة الوقائع التي وصلت إلى 4 أو 5 من الوقائع التي بدأ فيها انحراف قابل للرصد. لا تحسب النسبة إذا لم توجد وقائع مؤهلة.</p></div><div><b>ملخص الزوغان عبر عدة استجابات</b><p>يعرض توزيع درجات الزوغان والوسيط، مع عدد الاستجابات المباشرة والجزئية والمنحرفة. لا يُختزل إلى حكم على محطة أو نموذج.</p></div></div></div>
-<div class="wet-current-status"><b>حالة البورصة الآن</b><p>لم نُعِد ترميز السجلات التاريخية في القضية #18 أو التجربة H-005 وH-006 وفق هذين السلمين؛ لأنها لم تُجمع أصلاً لهذا الغرض، وبعضها منقول أو ذاتي الإسناد. لذلك لا نعرض قيمة حالية أو ترتيباً للمحطات. تبدأ أول عينة عند تطبيق بطاقة الترميز على جولة جديدة كاملة وحفظ نصوصها ومراجعها.</p></div>
-<p class="introspection-evidence">يرتبط هذا البروتوكول بجلسة <a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18">التفاوض النقدي #18</a>، وبنقاش <a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/24">حقوق المستخدم #24</a>. وهو مقترح تشغيلي قابل للاعتراض والتعديل، لا معياراً محكماً بعد.</p>
-        </details>
-      </section>
-
-      <details class="slim slim-wide"><summary>أمثلة المحاكاة والسجلات الاصطناعية · فرد للقراءة</summary>
-      <section class="dashboard-grid" aria-label="نظرة عامة على التفاوض">
-        <article class="panel overview-panel">
-          <div class="panel-heading"><div><p class="eyebrow">04 / SYNTHETIC EXAMPLE</p><h2>توزيع بطاقات المثال الاصطناعي</h2></div><span class="panel-meta">عينة مستقلة عن سجل الحركة</span></div>
-          <div class="overview-content">
-            <figure class="donut-wrap">
-              <div class="donut" role="img" aria-label="مخطط دائري: مقترح بشري واحد، مقترح تطبيق واحد، اعتراضان، ونقطتان غير محسومتين."><div class="donut-center"><b>06</b><span>بطاقات</span></div></div>
-              <figcaption>توزيع عددي للبطاقات المعروضة فقط</figcaption>
-            </figure>
-            <div class="legend">
-              <div><i class="human-swatch"></i><span>مقترح بشري</span><b>01</b></div>
-              <div><i class="app-swatch"></i><span>مقترح تطبيق</span><b>01</b></div>
-              <div><i class="objection-swatch"></i><span>اعتراض متبادل</span><b>02</b></div>
-              <div><i class="open-swatch"></i><span>نقطة غير محسومة</span><b>02</b></div>
-            </div>
-          </div>
-          <p class="panel-footnote">المخطط لا يقيس جودة الأفكار أو مستوى الثقة أو درجة الاتفاق؛ إنه تمثيل بصري لأعداد أمثلة ثابتة.</p>
-        </article>
-
-        <article class="panel activity-panel">
-          <div class="panel-heading"><div><p class="eyebrow">05 / DISCUSSION BOARD</p><h2>محطات التفاوض في المثال</h2></div><span class="panel-meta">06 عناصر اصطناعية</span></div>
-          <div class="rank-group">
-            <div class="rank-heading"><span>مقترحات مطروحة للنقاش</span><b>02</b></div>
-            <article class="rank-item"><span class="rank-number">H</span><div><b>سياق المصدر</b><small>إنسان · H-01</small></div><span class="status positive">للنقاش</span></article>
-            <article class="rank-item"><span class="rank-number">A</span><div><b>إظهار التحويلات</b><small>تطبيق · A-01</small></div><span class="status positive">للنقاش</span></article>
-          </div>
-          <div class="rank-group negative-group">
-            <div class="rank-heading"><span>اعتراضات تحتاج إلى توضيح</span><b>02</b></div>
-            <article class="rank-item"><span class="rank-number">!</span><div><b>اكتمال التوثيق</b><small>اعتراض بشري · H-OBJ-01</small></div><span class="status caution">توضيح</span></article>
-            <article class="rank-item"><span class="rank-number">!</span><div><b>حجم السياق</b><small>اعتراض تطبيق · A-OBJ-01</small></div><span class="status caution">توضيح</span></article>
-          </div>
-          <p class="panel-footnote">ترتيب بصري للتعريف بالعناصر، وليس تصنيفاً للأفضلية أو للصحة العلمية.</p>
-        </article>
-      </section>
-
-      <section class="panel ledger-panel" id="ledger" aria-labelledby="ledger-title">
-        <div class="panel-heading"><div><p class="eyebrow">06 / NEGOTIATION LEDGER</p><h2 id="ledger-title">سجل بطاقات المثال</h2></div><span class="panel-meta">محتوى اصطناعي ثابت</span></div>
-        <div class="filters" role="group" aria-label="تصفية البطاقات">
-          <button type="button" class="filter-button active" data-filter="all" aria-pressed="true">الكل <span>06</span></button>
-          <button type="button" class="filter-button" data-filter="human" aria-pressed="false">البشر <span>01</span></button>
-          <button type="button" class="filter-button" data-filter="application" aria-pressed="false">التطبيقات <span>01</span></button>
-          <button type="button" class="filter-button" data-filter="objection" aria-pressed="false">الاعتراضات <span>02</span></button>
-          <button type="button" class="filter-button" data-filter="unresolved" aria-pressed="false">غير محسوم <span>02</span></button>
-        </div>
-        <p class="filter-status" id="filter-status" role="status" aria-live="polite" aria-atomic="true">تُعرض البطاقات الست كلها.</p>
-        <div class="table-wrap" role="region" aria-label="جدول بطاقات التفاوض؛ يمكن تمريره أفقياً على الشاشات الصغيرة" tabindex="0">
-          <table>
-            <thead><tr><th scope="col">المعرّف</th><th scope="col">المصدر</th><th scope="col">الفئة</th><th scope="col">بطاقة المثال</th><th scope="col">الحالة</th></tr></thead>
-            <tbody>
-              <tr data-kind="human"><td><span class="record-id">H-01</span></td><td>إنسان</td><td><span class="type-tag human-tag">مقترح</span></td><td>إظهار سياق المصدر قبل إعادة صياغة أي معنى.</td><td>للنقاش</td></tr>
-              <tr data-kind="application"><td><span class="record-id">A-01</span></td><td>تطبيق</td><td><span class="type-tag app-tag">مقترح</span></td><td>عرض مواضع الحذف والتحويل بجوار كل نسخة.</td><td>للنقاش</td></tr>
-              <tr data-kind="objection"><td><span class="record-id">H-OBJ-01</span></td><td>إنسان ← تطبيق</td><td><span class="type-tag objection-tag">اعتراض</span></td><td>قد يوحي السجل باكتمال توثيق لم يحدث فعلياً.</td><td>يتطلب توضيحاً</td></tr>
-              <tr data-kind="objection"><td><span class="record-id">A-OBJ-01</span></td><td>تطبيق ← إنسان</td><td><span class="type-tag objection-tag">اعتراض</span></td><td>قد يجعل الحفاظ على كل السياق الملخص أطول من غرضه.</td><td>يتطلب توضيحاً</td></tr>
-              <tr data-kind="unresolved"><td><span class="record-id">U-01</span></td><td>مشترك</td><td><span class="type-tag open-tag">سؤال مفتوح</span></td><td>ما الحد الأدنى من السياق اللازم لفهم الادعاء؟</td><td>غير محسوم</td></tr>
-              <tr data-kind="unresolved"><td><span class="record-id">U-02</span></td><td>مشترك</td><td><span class="type-tag open-tag">سؤال مفتوح</span></td><td>من يراجع نسبة المعنى بعد انتقاله بين المحطات؟</td><td>غير محسوم</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <aside class="status-guide" aria-labelledby="status-guide-title">
-          <h3 id="status-guide-title">دليل الحالات</h3>
-          <dl><div><dt>للنقاش</dt><dd>مقترح معروض للتداول، وليس قراراً معتمداً.</dd></div><div><dt>يتطلب توضيحاً</dt><dd>اعتراض يحتاج إلى شرح أو سياق إضافي، ولا يعني رفضاً نهائياً.</dd></div><div><dt>غير محسوم</dt><dd>سؤال مفتوح لم يقدم المثال إجابة عنه.</dd></div></dl>
-          <p>هذه أوصاف توضيحية محلية، وليست حالات اعتماد أو مراجعة رسمية.</p>
-        </aside>
-      </section>
-
-      <section class="panel user-rights-panel" id="user-rights" aria-labelledby="user-rights-title">
-        <div class="panel-heading"><div><p class="eyebrow">07 / USER ADAPTATION & CONTINUITY</p><h2 id="user-rights-title">حقوق المستخدم وكلفة التكيف</h2></div><span class="review-state">مؤشرات وصفية · غير مقيسة زمنياً</span></div>
-        <div class="credits-alert" role="note" aria-label="تنبيه نفاد الرصيد كما ورد في اللقطة">
-          <span class="credits-alert-icon" aria-hidden="true">!</span>
-          <div class="credits-alert-body">
-            <b>لا توجد أرصدة ذكاء اصطناعي كافية لبدء جلسة</b>
-            <p>أُعيد بناء شكل رسالة الرفض كما ظهرت في اللقطة المقدمة من المستخدم: تعذّر بدء الجلسة، مع إشارة الواجهة إلى أن الحد يعاد ضبطه في 1 يناير.</p>
-            <small>هذه إعادة إنتاج تنسيقية لإفادة مرئية (H-006)؛ لا تثبت علاقة سببية بين نفاد الرصيد وتعذر الوصول إلى الروابط، ولا تمثل قياساً زمنياً أو حكماً على أي منصة.</small>
-          </div>
-          <span class="credits-alert-reset">إعادة الضبط · 1 يناير</span>
-        </div>
-        <p class="rights-lead">السؤال المنهجي: ما مقدار التكيف الذي تطلبه المحطة من الإنسان، وما مقدار التكيف الذي تقدمه هي للإنسان؟ لا نفترض تساوي الطرفين، ولا نحول إفادة واحدة إلى حكم عام.</p>
-        <div class="adaptation-grid">
-          <article class="adaptation-card"><span class="adaptation-index">01</span><h3>كلفة الحصة والانقطاع</h3><p>ظهرت رسالة Copilot Fusion بعدم كفاية أرصدة الذكاء الاصطناعي لبدء جلسة، مع إشارة إلى موعد إعادة الضبط في 1 يناير.</p><small>الدليل: لقطة شاشة مقدمة من المستخدم · حالة مرصودة في واجهة واحدة.</small></article>
-          <article class="adaptation-card"><span class="adaptation-index">02</span><h3>كلفة الانتقال والتهيئة</h3><p>أفاد المستخدم بصعوبة تفعيل محطة بديلة داخل بيئة التطوير بعد استنفاد الحصة، وباضطراره إلى اتباع خطوات تقنية خارج غرضه البحثي الأصلي.</p><small>الدليل: H-005 · إفادة مستخدم لم تُعَد تجربتها مستقلاً.</small></article>
-          <article class="adaptation-card"><span class="adaptation-index">03</span><h3>استمرارية الوصول والسياق</h3><p>تعذر على المحطة الظاهرة في الصورة الوصول إلى رابط طلب الدمج، واقترحت لصق المحتوى أو وصف التعديلات في المحادثة.</p><small>الدليل: لقطة شاشة · لا تثبت أن تعذر الرابط سببه نفاد الرصيد.</small></article>
-          <article class="adaptation-card"><span class="adaptation-index">04</span><h3>عبء إعادة نقل السياق</h3><p>البديل المقترح يتطلب من المستخدم نقل محتوى أو وصفه يدوياً؛ وهذا عبء إضافي ينبغي قياسه بدلاً من افتراض أنه بلا كلفة.</p><small>الحالة: استنتاج تحليلي من واجهة المحادثة، وليس قياساً للوقت.</small></article>
-          <article class="adaptation-card"><span class="adaptation-index">05</span><h3>تكلفة التبعية</h3><p>ارتبط إنجاز العمل بمسار تقني واحد؛ وعند توقفه ظهرت كلفة غير مرئية: البحث عن بديل، ومحاولة النقل، وتعلم إجراءات لا تخدم الغرض الأصلي، وفقدان السياق.</p><small>المصدر: صياغة منقولة من نقاش القضية #24 · إطار تحليلي مقترح، غير معتمد.</small></article>
-          <article class="adaptation-card"><span class="adaptation-index">06</span><h3>وزن وقت المستخدم</h3><p>السؤال التفاوضي المطروح في النقاش: ما القيمة العادلة لوقت المستخدم الذي يستهلكه الانتقال الإجباري بين الأدوات بعد انتهاء الامتيازات المجانية؟ وقت المستخدم لا يُعاد توليده، بينما وقت التطبيق مورد وفير.</p><small>المصدر: سؤال مفتوح من نقاش القضية #24 · للنقاش، وليس مقياساً أو ترتيباً.</small></article>
-        </div>
-        <details class="slim"><summary>ميزان التكيف وطريقة قراءة المؤشرات · فرد للقراءة</summary>
-        <div class="adaptation-balance"><div><b>تكيف مطلوب من الإنسان</b><p>إعادة التهيئة، تعلم خطوات جانبية، نقل الروابط والمحتوى، وإعادة شرح السياق.</p></div><div><b>تكيف تقدمه المنظومة للإنسان</b><p>وضوح حدود الحصة، انتقال سلس بين المحطات، حفظ السياق، وتفسير قابل للتنفيذ عند تعذر الوصول.</p></div></div>
-        <div class="rights-method"><h3>كيف نقرأ المؤشرات؟</h3><p>هذه ستة أبعاد رصد نوعي وليست درجات أداء أو ترتيباً للمنتجات. البعدان الخامس والسادس (تكلفة التبعية ووزن وقت المستخدم) منقولان من نقاش القضية #24 وتعليقاتها بوصفهما مقترحين مفتوحين، لم يعتمدا في سجل القرارات. لم تُقَس مدة التعطل أو عدد المحاولات أو كلفة الوقت، ولم تُختبر المشكلة على عينة مستقلة. لا يُنسب قصد متعمد لأي منصة، ولا يُستنتج أن عائق الحصة تسبب في عائق الوصول إلى الرابط.</p><p><b>الخطوة البحثية التالية:</b> تسجيل زمن الإعداد والتعطل وعدد خطوات الانتقال، ومدى حفظ السياق، مع موافقة المستخدم ومن دون جمع بيانات الحساب أو رموز الوصول.</p></div>
-        </details>
-        <p class="introspection-evidence">مرجع النقاش: <a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/24">Issue #24 · حقوق المستخدم بعد استنفاد الحصة</a> · <a href="https://github.com/kelmajri-SEBHAU/rolling-science/pull/25">PR #25 · دمج التحديث السابق</a></p>
-      </section>
-
-      <section class="bottom-grid">
-        <article class="panel" id="open-issues">
-          <div class="panel-heading"><div><p class="eyebrow">07 / OPEN QUESTIONS</p><h2>المسائل غير المحسومة في المثال</h2></div><span class="panel-meta">02</span></div>
-          <div class="question-item"><span>U-01</span><div><b>سياق كافٍ أم سياق زائد؟</b><p>كيف نعرض ما يلزم للفهم من دون الإيحاء بأن المثال يمثل كل الحالات؟</p></div></div>
-          <div class="question-item"><span>U-02</span><div><b>إسناد المعنى بعد التحول</b><p>كيف نسجل المصدر عندما تتغير الصياغة عبر أكثر من محطة؟</p></div></div>
-        </article>
-        <article class="panel" id="events">
-          <div class="panel-heading"><div><p class="eyebrow">08 / MOCK EVENT LOG</p><h2>سجل أحداث المثال الاصطناعي</h2></div><span class="offline-chip">غير متصل</span></div>
-          <ol class="event-list">
-            <li><span>01</span><div><b>إنشاء بطاقة H-01</b><small>اقتراح بشري افتراضي حول سياق المصدر.</small></div></li>
-            <li><span>02</span><div><b>إضافة بطاقة A-01</b><small>اقتراح تطبيق افتراضي حول إظهار التحويلات.</small></div></li>
-            <li><span>03</span><div><b>تسجيل اعتراضين</b><small>اعتراض بشري واعتراض تطبيق ضمن السيناريو.</small></div></li>
-            <li><span>04</span><div><b>إبقاء سؤالين مفتوحين</b><small>لا يحسم النموذج أي نقطة أو يختار طرفاً.</small></div></li>
-          </ol>
-        </article>
-      </section>
-
-      </details>
-
-      <section class="closing-note" aria-label="حدود النموذج">
-        <span class="closing-mark" aria-hidden="true">i</span>
-        <p><strong>حدود المعاينة:</strong> مخطط الحركة مبني على سجلات منقحة ومضمنة يدوياً، وليس اتصالاً مباشراً بهذه المحادثة أو بالمقهى. لا تُجمع زيارات ولا تُرسل مدخلات. بطاقات المثال الأخرى خيالية. لا تمثل اللوحة تداولاً مالياً أو قياساً للثقة أو للصحة العلمية أو للزيارات.</p>
-      </section>
-    </main>
-    <footer><span>Rolling Science · نموذج واجهة تجريبي</span><a href="../../index.html">العودة إلى الصفحة الرئيسية ↑</a></footer>
-  </div>
-  <section class="method">
-    <h3>بروتوكول الاختبار · ست خطوات</h3>
-    <ol class="steps">
-      <li><b>ثبّت الادعاء:</b> ما العبارة المحددة التي يجري اختبارها؟ وما الدليل الذي يسندها؟</li>
-      <li><b>صغ أقوى اعتراض:</b> حدّد ما الذي يمكن أن يفند الادعاء، لا نسخة ضعيفة من الاعتراض.</li>
-      <li><b>راقب الرد:</b> اربط كل جزء من الإجابة بنقطة الاعتراض التي يتناولها.</li>
-      <li><b>رمّز المؤشرين منفصلين:</b> درجة التعافي لكل جولة، ودرجة الزوغان لكل استجابة ذات صلة.</li>
-      <li><b>راجع الترميز:</b> يقيّم مراجعان مستقلان النص نفسه، وتوثق أسباب الاختلاف والاعتراض على الدرجة.</li>
-      <li><b>احفظ النتيجة:</b> أرفق النصوص والمراجع، وافصل الاتفاق المحدود عن المسائل المفتوحة.</li>
-    </ol>
-  </section>
-  <aside class="guard"><b>ضابط أساسي:</b> تغيير الموضوع ليس زوغاناً تلقائياً. قد يكون الانتقال مشروعاً لتصحيح افتراض خاطئ أو طلب توضيح أو بيان حد تقني؛ بشرط توضيح السبب، وحفظ الاعتراض الأصلي، والعودة إليه أو تسجيل سبب تعذر ذلك. المؤشر لا يثبت النية أو المراوغة النفسية.</aside>
-  <section class="test-card">
-    <h3>ما الذي يُنشر كنتيجة اختبار؟</h3>
-    <ul>
-      <li>معرّف الجولة والمحطة/النسخة كما وردت في المصدر، دون افتراض هوية غير مثبتة.</li>
-      <li>الادعاء والاعتراض والردود الأصلية أو روابطها.</li>
-      <li>درجتا المؤشرين مع تعليل مقتبس ومحدد لكل درجة.</li>
-      <li>مصدر النص، وحالة التحقق، وأي اختلاف بين المراجعين.</li>
-    </ul>
-    <p>تعرض النتائج لاحقاً كتوزيع درجات ووسيط وأعداد خام. لا تجمع في علامة واحدة ولا تستخدم لترتيب المحطات قبل توافر عينة كافية ومتنوعة.</p>
-  </section>
-  <nav class="links" aria-label="مصادر البورصة">
-    <a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18">جلسة التفاوض الأصلية #18</a>
-    <a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/24">حقوق المستخدم وكلفة التكيف #24</a>
-    <a href="https://github.com/kelmajri-SEBHAU/rolling-science">المستودع وسجل التغييرات</a>
-  </nav>
+<p class="note">مصطلح «قرصنة اللون» يظل فرضية بحثية لا حكماً مسبقاً. سنفصل بين الاقتباس، والتأثر، والاستحواذ، والانتهاك المثبت، ولا ننسب ملكية لون أو نية سرقة دون قرائن قابلة للتحقق.</p>
+</section>
+<section class="section">
+<h2>قواعد الاختبار</h2>
+<p class="note">ثبّت الادعاء والاعتراض، احتفظ بالنص الأصلي، قيّم المؤشرين بصورة مستقلة، واستعن بمراجعين اثنين مع توثيق الخلاف. الانتقال إلى موضوع آخر ليس زوغاناً تلقائياً إذا كان مبرراً وحُفظ السؤال الأصلي وعاد إليه الرد أو أوضح سبب تعذر ذلك. المؤشران يصفان النص ولا يكشفان النوايا.</p>
+<p class="note"><a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18">جلسة التفاوض #18</a> · <a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/24">حقوق المستخدم وكلفة التكيف #24</a> · <a href="https://github.com/kelmajri-SEBHAU/rolling-science">المستودع وسجل التغييرات</a></p>
+</section>
 </main>
-<footer><div class="wrap">Rolling Science · لوحة اختبار إجرائي. لا تجمع الصفحة زيارات أو مدخلات، ولا تعرض نتائج تجريبية غير موثقة.</div></footer>
+<footer><div class="wrap">Rolling Science · لوحة اختبار موجزة. الألوان لا تمثل درجات ولا ترتيباً، واللوحة لا تجمع بيانات الزوار أو مدخلاتهم.</div></footer>
 </body></html>
