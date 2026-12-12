@@ -9,6 +9,19 @@
 <div class="layout">
 <div>
 <section class="panel presentation"><h2>طبقة العرض البحثي</h2><p class="panel-intro" id="scope-text"></p><div class="viz"><b id="question"></b><p class="viz-label">التمثيل المعروض يساعد على الفحص ولا يحل محل المصدر البحثي الأصلي.</p></div><div id="facts"></div></section>
+<section class="panel" id="wnl-lab">
+<div class="record-head"><h2>معمل الناطق — لغة التفاوض الرطب (WNL)</h2><span class="status proposed">مسودة بحثية</span></div>
+<p class="panel-intro">مساحة مستقلة لفحص كيف تحتفظ اللغة بسياقها وصلتها بالدليل والاعتراض، وكيف تتيح المراجعة والتصحيح وتحترم وكالة أطراف التفاوض.</p>
+<div class="viz">
+<strong>من الفرضية إلى الاختبار</strong>
+<p>يعرض المعمل مجموعة أولية من الخصائص والمؤشرات اللغوية المقترحة، مع قواعد للأهلية ووحدة التحليل والتوثيق والمراجعة المستقلة.</p>
+<p class="hint">المؤشرات والسلالم أولية وقابلة للنقد وإعادة التعريف أو الدمج أو الاستبعاد. لا توجد درجة كلية أو قائمة ترتيب للمحطات، ولا تمثل الأداة اعتماداً علمياً أو نتائج تجريبية مثبتة.</p>
+<div class="controls">
+<a class="btn" href="../lab/negotiation-exchange/wnl-review.html">فتح معمل الناطق WNL ↗</a>
+<a class="btn secondary" href="../lab/negotiation-exchange/">العودة إلى بورصة التفاوض ↗</a>
+</div>
+</div>
+</section>
 <section class="panel"><h2>سجل التفاوض والتغييرات</h2><p class="panel-intro">يعرض هذا السجل ما هو موثق في المصادر، وما هو مقترح، وما لا نعرفه. لا توجد ردود محطات خارجية متصلة بهذه الصفحة.</p><div id="negotiation-log"></div></section>
 <section class="panel"><h2>مساهمة أو اعتراض جديد</h2><p class="panel-intro">يُحفظ الإدخال محلياً في هذا المتصفح فقط. لا يرسل إلى GitHub أو محطة أخرى، ولا يغير الصفحة المنشورة أو قرار GP-001.</p><form id="contribution-form"><div class="form-grid"><div class="field"><label for="contrib-kind">نوع المساهمة</label><select id="contrib-kind"><option value="OBJECTION">اعتراض</option><option value="EVIDENCE">دليل أو مصدر</option><option value="QUESTION">سؤال مفتوح</option><option value="PROPOSAL">مقترح</option><option value="CORRECTION">تصحيح</option></select></div><div class="field"><label for="contrib-title">عنوان مختصر</label><input id="contrib-title" required maxlength="160"></div><div class="field wide"><label for="contrib-body">التفاصيل</label><textarea id="contrib-body" required maxlength="6000" placeholder="افصل الملاحظة عن الاستنتاج، واذكر ما لم تتحقق منه."></textarea></div><div class="field wide"><label for="contrib-source">المصدر أو المرجع (اختياري)</label><input id="contrib-source" maxlength="1000" placeholder="رابط عام أو معرف وثيقة"></div></div><div class="controls"><button class="btn" type="submit">حفظ محلياً</button><button class="btn secondary" type="button" id="export-records">تصدير JSON</button><button class="btn danger" type="button" id="clear-records">حذف السجلات المحلية</button></div><p id="form-status" class="hint" role="status" aria-live="polite"></p></form></section>
 <section class="panel"><h2>المساهمات المحلية في هذا المتصفح</h2><p class="panel-intro">هذه السجلات ليست منشورة ولا مرفوعة ولا متحققة. يمكن تصديرها يدوياً لإرسالها عبر قناة يختارها المستخدم.</p><div id="local-records"></div></section>
