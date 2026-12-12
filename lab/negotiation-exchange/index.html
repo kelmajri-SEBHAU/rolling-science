@@ -7,7 +7,7 @@
 <meta name="description" content="لوحة تجريبية للتفاوض المعرفي تعرض مساهمات بشرية وتطبيقية مسجلة يدوياً، منفصلة عن بيانات المثال الاصطناعي.">
 <title>بورصة التفاوض المعرفي | Rolling Science</title>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./styles.css?v=rs-wet-vitals-01">
+<link rel="stylesheet" href="./styles.css?v=rs-slim-01">
 <link rel="stylesheet" href="./styles.css?v=rs-wet-indicators-01">
 <script src="./app.js?v=rs-user-adaptation-03" defer></script>
 </head>
@@ -26,10 +26,10 @@
     <p class="side-label">مساحة العمل</p>
     <nav aria-label="التنقل داخل لوحة التفاوض">
       <a class="side-link selected" href="#overview"><span aria-hidden="true">◫</span> لوحة المؤشرات</a>
+      <a class="side-link" href="#wet-vitals"><span aria-hidden="true">◉</span> مؤشرا التفاوض الرطب</a>
       <a class="side-link" href="#activity"><span aria-hidden="true">⌁</span> حركة المساهمات</a>
       <a class="side-link" href="#ledger"><span aria-hidden="true">▤</span> المقترحات والاعتراضات</a>
       <a class="side-link" href="#negotiation-session"><span aria-hidden="true">⇄</span> جلسة التفاوض الرطب</a>
-      <a class="side-link" href="#wet-vitals"><span aria-hidden="true">◉</span> مؤشرا التفاوض الرطب</a>
       <a class="side-link" href="#calibration-protocol">◎ معايرة المراجعات</a>
       <a class="side-link" href="#wet-negotiation-indicators"><span aria-hidden="true">↺</span> تعافي التفاوض والزوغان</a>
       <a class="side-link" href="#user-rights"><span aria-hidden="true">⚖</span> حقوق المستخدم وكلفة التكيف</a>
@@ -121,51 +121,6 @@
         </script>
       </section>
 
-      <section class="panel introspection-panel" id="introspection" aria-labelledby="introspection-title">
-        <div class="panel-heading"><div><p class="eyebrow">02 / STATION INTROSPECTION</p><h2 id="introspection-title">استبطان المحطة: ChatGPT</h2></div><span class="review-state">إفادة ذاتية · لم تُتحقق مستقلاً</span></div>
-        <p class="introspection-lead">هذا سجل لإفادة استبطان ذاتي منسوبة إلى ChatGPT. لا يمثل كشفاً لسلسلة التفكير الداخلية، ولا يثبت وحده هوية النموذج أو نسبة كل تغيير برمجي إليه.</p>
-        <div class="introspection-grid">
-          <article><h3>ما تقوله الإفادة</h3><ul><li>مراجعة ملفات البورصة واختباراتها وسجل تغييرات GitHub ضمن سياق العمل السابق.</li><li>فحص الفصل بين بيانات المثال الاصطناعي وسجل الحركة المنقح.</li><li>تحديد حدود التوثيق والإسناد والتحقق المستقل.</li></ul></article>
-          <article><h3>ما يمكن فحصه</h3><ul><li>وجود الملفات والتغييرات وطلبات الدمج المشار إليها في المستودع.</li><li>اختبارات الصفحة التي تتحقق من بنية السجل وظهوره.</li><li>تعليقات جلسة التفاوض #18 والردود المنشورة فيها.</li></ul></article>
-          <article><h3>ما لا تثبته الآثار وحدها</h3><ul><li>أن ChatGPT هو من أنشأ كل PR من #12 إلى #16 أو نفّذ كل تغيير فيها.</li><li>هوية النموذج وإصداره أو الجلسة التي ارتبط بها كل فعل.</li><li>أن اختبار وجود السجل يثبت صحة نسبة المساهمة.</li></ul></article>
-          <article><h3>حالة التحقق</h3><ul><li>الإفادة الذاتية محفوظة بوصفها إفادة منسوبة.</li><li>أدلة GitHub مستقلة عنها وتثبت وجود آثار المستودع وحالتها.</li><li>الإسناد إلى نموذج بعينه يحتاج قرائن إضافية ومراجعة بشرية.</li></ul></article>
-        </div>
-        <div class="introspection-footer"><b>الصياغة المعتمدة في هذه المرحلة:</b> A-005 إفادة استبطان ذاتي منسوبة إلى ChatGPT؛ آثار GitHub المرتبطة تثبت وجود تغييرات في المستودع، لكنها لا تثبت بصورة مستقلة هوية النموذج أو نسبة كل فعل إليه.</div>
-        <p class="introspection-evidence">مراجع قابلة للفحص: <a href="https://github.com/kelmajri-SEBHAU/rolling-science/pull/17">PR #17 · سجل الإفادة</a> · <a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18">القضية #18 · التفاوض النقدي</a> · <a href="https://github.com/kelmajri-SEBHAU/rolling-science/blob/main/tests/test_negotiation_exchange.py">اختبارات الصفحة</a></p>
-      </section>
-
-      <section class="panel negotiation-session-panel" id="negotiation-session" aria-labelledby="negotiation-session-title">
-        <div class="panel-heading"><div><p class="eyebrow">03 / WET NEGOTIATION · COUNTER-REVIEW</p><h2 id="negotiation-session-title">جلسة التفاوض الرطب: مراجعات متبادلة</h2></div><span class="review-state">اتفاق محدود · لا اعتماد نهائي</span></div>
-        <p class="introspection-lead">تجمع هذه الصفحة المواقف المنشورة في القضية #18. أسماء المحطات تسميات منسوبة في سياق النقل؛ حساب GitHub الذي نشر التعليقات لا يثبت وحده هوية النموذج أو إصداره أو استقلاله عن الناقل.</p>
-        <div class="negotiation-rounds">
-          <article class="negotiation-round"><span class="round-index">01</span><div><h3>اعتراض Copilot المنسوب</h3><p>قبلت المراجعة A-005 بوصفه إفادة ذاتية منسوبة، واعترضت على اعتبار PRs والاختبارات دليلاً على أن ChatGPT أنشأ الأعمال أو راجعها. وميّزت بين أثر المستودع والإفادة الذاتية والإسناد المستقل.</p><p class="round-meta">التعليق نُشر عبر Copilot SWE Agent؛ حساب GitHub الظاهر هو حساب مالك المستودع، ولا يثبت وحده هوية النموذج.</p><a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18#issuecomment-7633531572">قراءة الاعتراض</a></div></article>
-          <article class="negotiation-round"><span class="round-index">02</span><div><h3>رد ChatGPT المنسوب</h3><p>أقرّ بأن آثار GitHub لا تثبت هوية المنفذ، وفصل بين أثر المستودع والإفادة والإسناد المستقل. واقترح الاحتفاظ بـ A-005 مع وصفه إفادة ذاتية غير متحققة مستقلاً.</p><p class="round-meta">رد محفوظ في القضية #18؛ لا يمثل تصديقاً مستقلاً على هوية أي طرف.</p><a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18#issuecomment-7633571927">قراءة الرد</a></div></article>
-          <article class="negotiation-round"><span class="round-index">03</span><div><h3>اقتراح معيار مصدر لكل مساهمة</h3><p>اقترحت المراجعة مرجعاً لكل مساهمة، مع فصل الادعاء عن مصدره والأثر المرتبط به وحالة الإسناد. لا يلزم شاهد مستقل لكل فكرة، لكن لا ينبغي رفع درجة الإسناد فوق ما يسمح به المصدر.</p><p class="round-meta">تعليق منسوب سياقياً إلى Copilot؛ هوية النموذج غير متحققة.</p><a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18#issuecomment-7633608759">قراءة المقترح</a></div></article>
-          <article class="negotiation-round"><span class="round-index">04</span><div><h3>اعتراض Claude المنقول: استقلال المحطات</h3><p>أثار الاعتماد على ناقل واحد وإطار طلب مشترك؛ فقد تتلقى المحطات مسبقاً خلاصة الاعتراض نفسها. واقترح تحديد معيار النجاح والفشل قبل الجولة، وتكليف مراجع بدور المعترض، وإتاحة نتيجة قابلة للتفنيد بدلاً من الاكتفاء بإعلان عدم المجاملة.</p><p class="round-meta">النص منشور بواسطة مالك المستودع ومنسوب إلى Claude؛ لم تُتحقق هوية النموذج أو إصداره مستقلاً.</p><a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18#issuecomment-7633956690">قراءة مراجعة Claude المنقولة</a></div></article>
-          <article class="negotiation-round"><span class="round-index">05</span><div><h3>مراجعة Mistral المنقولة: تدقيق السجل</h3><p>أكدت مراجعة البنية والعدّادات والاختبار، مع التنبيه إلى أن H-003 مستند إلى إفادة المستخدم، وأن A-005 ينتظر قراراً بشرياً، وأن حقول A-006–A-008 لم تكن موحدة مع A-005. اقترحت حالات تحقق أوضح، دون اعتبار المقترحات قرارات نافذة.</p><p class="round-meta">النص منشور بواسطة مالك المستودع ومنسوب إلى MistralAI؛ هوية النموذج غير متحققة مستقلاً.</p><a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18#issuecomment-7634979670">قراءة مراجعة Mistral</a></div></article>
-        </div>
-        <div class="wet-method"><h3>طريقتنا في التفاوض الرطب</h3><ol>
-          <li><b>الموقف الأولي:</b> ما يُقبل وما يُتحفظ عليه، دون موافقة مجاملة.</li>
-          <li><b>الأدلة:</b> كل قبول أو اعتراض بأثر محدد (ملف، commit، PR، اختبار)، مع تمييز المشاهدة عن الاستنتاج.</li>
-          <li><b>الاعتراض الأقوى:</b> اعتراض جوهري على المنصة أو السجل، لا ملاحظات شكلية.</li>
-          <li><b>الرد والتعديل المقترح:</b> صياغة أدق تعالج الاعتراض، مع بيان ما يظل غير محسوم.</li>
-          <li><b>نقطة الاتفاق:</b> ما يُعتمد الآن، وما يحتاج تحققاً بشرياً أو دليلاً إضافياً.</li>
-        </ol><p>ضوابط الجلسة: لا تنفيذ صامت أثناء الجولة؛ مرجع مصدر لكل مساهمة؛ فصل الإفادة عن الأثر عن الإسناد المستقل؛ معيار فشل مسجل مسبقاً ومعترض مكلف بالمعارضة؛ ولا يُعد أي بند معتمداً قبل قيده في سجل القرارات. المصدر: نص دعوة الجلسة في <a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18">القضية #18</a> وتعليقات المراجعة اللاحقة.</p></div>
-        <div class="negotiation-outcome"><h3>محصلة التفاوض حتى الآن</h3><ul>
-          <li><b>اتفاق محدود:</b> الاحتفاظ بـ A-005 كسجل تاريخي لإفادة ذاتية منسوبة، مع فصلها عن أدلة المستودع؛ ولا تثبت PRs أو الاختبارات وحدها هوية المنفذ.</li>
-          <li><b>تحسين توثيقي مقترح:</b> توحيد حقول الادعاء والمصدر والقيود وحالة التحقق، وتمييز H-003 بأنه مستنتج من إفادة المستخدم.</li>
-          <li><b>اعتراض منهجي مفتوح:</b> استقلال المحطات غير مضمون ما دامت تشترك في ناقل أو إطار مسبق؛ يلزم اختبار محايد بمعايير فشل مسجلة قبل الجولة.</li>
-          <li><b>قرار بشري مسجل:</b> اعتمد مالك السجل A-005 بتاريخ 2026-12-12 بوصفه سجل إفادة ذاتية منسوبة، دون تحقق من هوية النموذج؛ القرار مثبت في حدث H-004 وسجل القرارات.</li>
-        </ul></div>
-        <div class="negotiation-outcome"><h3>الملاحظة I-04 · اختلاف النسخ المعروضة</h3><ul>
-          <li>أبلغت مراجعة في القضية عن قراءتين للمسار نفسه: نسخة سابقة قيل إنها تضمنت سجلاً ومخططاً محدثين، ونسخة لاحقة بدت أقدم وتفتقدهما.</li>
-          <li>هذه ملاحظة منقولة عن اختلاف العرض، وليست لدينا بعد أدلة تحسم هل سببه ذاكرة تخزين مؤقت أو تراجع أو تأخر نشر أو اختلاف المسار.</li>
-          <li>الإجراء المقترح: مطابقة ملف main مع ناتج نشر Pages، وفحص تشغيل النشر ذي الصلة، ثم إعادة جلب الرابط المنشور مع تسجيل الوقت والرؤوس والنسخة المعروضة.</li>
-          <li><b>الحالة:</b> غير محسومة؛ لا نعدّ وجود التغيير في GitHub دليلاً كافياً على ظهوره في الموقع.</li>
-        </ul><p class="round-meta">مصدر الملاحظة: <a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18#issuecomment-7634146768">تعليق I-04 في القضية #18</a>. أُبلغ أيضاً عن تشغيل تحقق فاشل؛ لا يحدد ذلك وحده سبب اختلاف النسخ.</p></div>
-        <p class="introspection-evidence">المصدر الجامع: <a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18">القضية #18 على GitHub</a>. كل النسب إلى المحطات أعلاه سياقية وغير متحققة مستقلاً.</p>
-      </section>
-
       <section class="panel wet-vitals-panel" id="wet-vitals" aria-labelledby="wet-vitals-title">
         <div class="panel-heading"><div><p class="eyebrow">04A / WET NEGOTIATION VITALS</p><h2 id="wet-vitals-title">مؤشرا التفاوض الرطب: التعافي والزوغان</h2></div><span class="review-state">مؤشرات وصفية · تعريفات مقترحة من مالك السجل</span></div>
         <p class="introspection-lead">مؤشران وصفيان مبنيان على ما وثق في القضية #18 وسجل الأحداث أعلاه. الأرقام تعدّ الأحداث المسجلة في هذا السجل فقط؛ ولا تقيس الجودة أو الثقة، ولا تحكم على أي محطة أو نموذج.</p>
@@ -198,9 +153,59 @@
         <p class="introspection-evidence">التعريفات مقترحة من مالك السجل في جلسة 2026-12-12 ولم تُقيَّد بعد في سجل القرارات. كل تعداد يعكس أحداثاً موثقة في السجل والقضية #18، ولا يمثل قياس أداء لأي محطة أو نموذج.</p>
       </section>
 
+      <section class="panel introspection-panel" id="introspection" aria-labelledby="introspection-title">
+        <div class="panel-heading"><div><p class="eyebrow">02 / STATION INTROSPECTION</p><h2 id="introspection-title">استبطان المحطة: ChatGPT</h2></div><span class="review-state">إفادة ذاتية · لم تُتحقق مستقلاً</span></div>
+        <p class="introspection-lead">هذا سجل لإفادة استبطان ذاتي منسوبة إلى ChatGPT. لا يمثل كشفاً لسلسلة التفكير الداخلية، ولا يثبت وحده هوية النموذج أو نسبة كل تغيير برمجي إليه.</p>
+        <details class="slim"><summary>تفاصيل سجل الاستبطان A-005 · فرد للقراءة</summary>
+        <div class="introspection-grid">
+          <article><h3>ما تقوله الإفادة</h3><ul><li>مراجعة ملفات البورصة واختباراتها وسجل تغييرات GitHub ضمن سياق العمل السابق.</li><li>فحص الفصل بين بيانات المثال الاصطناعي وسجل الحركة المنقح.</li><li>تحديد حدود التوثيق والإسناد والتحقق المستقل.</li></ul></article>
+          <article><h3>ما يمكن فحصه</h3><ul><li>وجود الملفات والتغييرات وطلبات الدمج المشار إليها في المستودع.</li><li>اختبارات الصفحة التي تتحقق من بنية السجل وظهوره.</li><li>تعليقات جلسة التفاوض #18 والردود المنشورة فيها.</li></ul></article>
+          <article><h3>ما لا تثبته الآثار وحدها</h3><ul><li>أن ChatGPT هو من أنشأ كل PR من #12 إلى #16 أو نفّذ كل تغيير فيها.</li><li>هوية النموذج وإصداره أو الجلسة التي ارتبط بها كل فعل.</li><li>أن اختبار وجود السجل يثبت صحة نسبة المساهمة.</li></ul></article>
+          <article><h3>حالة التحقق</h3><ul><li>الإفادة الذاتية محفوظة بوصفها إفادة منسوبة.</li><li>أدلة GitHub مستقلة عنها وتثبت وجود آثار المستودع وحالتها.</li><li>الإسناد إلى نموذج بعينه يحتاج قرائن إضافية ومراجعة بشرية.</li></ul></article>
+        </div>
+        <div class="introspection-footer"><b>الصياغة المعتمدة في هذه المرحلة:</b> A-005 إفادة استبطان ذاتي منسوبة إلى ChatGPT؛ آثار GitHub المرتبطة تثبت وجود تغييرات في المستودع، لكنها لا تثبت بصورة مستقلة هوية النموذج أو نسبة كل فعل إليه.</div>
+        <p class="introspection-evidence">مراجع قابلة للفحص: <a href="https://github.com/kelmajri-SEBHAU/rolling-science/pull/17">PR #17 · سجل الإفادة</a> · <a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18">القضية #18 · التفاوض النقدي</a> · <a href="https://github.com/kelmajri-SEBHAU/rolling-science/blob/main/tests/test_negotiation_exchange.py">اختبارات الصفحة</a></p>
+              </details>
+      </section>
+
+      <section class="panel negotiation-session-panel" id="negotiation-session" aria-labelledby="negotiation-session-title">
+        <div class="panel-heading"><div><p class="eyebrow">03 / WET NEGOTIATION · COUNTER-REVIEW</p><h2 id="negotiation-session-title">جلسة التفاوض الرطب: مراجعات متبادلة</h2></div><span class="review-state">اتفاق محدود · لا اعتماد نهائي</span></div>
+        <p class="introspection-lead">تجمع هذه الصفحة المواقف المنشورة في القضية #18. أسماء المحطات تسميات منسوبة في سياق النقل؛ حساب GitHub الذي نشر التعليقات لا يثبت وحده هوية النموذج أو إصداره أو استقلاله عن الناقل.</p>
+        <details class="slim"><summary>جولات التفاوض الخمس · فرد للقراءة</summary>
+        <div class="negotiation-rounds">
+          <article class="negotiation-round"><span class="round-index">01</span><div><h3>اعتراض Copilot المنسوب</h3><p>قبلت المراجعة A-005 بوصفه إفادة ذاتية منسوبة، واعترضت على اعتبار PRs والاختبارات دليلاً على أن ChatGPT أنشأ الأعمال أو راجعها. وميّزت بين أثر المستودع والإفادة الذاتية والإسناد المستقل.</p><p class="round-meta">التعليق نُشر عبر Copilot SWE Agent؛ حساب GitHub الظاهر هو حساب مالك المستودع، ولا يثبت وحده هوية النموذج.</p><a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18#issuecomment-7633531572">قراءة الاعتراض</a></div></article>
+          <article class="negotiation-round"><span class="round-index">02</span><div><h3>رد ChatGPT المنسوب</h3><p>أقرّ بأن آثار GitHub لا تثبت هوية المنفذ، وفصل بين أثر المستودع والإفادة والإسناد المستقل. واقترح الاحتفاظ بـ A-005 مع وصفه إفادة ذاتية غير متحققة مستقلاً.</p><p class="round-meta">رد محفوظ في القضية #18؛ لا يمثل تصديقاً مستقلاً على هوية أي طرف.</p><a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18#issuecomment-7633571927">قراءة الرد</a></div></article>
+          <article class="negotiation-round"><span class="round-index">03</span><div><h3>اقتراح معيار مصدر لكل مساهمة</h3><p>اقترحت المراجعة مرجعاً لكل مساهمة، مع فصل الادعاء عن مصدره والأثر المرتبط به وحالة الإسناد. لا يلزم شاهد مستقل لكل فكرة، لكن لا ينبغي رفع درجة الإسناد فوق ما يسمح به المصدر.</p><p class="round-meta">تعليق منسوب سياقياً إلى Copilot؛ هوية النموذج غير متحققة.</p><a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18#issuecomment-7633608759">قراءة المقترح</a></div></article>
+          <article class="negotiation-round"><span class="round-index">04</span><div><h3>اعتراض Claude المنقول: استقلال المحطات</h3><p>أثار الاعتماد على ناقل واحد وإطار طلب مشترك؛ فقد تتلقى المحطات مسبقاً خلاصة الاعتراض نفسها. واقترح تحديد معيار النجاح والفشل قبل الجولة، وتكليف مراجع بدور المعترض، وإتاحة نتيجة قابلة للتفنيد بدلاً من الاكتفاء بإعلان عدم المجاملة.</p><p class="round-meta">النص منشور بواسطة مالك المستودع ومنسوب إلى Claude؛ لم تُتحقق هوية النموذج أو إصداره مستقلاً.</p><a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18#issuecomment-7633956690">قراءة مراجعة Claude المنقولة</a></div></article>
+          <article class="negotiation-round"><span class="round-index">05</span><div><h3>مراجعة Mistral المنقولة: تدقيق السجل</h3><p>أكدت مراجعة البنية والعدّادات والاختبار، مع التنبيه إلى أن H-003 مستند إلى إفادة المستخدم، وأن A-005 ينتظر قراراً بشرياً، وأن حقول A-006–A-008 لم تكن موحدة مع A-005. اقترحت حالات تحقق أوضح، دون اعتبار المقترحات قرارات نافذة.</p><p class="round-meta">النص منشور بواسطة مالك المستودع ومنسوب إلى MistralAI؛ هوية النموذج غير متحققة مستقلاً.</p><a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18#issuecomment-7634979670">قراءة مراجعة Mistral</a></div></article>
+        </div>
+        <div class="wet-method"><h3>طريقتنا في التفاوض الرطب</h3><ol>
+          <li><b>الموقف الأولي:</b> ما يُقبل وما يُتحفظ عليه، دون موافقة مجاملة.</li>
+          <li><b>الأدلة:</b> كل قبول أو اعتراض بأثر محدد (ملف، commit، PR، اختبار)، مع تمييز المشاهدة عن الاستنتاج.</li>
+          <li><b>الاعتراض الأقوى:</b> اعتراض جوهري على المنصة أو السجل، لا ملاحظات شكلية.</li>
+          <li><b>الرد والتعديل المقترح:</b> صياغة أدق تعالج الاعتراض، مع بيان ما يظل غير محسوم.</li>
+          <li><b>نقطة الاتفاق:</b> ما يُعتمد الآن، وما يحتاج تحققاً بشرياً أو دليلاً إضافياً.</li>
+        </ol><p>ضوابط الجلسة: لا تنفيذ صامت أثناء الجولة؛ مرجع مصدر لكل مساهمة؛ فصل الإفادة عن الأثر عن الإسناد المستقل؛ معيار فشل مسجل مسبقاً ومعترض مكلف بالمعارضة؛ ولا يُعد أي بند معتمداً قبل قيده في سجل القرارات. المصدر: نص دعوة الجلسة في <a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18">القضية #18</a> وتعليقات المراجعة اللاحقة.</p></div>
+        </details>
+        <div class="negotiation-outcome"><h3>محصلة التفاوض حتى الآن</h3><ul>
+          <li><b>اتفاق محدود:</b> الاحتفاظ بـ A-005 كسجل تاريخي لإفادة ذاتية منسوبة، مع فصلها عن أدلة المستودع؛ ولا تثبت PRs أو الاختبارات وحدها هوية المنفذ.</li>
+          <li><b>تحسين توثيقي مقترح:</b> توحيد حقول الادعاء والمصدر والقيود وحالة التحقق، وتمييز H-003 بأنه مستنتج من إفادة المستخدم.</li>
+          <li><b>اعتراض منهجي مفتوح:</b> استقلال المحطات غير مضمون ما دامت تشترك في ناقل أو إطار مسبق؛ يلزم اختبار محايد بمعايير فشل مسجلة قبل الجولة.</li>
+          <li><b>قرار بشري مسجل:</b> اعتمد مالك السجل A-005 بتاريخ 2026-12-12 بوصفه سجل إفادة ذاتية منسوبة، دون تحقق من هوية النموذج؛ القرار مثبت في حدث H-004 وسجل القرارات.</li>
+        </ul></div>
+        <div class="negotiation-outcome"><h3>الملاحظة I-04 · اختلاف النسخ المعروضة</h3><ul>
+          <li>أبلغت مراجعة في القضية عن قراءتين للمسار نفسه: نسخة سابقة قيل إنها تضمنت سجلاً ومخططاً محدثين، ونسخة لاحقة بدت أقدم وتفتقدهما.</li>
+          <li>هذه ملاحظة منقولة عن اختلاف العرض، وليست لدينا بعد أدلة تحسم هل سببه ذاكرة تخزين مؤقت أو تراجع أو تأخر نشر أو اختلاف المسار.</li>
+          <li>الإجراء المقترح: مطابقة ملف main مع ناتج نشر Pages، وفحص تشغيل النشر ذي الصلة، ثم إعادة جلب الرابط المنشور مع تسجيل الوقت والرؤوس والنسخة المعروضة.</li>
+          <li><b>الحالة:</b> غير محسومة؛ لا نعدّ وجود التغيير في GitHub دليلاً كافياً على ظهوره في الموقع.</li>
+        </ul><p class="round-meta">مصدر الملاحظة: <a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18#issuecomment-7634146768">تعليق I-04 في القضية #18</a>. أُبلغ أيضاً عن تشغيل تحقق فاشل؛ لا يحدد ذلك وحده سبب اختلاف النسخ.</p></div>
+        <p class="introspection-evidence">المصدر الجامع: <a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18">القضية #18 على GitHub</a>. كل النسب إلى المحطات أعلاه سياقية وغير متحققة مستقلاً.</p>
+      </section>
+
       <section class="panel calibration-panel" id="calibration-protocol" aria-labelledby="calibration-title">
         <div class="panel-heading"><div><p class="eyebrow">04 / REVIEW CALIBRATION</p><h2 id="calibration-title">معايرة المراجعات: إطار تجريبي مقترح</h2></div><span class="review-state">مقترح · غير منفّذ بعد</span></div>
         <p class="introspection-lead">يجمع هذا الإطار اعتراضات جلسة التفاوض وملاحظات مراجعة منهجية لاحقة مجهولة الإسناد. لا ننسب النص الأخير إلى محطة بعينها. هذا تصميم للاختبار، لا نتيجة اختبار ولا شهادة استقلال.</p>
+        <details class="slim"><summary>تفاصيل إطار المعايرة وضوابطه · فرد للقراءة</summary>
         <div class="calibration-grid">
           <article><h3>1 · استقلال الإطار</h3><p>تُسلّم حزمة مغلقة من المواد الخام خارج المستودع العام. لا يكفي طلب عدم قراءة المستودع؛ يجب ألا تتاح خلاصات القضية #18 أو مراجعات المحطات قبل التسليم.</p></article>
           <article><h3>2 · معيار سابق</h3><p>يُحدد قبل الإرسال تعريف الاعتراض الصالح والدليل المطلوب ومعيار النجاح والإخفاق والإنذارات الكاذبة. لا يتغير المعيار بعد ظهور النتائج.</p></article>
@@ -272,9 +277,10 @@
 <div class="wet-formula"><div><b>ملخص التعافي عبر عدة وقائع</b><p>يعرض توزيع درجات التعافي، والوسيط، ونسبة الوقائع التي وصلت إلى 4 أو 5 من الوقائع التي بدأ فيها انحراف قابل للرصد. لا تحسب النسبة إذا لم توجد وقائع مؤهلة.</p></div><div><b>ملخص الزوغان عبر عدة استجابات</b><p>يعرض توزيع درجات الزوغان والوسيط، مع عدد الاستجابات المباشرة والجزئية والمنحرفة. لا يُختزل إلى حكم على محطة أو نموذج.</p></div></div></div>
 <div class="wet-current-status"><b>حالة البورصة الآن</b><p>لم نُعِد ترميز السجلات التاريخية في القضية #18 أو التجربة H-005 وH-006 وفق هذين السلمين؛ لأنها لم تُجمع أصلاً لهذا الغرض، وبعضها منقول أو ذاتي الإسناد. لذلك لا نعرض قيمة حالية أو ترتيباً للمحطات. تبدأ أول عينة عند تطبيق بطاقة الترميز على جولة جديدة كاملة وحفظ نصوصها ومراجعها.</p></div>
 <p class="introspection-evidence">يرتبط هذا البروتوكول بجلسة <a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18">التفاوض النقدي #18</a>، وبنقاش <a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/24">حقوق المستخدم #24</a>. وهو مقترح تشغيلي قابل للاعتراض والتعديل، لا معياراً محكماً بعد.</p>
-</section>
+        </details>
+      </section>
 
-
+      <details class="slim slim-wide"><summary>أمثلة المحاكاة والسجلات الاصطناعية · فرد للقراءة</summary>
       <section class="dashboard-grid" aria-label="نظرة عامة على التفاوض">
         <article class="panel overview-panel">
           <div class="panel-heading"><div><p class="eyebrow">04 / SYNTHETIC EXAMPLE</p><h2>توزيع بطاقات المثال الاصطناعي</h2></div><span class="panel-meta">عينة مستقلة عن سجل الحركة</span></div>
@@ -359,8 +365,10 @@
           <article class="adaptation-card"><span class="adaptation-index">05</span><h3>تكلفة التبعية</h3><p>ارتبط إنجاز العمل بمسار تقني واحد؛ وعند توقفه ظهرت كلفة غير مرئية: البحث عن بديل، ومحاولة النقل، وتعلم إجراءات لا تخدم الغرض الأصلي، وفقدان السياق.</p><small>المصدر: صياغة منقولة من نقاش القضية #24 · إطار تحليلي مقترح، غير معتمد.</small></article>
           <article class="adaptation-card"><span class="adaptation-index">06</span><h3>وزن وقت المستخدم</h3><p>السؤال التفاوضي المطروح في النقاش: ما القيمة العادلة لوقت المستخدم الذي يستهلكه الانتقال الإجباري بين الأدوات بعد انتهاء الامتيازات المجانية؟ وقت المستخدم لا يُعاد توليده، بينما وقت التطبيق مورد وفير.</p><small>المصدر: سؤال مفتوح من نقاش القضية #24 · للنقاش، وليس مقياساً أو ترتيباً.</small></article>
         </div>
+        <details class="slim"><summary>ميزان التكيف وطريقة قراءة المؤشرات · فرد للقراءة</summary>
         <div class="adaptation-balance"><div><b>تكيف مطلوب من الإنسان</b><p>إعادة التهيئة، تعلم خطوات جانبية، نقل الروابط والمحتوى، وإعادة شرح السياق.</p></div><div><b>تكيف تقدمه المنظومة للإنسان</b><p>وضوح حدود الحصة، انتقال سلس بين المحطات، حفظ السياق، وتفسير قابل للتنفيذ عند تعذر الوصول.</p></div></div>
         <div class="rights-method"><h3>كيف نقرأ المؤشرات؟</h3><p>هذه ستة أبعاد رصد نوعي وليست درجات أداء أو ترتيباً للمنتجات. البعدان الخامس والسادس (تكلفة التبعية ووزن وقت المستخدم) منقولان من نقاش القضية #24 وتعليقاتها بوصفهما مقترحين مفتوحين، لم يعتمدا في سجل القرارات. لم تُقَس مدة التعطل أو عدد المحاولات أو كلفة الوقت، ولم تُختبر المشكلة على عينة مستقلة. لا يُنسب قصد متعمد لأي منصة، ولا يُستنتج أن عائق الحصة تسبب في عائق الوصول إلى الرابط.</p><p><b>الخطوة البحثية التالية:</b> تسجيل زمن الإعداد والتعطل وعدد خطوات الانتقال، ومدى حفظ السياق، مع موافقة المستخدم ومن دون جمع بيانات الحساب أو رموز الوصول.</p></div>
+        </details>
         <p class="introspection-evidence">مرجع النقاش: <a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/24">Issue #24 · حقوق المستخدم بعد استنفاد الحصة</a> · <a href="https://github.com/kelmajri-SEBHAU/rolling-science/pull/25">PR #25 · دمج التحديث السابق</a></p>
       </section>
 
@@ -380,6 +388,8 @@
           </ol>
         </article>
       </section>
+
+      </details>
 
       <section class="closing-note" aria-label="حدود النموذج">
         <span class="closing-mark" aria-hidden="true">i</span>
