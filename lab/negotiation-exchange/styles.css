@@ -95,3 +95,29 @@ a:focus-visible,button:focus-visible,[tabindex="0"]:focus-visible{outline:3px so
 .credits-alert-body small{display:block;margin-top:6px;color:#b08a7c;font-size:.58rem}
 .credits-alert-reset{padding:6px 10px;border:1px solid #7a4a3a;border-radius:7px;background:#3a221c;color:#f5c8b4;font-size:.6rem;font-weight:800;white-space:nowrap;flex:none}
 @media(max-width:520px){.credits-alert{flex-wrap:wrap}.credits-alert-reset{width:100%;text-align:center}}
+
+.wet-method{margin:14px 0 0;padding:13px 15px;border:1px dashed var(--line);border-radius:10px;background:#0d1420}
+.wet-method h3{margin:0 0 8px;font-size:.82rem;color:#cfe0ee}
+.wet-method ol{margin:0;padding-inline-start:20px;color:#b6c2cf;font-size:.7rem;display:grid;gap:5px}
+.wet-method p{margin:10px 0 0;color:var(--muted);font-size:.62rem}
+.vitals-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:4px}
+.vital-card{padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface2)}
+.recovery-card{border-color:#1e4a42}
+.zawghan-card{border-color:#4a3a1e}
+.vital-head{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.vital-index{display:grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:7px;background:#12342f;color:#7cdbb9;font-size:.64rem;font-weight:850}
+.zawghan-card .vital-index{background:#3c321e;color:#e9c16d}
+.vital-head h3{margin:0;font-size:.82rem}
+.vital-def{margin:0 0 9px;color:#b6c2cf;font-size:.68rem}
+.vital-counts{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.chip{padding:4px 9px;border-radius:6px;font-size:.58rem;font-weight:800;white-space:nowrap}
+.chip-good{background:#12382f;color:#7cdbb9}
+.chip-mid{background:#3c321e;color:#e9c16d}
+.chip-pending{background:#321e28;color:#ee9aa2}
+.vital-events{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.vital-events li{padding:8px 10px;border:1px solid #202a38;border-radius:8px;background:#0d1420;color:#b6c2cf;font-size:.66rem;line-height:1.55}
+.vital-events li b{color:#dce5eb}
+.vital-events li small{display:block;margin-top:3px;color:var(--muted);font-size:.57rem;font-weight:800}
+.vital-note{display:block;margin-top:10px;color:var(--muted);font-size:.58rem}
+@media(max-width:900px){.vitals-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.vital-counts{gap:5px}}
