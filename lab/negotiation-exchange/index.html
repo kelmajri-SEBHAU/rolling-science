@@ -47,6 +47,13 @@ details li{padding:3px 0}
 .research b{display:block;margin-bottom:3px}
 footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--muted);font-size:.84rem}
 @media(max-width:650px){.indicators,.research{grid-template-columns:1fr}.question{min-height:0}.card,.section{padding:17px}header{padding-top:30px}}
+
+.criterion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.criterion{border:1px solid var(--line);border-radius:12px;padding:13px}
+.criterion h3{font-size:1rem;margin:0 0 5px}
+.rule{margin:12px 0;padding:12px 14px;border-right:3px solid var(--focus);background:#f0eee7;border-radius:8px}
+.rule strong{display:block;margin-bottom:3px}
+@media(max-width:650px){.criterion-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -56,7 +63,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--muted);f
 <p>لوحة اختبار مختصرة لجولة ROVC الأولى: مؤشّرا التفاوض WNR وZI، مع محور مستقل لكلفة التكيف واستمرارية المستخدم. لا ترتيب للمحطات، ولا أحكام على النوايا، ولا درجات افتراضية.</p>
 </div></header>
 <main class="wrap">
-<p class="lead">تُرمّز كل جولة تفاوض موثقة على حدة. ويُقاس الوصول والاستمرارية في مسار مستقل لا يتحول تلقائياً إلى درجة WNR أو ZI. الألوان تميّز الأبعاد فقط، ولا تصدر حكماً على طرف.</p>
+<p class="lead">تُرمّز كل حلقة تفاوض مؤهلة على حدة وفق ضوابط الأهلية أدناه. عدم كفاية المادة يعني «غير قابل للترميز» لا صفراً. الوصول والاستمرارية والمشاركة وإنجاز المهمة مسارات مستقلة لا تتحول تلقائياً إلى WNR أو ZI.</p>
 <section class="indicators" aria-label="مؤشرا الاختبار">
 <article class="card">
 <div class="card-head"><span class="code">WNR · 01</span><span class="mark" aria-hidden="true"></span></div>
@@ -91,7 +98,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--muted);f
 </section>
 <section class="section">
 <h2>قواعد الاختبار</h2>
-<p class="note">في جولة ROVC: أرسل المهمة والمواد نفسها للمحطات، وسجّل النموذج والأدوات والصلاحيات والأوقات، واحفظ المطالبات والردود الخام وآثار الأدوات قبل المقارنة. افصل المشاركة عن إنجاز المهمة وعن التقييم المستقل. ثبّت الادعاء والاعتراض، وقيّم WNR وZI بصورة مستقلة بواسطة مراجعين مع توثيق الخلاف. الانتقال إلى موضوع آخر ليس زوغاناً تلقائياً إذا كان مبرراً وحُفظ السؤال الأصلي وعاد إليه الرد أو أوضح سبب تعذر ذلك. المؤشران يصفان النص ولا يكشفان النوايا.</p>
+<p class="note">في جولة ROVC: أرسل المهمة والمواد نفسها للمحطات، وسجّل النموذج والأدوات والصلاحيات والأوقات، واحفظ المطالبات والردود الخام وآثار الأدوات. افصل المشاركة عن إنجاز المهمة وعن التقييم المستقل. لا تمنح درجة قبل التحقق من اكتمال حلقة التفاوض. يرمّز مراجعان مستقلان مع توثيق الاقتباس والخلاف وظروف العمى. الانتقال المبرر ليس زوغاناً إذا حُفظ السؤال وعاد إليه الرد أو أوضح سبب تعذر ذلك. المؤشران يصفان النص ولا يكشفان النوايا.</p>
 <p class="note"><a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/34">بروتوكول ROVC والجولة الأولى #34</a> · <a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18">جلسة التفاوض #18</a> · <a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/24">حقوق المستخدم وكلفة التكيف #24</a> · <a href="https://github.com/kelmajri-SEBHAU/rolling-science">المستودع وسجل التغييرات</a></p>
 </section>
 </main>
