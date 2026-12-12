@@ -65,7 +65,7 @@ class NegotiationExchangeTests(unittest.TestCase):
             source: sum(event["source"] == source for event in self.events)
             for source in ("human", "application", "implementation")
         }
-        self.assertEqual(source_counts, {"human": 4, "application": 11, "implementation": 2})
+        self.assertEqual(source_counts, {"human": 6, "application": 11, "implementation": 2})
         introspection = next(event for event in self.events if event["id"] == "A-005")
         self.assertEqual(introspection["source"], "application")
         self.assertEqual(introspection["kind"], "introspection")
@@ -129,7 +129,7 @@ class NegotiationExchangeTests(unittest.TestCase):
         self.assertIn('event.kind !== "access-attempt"', self.script)
         self.assertIn('event.kind === "access-attempt"', self.script)
         plotted_events = [event for event in self.events if event["source"] in {"human", "application"} and event["kind"] != "access-attempt"]
-        self.assertEqual(len(plotted_events), 14)
+        self.assertEqual(len(plotted_events), 16)
 
     def test_deployment_runs_when_exchange_board_changes(self):
         workflow = (ROOT / ".github/workflows/deploy-rolling-science.yml").read_text(encoding="utf-8")
