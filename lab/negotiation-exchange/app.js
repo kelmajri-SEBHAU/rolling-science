@@ -28,7 +28,7 @@ const kindLabels = {
   proposal: "مقترح",
   "page-update": "تنفيذ",
   introspection: "استبطان ذاتي",
-  "access-attempt": "محاولة وصول"
+  "access-attempt": "محاولة وصول",\n  "experience-report": "تجربة مستخدم"
 };
 const seriesColors = { human: "#16c79a", application: "#5c9ee8" };
 
