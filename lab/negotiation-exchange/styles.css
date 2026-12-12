@@ -86,3 +86,12 @@ a:focus-visible,button:focus-visible,[tabindex="0"]:focus-visible{outline:3px so
 .rights-method h3{margin:0 0 8px}
 .rights-method p:last-child{margin-bottom:0}
 @media(max-width:700px){.adaptation-grid,.adaptation-balance{grid-template-columns:1fr}}
+
+.credits-alert{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:13px 15px;border:1px solid #7a4a3a;border-radius:10px;background:linear-gradient(180deg,#2b1a16,#241519);box-shadow:0 10px 26px #0006}
+.credits-alert-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#4a2620;color:#f2a48d;font-weight:900;flex:none}
+.credits-alert-body{min-width:0;flex:1}
+.credits-alert-body b{display:block;font-size:.78rem;color:#ffd9c9}
+.credits-alert-body p{margin:4px 0 0;color:#e4b9a6;font-size:.68rem}
+.credits-alert-body small{display:block;margin-top:6px;color:#b08a7c;font-size:.58rem}
+.credits-alert-reset{padding:6px 10px;border:1px solid #7a4a3a;border-radius:7px;background:#3a221c;color:#f5c8b4;font-size:.6rem;font-weight:800;white-space:nowrap;flex:none}
+@media(max-width:520px){.credits-alert{flex-wrap:wrap}.credits-alert-reset{width:100%;text-align:center}}
