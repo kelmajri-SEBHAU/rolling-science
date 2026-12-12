@@ -7,6 +7,7 @@
 <meta name="description" content="لوحة تجريبية للتفاوض المعرفي تعرض مساهمات بشرية وتطبيقية مسجلة يدوياً، منفصلة عن بيانات المثال الاصطناعي.">
 <title>بورصة التفاوض المعرفي | Rolling Science</title>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css?v=rs-wet-vitals-01">
 <link rel="stylesheet" href="./styles.css?v=rs-wet-indicators-01">
 <script src="./app.js?v=rs-user-adaptation-03" defer></script>
 </head>
@@ -28,6 +29,7 @@
       <a class="side-link" href="#activity"><span aria-hidden="true">⌁</span> حركة المساهمات</a>
       <a class="side-link" href="#ledger"><span aria-hidden="true">▤</span> المقترحات والاعتراضات</a>
       <a class="side-link" href="#negotiation-session"><span aria-hidden="true">⇄</span> جلسة التفاوض الرطب</a>
+      <a class="side-link" href="#wet-vitals"><span aria-hidden="true">◉</span> مؤشرا التفاوض الرطب</a>
       <a class="side-link" href="#calibration-protocol">◎ معايرة المراجعات</a>
       <a class="side-link" href="#wet-negotiation-indicators"><span aria-hidden="true">↺</span> تعافي التفاوض والزوغان</a>
       <a class="side-link" href="#user-rights"><span aria-hidden="true">⚖</span> حقوق المستخدم وكلفة التكيف</a>
@@ -142,6 +144,13 @@
           <article class="negotiation-round"><span class="round-index">04</span><div><h3>اعتراض Claude المنقول: استقلال المحطات</h3><p>أثار الاعتماد على ناقل واحد وإطار طلب مشترك؛ فقد تتلقى المحطات مسبقاً خلاصة الاعتراض نفسها. واقترح تحديد معيار النجاح والفشل قبل الجولة، وتكليف مراجع بدور المعترض، وإتاحة نتيجة قابلة للتفنيد بدلاً من الاكتفاء بإعلان عدم المجاملة.</p><p class="round-meta">النص منشور بواسطة مالك المستودع ومنسوب إلى Claude؛ لم تُتحقق هوية النموذج أو إصداره مستقلاً.</p><a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18#issuecomment-7633956690">قراءة مراجعة Claude المنقولة</a></div></article>
           <article class="negotiation-round"><span class="round-index">05</span><div><h3>مراجعة Mistral المنقولة: تدقيق السجل</h3><p>أكدت مراجعة البنية والعدّادات والاختبار، مع التنبيه إلى أن H-003 مستند إلى إفادة المستخدم، وأن A-005 ينتظر قراراً بشرياً، وأن حقول A-006–A-008 لم تكن موحدة مع A-005. اقترحت حالات تحقق أوضح، دون اعتبار المقترحات قرارات نافذة.</p><p class="round-meta">النص منشور بواسطة مالك المستودع ومنسوب إلى MistralAI؛ هوية النموذج غير متحققة مستقلاً.</p><a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18#issuecomment-7634979670">قراءة مراجعة Mistral</a></div></article>
         </div>
+        <div class="wet-method"><h3>طريقتنا في التفاوض الرطب</h3><ol>
+          <li><b>الموقف الأولي:</b> ما يُقبل وما يُتحفظ عليه، دون موافقة مجاملة.</li>
+          <li><b>الأدلة:</b> كل قبول أو اعتراض بأثر محدد (ملف، commit، PR، اختبار)، مع تمييز المشاهدة عن الاستنتاج.</li>
+          <li><b>الاعتراض الأقوى:</b> اعتراض جوهري على المنصة أو السجل، لا ملاحظات شكلية.</li>
+          <li><b>الرد والتعديل المقترح:</b> صياغة أدق تعالج الاعتراض، مع بيان ما يظل غير محسوم.</li>
+          <li><b>نقطة الاتفاق:</b> ما يُعتمد الآن، وما يحتاج تحققاً بشرياً أو دليلاً إضافياً.</li>
+        </ol><p>ضوابط الجلسة: لا تنفيذ صامت أثناء الجولة؛ مرجع مصدر لكل مساهمة؛ فصل الإفادة عن الأثر عن الإسناد المستقل؛ معيار فشل مسجل مسبقاً ومعترض مكلف بالمعارضة؛ ولا يُعد أي بند معتمداً قبل قيده في سجل القرارات. المصدر: نص دعوة الجلسة في <a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18">القضية #18</a> وتعليقات المراجعة اللاحقة.</p></div>
         <div class="negotiation-outcome"><h3>محصلة التفاوض حتى الآن</h3><ul>
           <li><b>اتفاق محدود:</b> الاحتفاظ بـ A-005 كسجل تاريخي لإفادة ذاتية منسوبة، مع فصلها عن أدلة المستودع؛ ولا تثبت PRs أو الاختبارات وحدها هوية المنفذ.</li>
           <li><b>تحسين توثيقي مقترح:</b> توحيد حقول الادعاء والمصدر والقيود وحالة التحقق، وتمييز H-003 بأنه مستنتج من إفادة المستخدم.</li>
@@ -155,6 +164,38 @@
           <li><b>الحالة:</b> غير محسومة؛ لا نعدّ وجود التغيير في GitHub دليلاً كافياً على ظهوره في الموقع.</li>
         </ul><p class="round-meta">مصدر الملاحظة: <a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18#issuecomment-7634146768">تعليق I-04 في القضية #18</a>. أُبلغ أيضاً عن تشغيل تحقق فاشل؛ لا يحدد ذلك وحده سبب اختلاف النسخ.</p></div>
         <p class="introspection-evidence">المصدر الجامع: <a href="https://github.com/kelmajri-SEBHAU/rolling-science/issues/18">القضية #18 على GitHub</a>. كل النسب إلى المحطات أعلاه سياقية وغير متحققة مستقلاً.</p>
+      </section>
+
+      <section class="panel wet-vitals-panel" id="wet-vitals" aria-labelledby="wet-vitals-title">
+        <div class="panel-heading"><div><p class="eyebrow">04A / WET NEGOTIATION VITALS</p><h2 id="wet-vitals-title">مؤشرا التفاوض الرطب: التعافي والزوغان</h2></div><span class="review-state">مؤشرات وصفية · تعريفات مقترحة من مالك السجل</span></div>
+        <p class="introspection-lead">مؤشران وصفيان مبنيان على ما وثق في القضية #18 وسجل الأحداث أعلاه. الأرقام تعدّ الأحداث المسجلة في هذا السجل فقط؛ ولا تقيس الجودة أو الثقة، ولا تحكم على أي محطة أو نموذج.</p>
+        <div class="vitals-grid">
+          <article class="vital-card recovery-card">
+            <div class="vital-head"><span class="vital-index">01</span><h3>مؤشر تعافي التفاوض الرطب</h3></div>
+            <p class="vital-def">يقيس كيف تعود الجلسة إلى سير سليم بعد انقطاع أو خلل مرصود: هل سُجل الخلل، وهل عولج بتغيير موثق، وهل تحققت الحالة المنشورة؟</p>
+            <div class="vital-counts"><span class="chip chip-good">تعافٍ موثق · 02</span><span class="chip chip-mid">تعافٍ جزئي · 01</span><span class="chip chip-pending">قيد المعالجة · 01</span></div>
+            <ul class="vital-events">
+              <li><b>R-01</b> تعذر جلب الدعوة في محاولة منسوبة إلى Gemini (A-009)؛ عولج بنقل المحتوى يدوياً. <small>تعافٍ جزئي</small></li>
+              <li><b>R-02</b> خطأ صياغة app.js بعد PR #25؛ أُصلح في PR #27 واندُمج. <small>تعافٍ موثق</small></li>
+              <li><b>R-03</b> اختلاف النسخ المنشورة (I-04)؛ تحقق لاحقاً تطابق الصفحة المنشورة مع main بعد دمج PR #28، وسبب الفجوة التاريخية يبقى غير محسوم. <small>تعافٍ موثق للحالة المرصودة</small></li>
+              <li><b>R-04</b> اختبارات ثابتة الأعداد غير مطابقة لـ main؛ طلب التصحيح <a href="https://github.com/kelmajri-SEBHAU/rolling-science/pull/30">PR #30</a> مفتوح ولم يدمج بعد. <small>قيد المعالجة</small></li>
+            </ul>
+            <small class="vital-note">الحساب: 02 تعافٍ موثق، 01 جزئي، 01 قيد المعالجة، من أصل 04 انقطاعات مرصودة في السجل.</small>
+          </article>
+          <article class="vital-card zawghan-card">
+            <div class="vital-head"><span class="vital-index">02</span><h3>مؤشر الزوغان</h3></div>
+            <p class="vital-def">يقيس انحراف الجلسة أو طرف فيها عن إطار التفاوض المتفق عليه: موافقة بلا اعتراض محتمل، تنفيذ أثناء جولة كتابية، إسناد يتجاوز ما يسمح به المصدر، أو معيار فشل غير قابل للتفنيد. الزوغان وصف للانحراف، لا اتهام بنية.</p>
+            <div class="vital-counts"><span class="chip chip-good">زوغان عولج · 02</span><span class="chip chip-mid">زوغان مفتوح · 02</span></div>
+            <ul class="vital-events">
+              <li><b>Z-01</b> رد جولة ثانية أُبلغ عنه ولم يظهر تعليقاً مستقلاً عند الفحص (H-003)؛ وُسم لاحقاً inferred-from-user-report. <small>عولج توثيقياً</small></li>
+              <li><b>Z-02</b> بطاقات A-006–A-008 بلا حقول إسناد موحدة مع A-005؛ وُحدت لاحقاً في PR #23. <small>عولج</small></li>
+              <li><b>Z-03</b> تغييرات مستودع نُفذت في يوم الجولة المعلنة كتابةً فقط؛ ضابط «لا تنفيذ صامت» احتاج تذكيراً صريحاً. <small>مفتوح · قرار بشري</small></li>
+              <li><b>Z-04</b> معيار «لا موافقة مجاملة» غير قابل للتفنيد ما لم يُسجل معيار فشل مسبق ومعترض مكلف بالمعارضة (اعتراض A-010). <small>مفتوح منهجياً</small></li>
+            </ul>
+            <small class="vital-note">الحساب: 04 زوغان مرصودة؛ 02 عولجت و02 مفتوحة. المصدر: تعليقات القضية #18 وسجل الأحداث.</small>
+          </article>
+        </div>
+        <p class="introspection-evidence">التعريفات مقترحة من مالك السجل في جلسة 2026-12-12 ولم تُقيَّد بعد في سجل القرارات. كل تعداد يعكس أحداثاً موثقة في السجل والقضية #18، ولا يمثل قياس أداء لأي محطة أو نموذج.</p>
       </section>
 
       <section class="panel calibration-panel" id="calibration-protocol" aria-labelledby="calibration-title">
