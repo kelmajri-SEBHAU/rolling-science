@@ -40,8 +40,8 @@ class NegotiationExchangeTests(unittest.TestCase):
 
     def test_page_and_local_assets_exist(self):
         self.assertIn('lang="ar" dir="rtl"', self.html)
-        self.assertIn('href="./styles.css?v=rs-wet-negotiation-02"', self.html)
-        self.assertIn('src="./app.js?v=rs-wet-negotiation-02"', self.html)
+        self.assertIn('href="./styles.css?v=rs-wet-indicators-01"', self.html)
+        self.assertIn('src="./app.js?v=rs-user-adaptation-03"', self.html)
         self.assertTrue((PAGE / "styles.css").is_file())
         self.assertTrue((PAGE / "app.js").is_file())
 
@@ -109,6 +109,17 @@ class NegotiationExchangeTests(unittest.TestCase):
             self.assertEqual(event["verification_status"], "unverified-contextual-attribution")
         self.assertIn("unverified-self-report", self.html)
         self.assertIn('id="calibration-protocol"', self.html)
+        self.assertIn('id="wet-negotiation-indicators"', self.html)
+        self.assertIn("مؤشر تعافي التفاوض الرطب", self.html)
+        self.assertIn("مؤشر الزوغان", self.html)
+        self.assertIn("سُلّم التعافي لكل واقعة", self.html)
+        self.assertIn("سُلّم الزوغان لكل استجابة", self.html)
+        self.assertIn("لا يثبت تعمداً أو مراوغة نفسية", self.html)
+        self.assertIn("متى لا نعدّ تغيير المسار زوغاناً؟", self.html)
+        self.assertIn("لم نُعِد ترميز السجلات التاريخية", self.html)
+        self.assertIn('href="./styles.css?v=rs-wet-indicators-01"', self.html)
+        self.assertIn('src="./app.js?v=rs-user-adaptation-03"', self.html)
+
         self.assertIn("مقترح · غير منفّذ بعد", self.html)
         self.assertIn("commit–reveal", self.html)
         self.assertIn("SHA-256", self.html)

@@ -121,3 +121,21 @@ a:focus-visible,button:focus-visible,[tabindex="0"]:focus-visible{outline:3px so
 .vital-note{display:block;margin-top:10px;color:var(--muted);font-size:.58rem}
 @media(max-width:900px){.vitals-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.vital-counts{gap:5px}}
+/* Wet negotiation recovery and deviation indicators */
+.wet-indicators-panel{margin:16px 0}.wet-indicators-lead{max-width:1000px;color:var(--muted);line-height:1.95}
+.wet-indicator-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.wet-indicator-card{min-width:0;padding:18px;border:1px solid var(--line);border-radius:12px;background:#0d1420}
+.wet-indicator-kicker{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.wet-indicator-kicker span{display:grid;place-items:center;min-width:54px;padding:6px;border:1px solid #42685f;border-radius:6px;color:#9be0c8;font:800 .72rem ui-monospace,monospace}
+.wet-indicator-kicker b{font-size:1rem;color:#e3edf5}.wet-indicator-card>p{color:#b7c2ce;font-size:.72rem;line-height:1.9}
+.wet-indicator-card h3,.wet-guardrail h3,.wet-method h3{margin:16px 0 9px;color:#a9e8d4;font-size:.82rem}
+.indicator-scale{display:grid;gap:7px;margin:0;padding:0;list-style:none}.indicator-scale li{display:grid;gap:3px;padding:9px 11px;border:1px solid #26394a;border-radius:7px;background:#111c29}
+.indicator-scale li b{font-size:.7rem;color:#e3c982}.indicator-scale li span{font-size:.65rem;line-height:1.7;color:#b7c2ce}
+.indicator-note{margin-top:12px!important;padding-top:10px;border-top:1px solid var(--line);color:#e0c78e!important}
+.wet-guardrail,.wet-method,.wet-current-status{margin-top:13px;padding:16px;border:1px solid var(--line);border-radius:10px;background:#101b28}
+.wet-guardrail p,.wet-method li,.wet-formula p,.wet-current-status p{color:#b7c2ce;font-size:.69rem;line-height:1.9}
+.wet-method ol{padding-right:20px}.wet-method li+li{margin-top:6px}.wet-method li b,.wet-formula b{color:#a9e8d4}
+.wet-formula{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}
+.wet-formula>div{padding:12px;border:1px solid #34475a;border-radius:8px;background:#0b1420}.wet-formula p,.wet-current-status p{margin:6px 0 0}
+.wet-current-status{border-color:#685832;background:#211d16}.wet-current-status>b{color:#f0d28c}
+@media(max-width:760px){.wet-indicator-grid,.wet-formula{grid-template-columns:1fr}}
