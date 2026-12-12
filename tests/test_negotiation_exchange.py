@@ -65,7 +65,7 @@ class NegotiationExchangeTests(unittest.TestCase):
             source: sum(event["source"] == source for event in self.events)
             for source in ("human", "application", "implementation")
         }
-        self.assertEqual(source_counts, {"human": 3, "application": 11, "implementation": 2})
+        self.assertEqual(source_counts, {"human": 4, "application": 11, "implementation": 2})
         introspection = next(event for event in self.events if event["id"] == "A-005")
         self.assertEqual(introspection["source"], "application")
         self.assertEqual(introspection["kind"], "introspection")
@@ -78,6 +78,14 @@ class NegotiationExchangeTests(unittest.TestCase):
         self.assertIn("Issue #18 comment 7633571927", self.html)
         self.assertIn("لم يظهر كتعليق مستقل في القضية عند الفحص", self.html)
         self.assertIn('id="introspection"', self.html)
+        self.assertIn('id="user-rights"', self.html)
+        self.assertIn("حقوق المستخدم وكلفة التكيف", self.html)
+        self.assertIn("تكيف مطلوب من الإنسان", self.html)
+        self.assertIn("تكيف تقدمه المنظومة للإنسان", self.html)
+        screenshot_event = next(event for event in self.events if event["id"] == "H-006")
+        self.assertEqual(screenshot_event["source"], "human")
+        self.assertIn("لا تثبت علاقة سببية", screenshot_event["label"])
+        self.assertIn("لم تُقَس مدة التعطل", self.html)
         self.assertIn("لم يُنفذ اختبار متصفح فعلي في جولة الاستبطان الأصلية", self.html)
         self.assertEqual(len({event["id"] for event in self.events}), len(self.events))
         self.assertIn('["human", "application"]', self.script)
@@ -121,7 +129,7 @@ class NegotiationExchangeTests(unittest.TestCase):
         self.assertIn('event.kind !== "access-attempt"', self.script)
         self.assertIn('event.kind === "access-attempt"', self.script)
         plotted_events = [event for event in self.events if event["source"] in {"human", "application"} and event["kind"] != "access-attempt"]
-        self.assertEqual(len(plotted_events), 13)
+        self.assertEqual(len(plotted_events), 14)
 
     def test_deployment_runs_when_exchange_board_changes(self):
         workflow = (ROOT / ".github/workflows/deploy-rolling-science.yml").read_text(encoding="utf-8")
