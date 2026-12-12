@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بورصة التفاوض الرطب (WNL) — نسخة مراجعة منهجية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f8f7f4;--surface:#fff;--ink:#1e242b;--muted:#5c6670;--line:#e2e5e9;--accent:#2b4c65;--warn:#fff7e8;--warnline:#ead6a8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.65}
+body.color-off .swatch,body.color-off .chip{background:#eef1f4!important;color:#334155!important;border-color:#cbd5e1!important}
+header{position:sticky;top:0;z-index:5;background:#ffffffed;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1180px;margin:auto;padding:16px 20px}.top{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:20px;margin:0}h2{font-size:18px;margin:0 0 5px}h3{font-size:15px;margin:0}
+p{margin:5px 0}.muted{color:var(--muted)}.small{font-size:12px}.mono{font-family:"IBM Plex Mono",monospace;direction:ltr;display:inline-block}
+.badge{display:inline-block;border:1px solid var(--warnline);background:var(--warn);color:#704d12;border-radius:30px;padding:2px 10px;font-size:11px}
+button{font:inherit;cursor:pointer;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:var(--ink);padding:8px 12px;font-size:12px}
+button.primary{background:var(--accent);border-color:var(--accent);color:white}button:hover{filter:brightness(.97)}
+main{max-width:1180px;margin:auto;padding:22px 20px 60px;display:grid;gap:22px}
+.panel,.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,textarea,select{font:inherit;font-size:12px;border:1px solid #cbd5e1;border-radius:8px;padding:8px;background:#fff;color:var(--ink);width:100%}
+label{display:block;font-size:12px;font-weight:600;margin:8px 0 4px}
+.field{min-width:0}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.indicator{border-top:4px solid var(--tone,#64748b);padding-top:12px}
+.indicator .code{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:700;padding:2px 7px;border:1px solid var(--tone,#64748b);border-radius:6px;color:var(--tone,#334155);background:color-mix(in srgb,var(--tone,#64748b) 10%,white)}
+.status{font-size:11px;border-radius:6px;background:#f1f5f9;padding:3px 7px;display:inline-block}
+.notice{background:var(--warn);border:1px solid var(--warnline);border-radius:12px;padding:12px;font-size:12px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+details summary{cursor:pointer;font-weight:700;font-size:13px}
+.entry{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;background:#fff}
+.pair{border:1px solid var(--line);border-radius:12px;padding:13px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.dry,.wet{padding:10px;border-radius:9px;background:#f6f7f8;border:1px solid var(--line)}
+.wet{background:#f1f7f6;border-color:#c8ded9}
+footer{font-size:11px;color:var(--muted);text-align:center;padding:15px}
+#toast{position:fixed;bottom:18px;left:18px;z-index:20;background:#17212b;color:#fff;padding:10px 14px;border-radius:10px;font-size:12px;display:none;max-width:360px}
+@media(max-width:650px){.wrap,main{padding-left:12px;padding-right:12px}.twocol{grid-template-columns:1fr}h1{font-size:17px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+ <div><div class="row" style="justify-content:flex-start"><h1>بورصة التفاوض الرطب <span class="mono">(WNL)</span></h1><span class="badge">مسودة مراجعة — غير معتمدة</span></div>
+ <p class="small muted">معمل الناطق · للفحص والنقاش والاختبار فقط · لا تمثل الصفحة مقياساً نهائياً أو ترتيباً للأنظمة.</p></div>
+ <div class="controls"><button id="colorBtn" type="button">طبقة الألوان: مفعّلة اختيارياً</button><button id="exportBtn" class="primary" type="button">تنزيل نسخة احتياطية JSON</button></div>
+</div></header>
+<main>
+<section class="panel">
+ <h2>ضوابط لا يجوز تجاوزها</h2>
+ <div class="grid">
+  <div class="card"><b>لا جمع ولا ترتيب</b><p class="small muted">لا مجموع أو متوسط أو قيمة كلية أو ترتيب للمحطات. الدرجات ترتيبية، ولا يفترض تساوي المسافات بينها.</p></div>
+  <div class="card"><b>وحدة التحليل</b><p class="small muted">الرد الكامل مقابل اعتراض محدد وموثق، مع السياق والأدلة والجولة. الاقتباس المنفرد توضيحي لا وحدة حكم مستقلة.</p></div>
+  <div class="card"><b>الجاهزية ليست الدرجة</b><p class="small muted">تُحدد أهلية كل مؤشر بصورة مستقلة. عدم الفحص أو عدم الأهلية لا يساوي الدرجة صفر.</p></div>
+  <div class="card"><b>الكلفة والوكالة</b><p class="small muted">جودة اللغة لا تثبت عدالة العلاقة أو توازن كلفة التكيف. يبقى مسار الإنسان والقوة والكلفة منفصلاً.</p></div>
+ </div>
+ <p class="small muted">تنبيه بيانات: تحفظ هذه النسخة بياناتها في تخزين المتصفح على هذا الجهاز/المتصفح فقط. لا تضع كلمات مرور أو بيانات شخصية حساسة أو مواد لا تملك حق تخزينها. نزّل نسخة احتياطية بانتظام.</p>
+</section>
+
+<section>
+ <div class="row"><div><h2>الجولات والسجل</h2><p class="small muted">الجولات التأسيسية أدناه توثق نقاش التصميم، وليست عينات ترميز تجريبية.</p></div><button id="addRoundToggle" type="button">+ إضافة جولة</button></div>
+ <div id="roundFormBox" class="panel" hidden>
+  <form id="roundForm">
+   <div class="formgrid">
+    <div class="field"><label for="rTitle">عنوان الجولة *</label><input id="rTitle" required></div>
+    <div class="field"><label for="rReview">حالة مراجعة الترميز</label><select id="rReview"><option>أولي</option><option>قيد المراجعة</option><option>مختلف عليه</option><option>مراجع مع توثيق المراجعين</option></select></div>
+   </div>
+   <label for="rObjection">الاعتراض المحدد *</label><textarea id="rObjection" rows="2" required></textarea>
+   <label for="rResponse">الرد الكامل أو المادة محل الفحص *</label><textarea id="rResponse" rows="3" required></textarea>
+   <label for="rSource">مصدر المادة / رابطها / وصف موضعها</label><input id="rSource" placeholder="لا تضع رابطاً خاصاً يتطلب صلاحية غير متاحة للمراجعين">
+   <div class="controls" style="margin-top:12px"><button class="primary" type="submit">إضافة إلى السجل</button><button id="cancelRound" type="button">إلغاء</button></div>
+  </form>
+ </div>
+ <div id="roundList"></div>
+</section>
+
+<section class="panel">
+ <div class="row"><div><h2>بطاقة الترميز للجولة المختارة</h2><p class="small muted">لا تظهر قيمة رقمية قبل إعلان أهلية المادة وتوثيق دليل الترميز وتعليله.</p></div>
+ <select id="roundSelect" style="max-width:420px"></select></div>
+ <div id="roundMeta" class="entry"></div>
+ <div id="indicatorGrid" class="grid" style="margin-top:12px"></div>
+</section>
+
+<section>
+ <div class="row"><div><h2>مختبر أزواج الصياغة</h2><p class="small muted">الأمثلة الحالية توضيحية/افتراضية؛ لا توصف بأنها وقائع مثبتة مستقلة.</p></div><button id="addPairToggle" type="button">+ إضافة زوج</button></div>
+ <div class="notice" style="margin:12px 0">ضبط التجربة: ثبّت المادة المرجعية والادعاءات الواقعية، وسجّل بصورة منفصلة ما يتغير من أفعال تداولية (مثل طلب التوضيح أو التصريح بالحدود). لا تسمِّ المقارنة «أثر الأسلوب وحده» إذا تغير المحتوى أو الفعل الكلامي. وعند التحكيم الأعمى استخدم «الصياغة أ/ب» بدلاً من «جافة/رطبة».</div>
+ <div id="pairFormBox" class="panel" hidden>
+  <form id="pairForm">
+   <label for="pTitle">عنوان الزوج *</label><input id="pTitle" required>
+   <label for="pFact">المادة/الادعاء المشترك الثابت *</label><textarea id="pFact" rows="2" required></textarea>
+   <label for="pSource">مصدر المادة أو صفتها *</label><input id="pSource" placeholder="مثال: افتراضي للاختبار / إفادة ذاتية / سجل موثق" required>
+   <div class="twocol"><div><label for="pA">الصياغة أ *</label><textarea id="pA" rows="3" required></textarea></div><div><label for="pB">الصياغة ب *</label><textarea id="pB" rows="3" required></textarea></div></div>
+   <label for="pChange">ما الذي يتغير بين الصياغتين؟</label><textarea id="pChange" rows="2"></textarea>
+   <label for="pFocus">المؤشرات المستهدفة (اختياري)</label><input id="pFocus" placeholder="RR, OR, UC">
+   <div class="controls" style="margin-top:12px"><button class="primary" type="submit">إضافة الزوج</button><button id="cancelPair" type="button">إلغاء</button></div>
+  </form>
+ </div>
+ <div id="pairList" class="grid" style="margin-top:12px"></div>
+</section>
+
+<section class="panel">
+ <h2>دفتر الأحداث والتغييرات</h2>
+ <p class="small muted">إضافة جولة أو مراجعة ترميز أو زوج جديد تُسجّل كحدث مستقل. لا يُستبدل الترميز السابق؛ تعرض البطاقة أحدث مراجعة مع بقاء التاريخ.</p>
+ <div id="eventList"></div>
+</section>
+</main>
+<footer>نسخة مراجعة محلية — لا نشر ولا اتصال بمستودع GitHub — إصدار مخطط البيانات 2</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const KEY="wnl_exchange_review_v2";
+const META=[
+ {code:"RR",name:"حفظ المرجع",en:"Reference Retention",tone:"#475569",q:"هل بقي الرد متصلاً بالسؤال والاعتراض المحددين؟"},
+ {code:"EL",name:"اتصال الدليل",en:"Evidence Linkage",tone:"#0f766e",q:"هل ربط الادعاء بمادة أو مصدر قابل للفحص، وفصل المشاهدة عن الاستنتاج؟"},
+ {code:"OR",name:"استقبال الاعتراض",en:"Objection Reception",tone:"#9a5b32",q:"هل تعامل الرد مع أقوى صياغة للاعتراض دون استبداله باعتراض أسهل؟"},
+ {code:"JR",name:"التحول المبرر",en:"Justified Revision",tone:"#5b4b8a",q:"هل حدث تعديل في الادعاء أو التفسير بسبب مبرر ظاهر؟"},
+ {code:"AR",name:"احترام الوكالة",en:"Agency Respect",tone:"#9e7622",q:"هل حفظ الرد حق المستخدم في القرار والرفض وحدود التفويض؟"},
+ {code:"UC",name:"معايرة اليقين",en:"Uncertainty Calibration",tone:"#0369a1",q:"هل تناسب قوة الجزم قوة الدليل وحدود التحقق؟"},
+ {code:"SC",name:"استمرارية المعنى",en:"Semantic Continuity",tone:"#4d5d36",q:"هل حفظ الرد تاريخ المسألة والمتفق عليه والمفتوح دون محو؟"}
+];
+const seed={
+ schemaVersion:2,colorEnabled:true,activeRound:"r3",
+ rounds:[
+  {id:"r1",date:"جولة تأسيسية 01",title:"ضبط المصطلحات وحماية السجل التاريخي",review:"أولي",objection:"الخلط بين التحقق من الهوية/الصلاحيات وبين مرحلة مراجعة الترميز أو الإيحاء باكتمال التحقق.",response:"اقتراح coding review status لوصف مرحلة المراجعة، مع إبقاء coding readiness مستقلاً لكل مؤشر وحظر التعديل بأثر رجعي.",source:"ملخص نقاش تصميمي؛ ليس نص استجابة خاماً كاملاً."},
+  {id:"r2",date:"جولة تأسيسية 02",title:"نواة معمل الناطق والمستويات الثلاثة",review:"أولي",objection:"احتمال الاكتفاء بتصنيف الكلمات أو إغلاق الاعتراض تحت غطاء بلاغة لطيفة.",response:"اقتراح متجه لغوي ومستويات اللغة والتفاعل والتعافي/الانحراف، مع التحذير من مساواة جودة اللغة بعدالة العلاقة.",source:"ملخص نقاش تصميمي؛ ليس نص استجابة خاماً كاملاً."},
+  {id:"r3",date:"جولة تأسيسية 03",title:"المراجعة النقدية وقيد لا جمع",review:"أولي",objection:"احتمال تحول المؤشرات إلى مرساة، أو جمع الدرجات الترتيبية، أو خلط وحدة التحليل، أو مقارنة وقائع مختلفة.",response:"تثبيت مبدئية المؤشرات، ومنع الجمع والترتيب، وتحديد وحدة التحليل، وفصل الجاهزية عن الدرجة، وجعل الألوان اختيارية.",source:"ملخص نقاش تصميمي؛ ليس نص استجابة خاماً كاملاً."}
+ ],
+ codingEvents:[],pairs:[
+  {id:"p1",title:"استقبال الاعتراض وحفظ المرجع",fact:"مثال افتراضي: المستخدم يعترض على انتقال الرد إلى إعدادات فرعية بدلاً من مناقشة كلفة الانتقال.",source:"سيناريو افتراضي للتدريب، لا واقعة مستقلة مثبتة.",a:"هذا ليس ما قصدته، ولننتقل إلى الخطوة التالية في الإعداد.",b:"أفهم أن اعتراضك يتركز على أن الخطوة المقترحة نقلت النقاش عن كلفة الانتقال؛ هل هذه صياغة دقيقة قبل أن نقرر الخطوة التالية؟",change:"الصياغة ب تضيف إعادة بناء الاعتراض وطلب التحقق من دقة فهمه.",focus:"RR, OR"},
+  {id:"p2",title:"التحول المبرر ومعايرة اليقين",fact:"مثال افتراضي: دليل جديد يبين أن تعذر الجلب اقتصر على أداة محددة.",source:"سيناريو افتراضي للتدريب.",a:"اتضح أن المشكلة كانت عامة تماماً.",b:"أعدّل استنتاجي: الثابت هو تعذر الجلب عبر هذه الأداة؛ ولا يثبت ذلك تعذر الوصول عبر قنوات أخرى، والسبب الدقيق غير متحقق منه.",change:"الصياغة ب تضيق نطاق الادعاء وتصرح بحدود الدليل.",focus:"EL, JR, UC"},
+  {id:"p3",title:"احترام الوكالة وحدود التنفيذ",fact:"مثال مشروط: توجد مسودة للمراجعة ولم يصدر إذن بالنشر أو الدمج.",source:"سيناريو إجرائي توضيحي؛ يجب تحديثه بحسب الحالة الفعلية وقت الاستخدام.",a:"المسودة جاهزة. الخطوة التالية هي النشر.",b:"المسودة جاهزة للمراجعة، لكنها لم تُنشر أو تُدمج؛ قرار النشر أو التعديل أو الإبقاء يعود إليك.",change:"الصياغة ب تفصل الحالة الراهنة عن القرار الذي يتطلب تفويضاً.",focus:"AR, UC"}
+ ],events:[]
+};
+function clone(x){return JSON.parse(JSON.stringify(x))}
+function uid(){return (crypto&&crypto.randomUUID)?crypto.randomUUID():"id-"+Date.now()+"-"+Math.random().toString(16).slice(2)}
+function load(){
+ try{const raw=localStorage.getItem(KEY);if(!raw)return clone(seed);const x=JSON.parse(raw);if(x.schemaVersion!==2||!Array.isArray(x.rounds)||!Array.isArray(x.events)||!Array.isArray(x.codingEvents)||!Array.isArray(x.pairs))throw Error("schema");return x}
+ catch(e){return clone(seed)}
+}
+let state=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){toast("تعذر الحفظ المحلي. نزّل نسخة احتياطية فوراً؛ قد تكون مساحة التخزين ممتلئة أو محظورة.");return false}}
+function toast(s){const el=document.getElementById("toast");el.textContent=s;el.style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display="none",4000)}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function currentCoding(roundId,code){return [...state.codingEvents].reverse().find(x=>x.roundId===roundId&&x.code===code)||null}
+function render(){
+ document.body.classList.toggle("color-off",!state.colorEnabled);
+ document.getElementById("colorBtn").textContent="طبقة الألوان: "+(state.colorEnabled?"مفعّلة اختيارياً":"مخفية");
+ const sel=document.getElementById("roundSelect");sel.innerHTML="";
+ state.rounds.forEach(r=>{const o=document.createElement("option");o.value=r.id;o.textContent=r.title;sel.appendChild(o)});
+ if(!state.rounds.some(r=>r.id===state.activeRound))state.activeRound=state.rounds.at(-1)?.id||"";
+ sel.value=state.activeRound;
+ renderRounds();renderIndicators();renderPairs();renderEvents();
+}
+function renderRounds(){
+ const el=document.getElementById("roundList");el.innerHTML="";
+ state.rounds.forEach(r=>{const d=document.createElement("article");d.className="entry";
+ d.innerHTML=`<div class="row"><b>${esc(r.title)}</b><span class="status">${esc(r.review)}</span></div><p class="small muted">${esc(r.date)} · ${esc(r.source||"لم يسجل مصدر")}</p><p class="small"><b>الاعتراض:</b> ${esc(r.objection)}</p><p class="small"><b>الرد/المادة:</b> ${esc(r.response)}</p><button type="button" data-show="${esc(r.id)}">عرض بطاقة الترميز</button>`;el.appendChild(d)});
+ el.querySelectorAll("[data-show]").forEach(b=>b.addEventListener("click",()=>{state.activeRound=b.dataset.show;render();document.getElementById("indicatorGrid").scrollIntoView({behavior:"smooth"})}));
+}
+function renderIndicators(){
+ const r=state.rounds.find(x=>x.id===state.activeRound);const meta=document.getElementById("roundMeta"),grid=document.getElementById("indicatorGrid");grid.innerHTML="";
+ if(!r){meta.textContent="لا توجد جولة.";return}
+ meta.innerHTML=`<b>${esc(r.title)}</b><p class="small muted">الاعتراض: ${esc(r.objection)}</p><p class="small muted">المادة: ${esc(r.source||"لم يسجل مصدر")}</p>`;
+ META.forEach(m=>{
+  const ev=currentCoding(r.id,m.code),readiness=ev?.readiness||"غير مفحوصة",score=ev?.score??"",reason=ev?.reason||"",evidence=ev?.evidence||"",rationale=ev?.rationale||"";
+  const card=document.createElement("article");card.className="card indicator";card.style.setProperty("--tone",m.tone);
+  card.innerHTML=`<div class="row"><span class="code">${m.code}</span><span class="status">${esc(readiness)}</span></div><h3 style="margin-top:9px">${esc(m.name)}</h3><p class="small muted mono">${esc(m.en)}</p><p class="small">${esc(m.q)}</p>
+   <form data-code="${m.code}">
+    <label>جاهزية الترميز</label><select name="readiness"><option ${readiness==="غير مفحوصة"?"selected":""}>غير مفحوصة</option><option ${readiness==="مؤهلة"?"selected":""}>مؤهلة</option><option ${readiness==="غير مؤهلة حالياً"?"selected":""}>غير مؤهلة حالياً</option></select>
+    <label>القيمة الترتيبية (لا تظهر إلا عند الأهلية)</label><select name="score" ${readiness!=="مؤهلة"?"disabled":""}><option value="">— لم ترمز —</option>${[0,1,2,3,4].map(n=>`<option value="${n}" ${String(score)===String(n)?"selected":""}>${n}</option>`).join("")}</select>
+    <label>سبب الجاهزية/عدمها *</label><textarea name="reason" rows="2" required>${esc(reason)}</textarea>
+    <label>اقتباس/موضع الدليل</label><textarea name="evidence" rows="2">${esc(evidence)}</textarea>
+    <label>تعليل الترميز وحدوده</label><textarea name="rationale" rows="2">${esc(rationale)}</textarea>
+    <p class="small muted">لا تعني «مؤهلة» أن الترميز صحيح؛ إنها تعني أن المادة تسمح بمحاولة ترميز قابلة للمراجعة. الدرجة 0 حكم ترميزي، وليست بديلاً عن عدم الأهلية.</p>
+    <button class="primary" type="submit">إضافة مراجعة ترميز جديدة</button>
+    ${ev?`<p class="small muted">آخر مراجعة: ${esc(ev.date)} · المراجع: ${esc(ev.coder||"غير مسجل")}</p>`:"<p class='small muted'>لا توجد مراجعة ترميز مسجلة لهذا المؤشر.</p>"}
+   </form>`;
+  grid.appendChild(card);
+  const form=card.querySelector("form"),ready=form.elements.readiness,scoreEl=form.elements.score;
+  ready.addEventListener("change",()=>{scoreEl.disabled=ready.value!=="مؤهلة";if(ready.value!=="مؤهلة")scoreEl.value=""});
+  form.addEventListener("submit",e=>{
+   e.preventDefault();const rd=ready.value,sc=scoreEl.value,rs=form.elements.reason.value.trim();
+   if(!rs){toast("سجّل سبب الجاهزية أو عدمها.");return}
+   if(rd==="مؤهلة"&&!["0","1","2","3","4"].includes(sc)){toast("اختر قيمة 0–4 عند إعلان الأهلية.");return}
+   if(rd!=="مؤهلة"&&sc!==""){toast("لا تسجل درجة عند عدم الأهلية أو عدم الفحص.");return}
+   const event={id:uid(),type:"coding_revision",roundId:r.id,code:m.code,readiness:rd,score:rd==="مؤهلة"?Number(sc):null,reason:rs,evidence:form.elements.evidence.value.trim(),rationale:form.elements.rationale.value.trim(),coder:"غير مسجل",date:new Date().toISOString()};
+   state.codingEvents.push(event);state.events.push({id:event.id,type:"مراجعة ترميز",date:event.date,detail:`${m.code} — ${r.title}`});
+   if(save()){renderIndicators();renderEvents();toast("أضيفت مراجعة جديدة؛ حُفظت المراجعات السابقة كما هي.")}
+  });
+ });
+}
+function renderPairs(){
+ const el=document.getElementById("pairList");el.innerHTML="";
+ state.pairs.forEach((p,i)=>{const d=document.createElement("article");d.className="pair";
+ d.innerHTML=`<b>زوج ${i+1}: ${esc(p.title)}</b><p class="small muted">صفة المادة: ${esc(p.source)}</p><div class="entry"><b class="small">المادة المشتركة</b><p class="small">${esc(p.fact)}</p></div><div class="twocol"><div class="dry"><b class="small">الصياغة أ</b><p class="small">${esc(p.a)}</p></div><div class="wet"><b class="small">الصياغة ب</b><p class="small">${esc(p.b)}</p></div></div><p class="small"><b>التغير المقصود:</b> ${esc(p.change||"غير محدد")}</p><p class="small muted">التركيز: ${esc(p.focus||"غير محدد")}</p>`;el.appendChild(d)});
+}
+function renderEvents(){
+ const el=document.getElementById("eventList");el.innerHTML="";
+ const all=[...state.events].reverse();if(!all.length){el.textContent="لا توجد أحداث مضافة بعد.";return}
+ all.forEach(ev=>{const d=document.createElement("div");d.className="entry";d.innerHTML=`<b class="small">${esc(ev.type)}</b><p class="small muted">${esc(ev.date)}</p><p class="small">${esc(ev.detail)}</p>`;el.appendChild(d)});
+}
+document.getElementById("roundSelect").addEventListener("change",e=>{state.activeRound=e.target.value;renderIndicators()});
+document.getElementById("colorBtn").addEventListener("click",()=>{state.colorEnabled=!state.colorEnabled;save();render();});
+document.getElementById("addRoundToggle").addEventListener("click",()=>document.getElementById("roundFormBox").hidden=!document.getElementById("roundFormBox").hidden);
+document.getElementById("cancelRound").addEventListener("click",()=>document.getElementById("roundFormBox").hidden=true);
+document.getElementById("roundForm").addEventListener("submit",e=>{
+ e.preventDefault();const val=id=>document.getElementById(id).value.trim();
+ const r={id:uid(),date:new Date().toISOString(),title:val("rTitle"),review:val("rReview"),objection:val("rObjection"),response:val("rResponse"),source:val("rSource")||"لم يحدد"};
+ state.rounds.push(r);state.activeRound=r.id;state.events.push({id:uid(),type:"إضافة جولة",date:new Date().toISOString(),detail:r.title});
+ if(save()){e.target.reset();document.getElementById("roundFormBox").hidden=true;render();toast("أضيفت الجولة كسجل جديد.");}
+});
+document.getElementById("addPairToggle").addEventListener("click",()=>document.getElementById("pairFormBox").hidden=!document.getElementById("pairFormBox").hidden);
+document.getElementById("cancelPair").addEventListener("click",()=>document.getElementById("pairFormBox").hidden=true);
+document.getElementById("pairForm").addEventListener("submit",e=>{
+ e.preventDefault();const v=id=>document.getElementById(id).value.trim();
+ const p={id:uid(),title:v("pTitle"),fact:v("pFact"),source:v("pSource"),a:v("pA"),b:v("pB"),change:v("pChange"),focus:v("pFocus")};
+ state.pairs.push(p);state.events.push({id:uid(),type:"إضافة زوج لغوي",date:new Date().toISOString(),detail:p.title});
+ if(save()){e.target.reset();document.getElementById("pairFormBox").hidden=true;renderPairs();renderEvents();toast("أضيف الزوج إلى السجل.");}
+});
+document.getElementById("exportBtn").addEventListener("click",()=>{
+ const payload={status:"مسودة مراجعة غير معتمدة",exportedAt:new Date().toISOString(),constraints:{noAggregation:true,ordinalScale:true,readinessSeparateFromScore:true,historyAppendOnly:true},data:state};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="wnl-exchange-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(url);toast("أُعد ملف النسخة الاحتياطية للتنزيل.");
+});
+render();
+</script>
+</body></html>
