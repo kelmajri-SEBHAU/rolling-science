@@ -20,6 +20,7 @@
 - `alnatiq-lab.html` / `alnatiq-lab.js` / `alnatiq-lab.css` — local experiment-record interface for B-001/B-002.
 - `AI_VISITOR_PILOT.md` — pilot scope, evidence rules, safeguards, and acceptance criteria.
 - `alnatiq-research.html`, `harm-research.html`, `meaning-research.html`, and `flow-research.html` — four experimental research pages linked from the public landing page.
+- `alnatiq-symbiosis.html` — introductory page for the proposed Alnatiq Symbiotic Framework (النطيق), distinct from the speech-focused Alnatiq research track. The full founding proposal is in `../docs/projects/alnatiq-symbiosis/README.md`.
 - `research-pages.css` / `research-pages.js` — shared presentation, source display, and local-only negotiation-record interactions for the four experimental pages.
 - `../lab/negotiation-exchange/` — independent Arabic negotiation-exchange mockup with synthetic proposals, objections, open questions, a chart, table, and event log. It uses no external resources, network requests, cookies, analytics, or browser storage.
 
