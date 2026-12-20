@@ -1,0 +1,79 @@
+{
+  "record_id": "RS-LOSS-IP-AILOUNGE-001",
+  "record_version": "0.1",
+  "created_at": "2026-12-20",
+  "institution_id": "RS-ORG-AILOUNGE-001",
+  "institution_name": "AI Lounge",
+  "record_status": "CANDIDATE_UNDER_DIALOGUE",
+  "owner_decision": "PENDING_OWNER",
+  "knowledge_status": "REPORTED_USER_SUPPLIED",
+  "sources": [
+    {
+      "source_id": "USER_SUPPLIED_WELCOME_MESSAGE_2026-12-20",
+      "source_type": "user-provided transcription",
+      "date_received": "2026-12-20",
+      "claims": [
+        "Ryan Allis introduces himself as founder of AI Lounge and SaaSRise.",
+        "AI Lounge describes Community, Build, Learn, and AI Lounge Pro.",
+        "The message describes an AI Lounge MCP server and other product features.",
+        "The message states that AI Lounge Pro starts at USD 47 per month with a 14-day free trial.",
+        "The message states that the community has passed 10,000 members."
+      ],
+      "verification": "Not independently verified from the original live source."
+    },
+    {
+      "source_id": "USER_REPORTED_CAPSULE_SENT_2026-12-20",
+      "source_type": "user report",
+      "date_received": "2026-12-20",
+      "claim": "The user reports that the initial negotiation capsule was sent.",
+      "verification": "No reply from AI Lounge is recorded in this packet."
+    }
+  ],
+  "initial_price_reference": {
+    "amount": 47,
+    "currency": "USD",
+    "period": "per_month",
+    "qualifier": "starting_at",
+    "product": "AI Lounge Pro",
+    "trial_days": 14,
+    "price_type": "subscription_reference",
+    "knowledge_status": "REPORTED_USER_SUPPLIED",
+    "source_id": "USER_SUPPLIED_WELCOME_MESSAGE_2026-12-20",
+    "use_limit": "Reference price for the advertised Pro subscription only; not a valuation of AI Lounge, not an IP price, not a licensing fee, and not a partnership offer.",
+    "review_trigger": "Review after a dated pricing page and relevant raw public data are available in the repository cafe."
+  },
+  "institution_valuation": {
+    "status": "NOT_ESTABLISHED",
+    "reason": "No financial statements, ownership information, comparable transactions, revenue data, or valuation scope have been supplied."
+  },
+  "ip_negotiation_price": {
+    "status": "NOT_ESTABLISHED",
+    "reason": "No specific intellectual-property asset, rights bundle, territory, duration, exclusivity, risk allocation, or revenue model is under negotiation."
+  },
+  "research_dimensions": {
+    "negotiation_capacity_loss_DN": "Potential information, time, advice, resource, or alternative-set constraints affecting informed choice; not yet measured.",
+    "justice_loss_DJ": "Potential procedural, distributive, recognition, or remedy imbalance; not yet measured.",
+    "scientific_loss_DS": "Potential loss of research continuity, reuse, reproducibility, collaboration, or follow-on knowledge production; not yet measured."
+  },
+  "raw_data_intake": {
+    "status": "PENDING",
+    "requested_public_or_authorized_fields": [
+      "dated pricing page and plan inclusions",
+      "billing, renewal, cancellation, and regional price conditions",
+      "publicly documented platform fees or commissions",
+      "public aggregate usage, conversion, and retention metrics with definitions",
+      "member content and product ownership/licensing terms",
+      "creator revenue-share or marketplace terms, if applicable",
+      "withdrawal, export, objection, termination, and dispute procedures",
+      "MCP tool inventory, scopes, consent requirements, and revocation behavior"
+    ],
+    "privacy_rule": "Do not publish secrets, private contracts, personal data, invitation codes, or third-party information without authorization."
+  },
+  "limitations": [
+    "This is not a security audit or legal review.",
+    "No allegation of unfair dealing is made against AI Lounge.",
+    "The USD 47/month figure is an unverified user-supplied subscription reference.",
+    "No institution valuation or intellectual-property transaction price is calculated.",
+    "Missing data are unknown, not zero."
+  ]
+}
