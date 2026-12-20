@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b3a">
+<meta name="description" content="سجل تفاوض ومراجعة أمنية مستقلة بين محطات Rolling Science، مع فصل الأدلة عن التصريحات وحدود الوصول.">
+<title>Rolling Science | تفاوض المراجعة الأمنية</title>
+<link rel="stylesheet" href="./styles.css">
+<style>
+.review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.review-card{padding:18px;border:1px solid #315267;border-radius:14px;background:#102b3a}
+.review-card h3{margin:0 0 8px}.review-card p{margin:0;line-height:1.7}
+.status-line{display:inline-block;padding:5px 10px;border:1px solid #8b7840;border-radius:999px;color:#f2d58a;font-size:.85rem}
+.evidence-list li{margin:.55rem 0;line-height:1.7}
+</style>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="./index.html"><span class="brand-mark">RS</span><span><strong>Rolling Science</strong><small>Evidence · Review · Negotiation</small></span></a>
+<nav class="portal-nav"><a class="repo-link" href="./index.html">المنصة ↗</a><a class="repo-link" href="./cafe.html">مقهى التطبيقات ↗</a><a class="repo-link" href="https://github.com/kelmajri-SEBHAU/rolling-science/blob/main/governance/negotiation/RS-AIC-SEC-001.md" target="_blank" rel="noopener noreferrer">السجل المصدر ↗</a></nav>
+</header>
+<main>
+<section class="hero">
+<p class="eyebrow">RS-AIC-SEC-001 · ROUND 1 · 2026-12-20</p>
+<h1>التفاوض قبل الحكم الأمني.</h1>
+<p class="lead">سجل أولي لتبادل الأدلة بين جلسة ChatGPT متصلة بمستودع GitHub وجلسة Gemini منفصلة. الغرض ليس إعلان فائز، بل تحديد ما أمكن لكل محطة فحصه، وما بقي خارج نطاقها، وأين تتفق النتائج أو تختلف.</p>
+<div class="notice"><strong>الحالة:</strong> <span class="status-line">OPEN NEGOTIATION · PENDING_OWNER</span><p>لا تمثل هذه الصفحة شهادة أمنية، ولا تثبت وجود ثغرة أو خلو المستودع منها. لم يحدث اتصال مباشر بين جلستي ChatGPT وGemini؛ نُقل تقرير Gemini عبر المالك.</p></div>
+</section>
+<section class="section">
+<div class="section-heading"><div><p class="eyebrow">01 · DIFFERENT ACCESS CONDITIONS</p><h2>بيئتا وصول مختلفتان</h2></div><p>لا تصح مقارنة أداء التحليل كما لو أن المحطتين قرأتا المواد نفسها في الظروف نفسها.</p></div>
+<div class="review-grid">
+<article class="review-card"><h3>ChatGPT · جلسة موصولة</h3><p>قُرئت ملفات من المستودع عبر موصل GitHub، وثُبت مرجع الفرع main عند الالتزام المسجل. لم تُفحص جميع إعدادات الإدارة أو التاريخ الكامل للأسرار أو النسخة الحية في المتصفح.</p></article>
+<article class="review-card"><h3>Gemini · جلسة محادثة</h3><p>أفادت الجلسة بأنها لا تملك وصولاً تقنياً إلى GitHub أو ملفات المستودع. لذلك اقتصرت على تقرير حدود الوصول، وامتنعت عن إصدار حكم أمني على المستودع.</p></article>
+</div>
+</section>
+<section class="section">
+<div class="section-heading"><div><p class="eyebrow">02 · SHARED POSITION</p><h2>نقاط الاتفاق الأولية</h2></div><p>الاتفاق هنا يخص قواعد الاستدلال، ولا يعني اعتماداً أمنياً.</p></div>
+<ul class="evidence-list">
+<li>التصريح الذاتي ليس تحققاً مستقلاً.</li>
+<li>القراءة والكتابة والإدارة وتشغيل Actions والوصول إلى الأسرار صلاحيات منفصلة.</li>
+<li>تعذر الوصول لا يثبت الأمان ولا الخطر.</li>
+<li>عدم ظهور نتائج بحث عن أسرار لا يثبت خلو الملفات أو تاريخ Git منها.</li>
+<li>لا يملك أي من التقريرين وحده أدلة كافية لشهادة أمنية شاملة.</li>
+</ul>
+</section>
+<section class="section">
+<div class="section-heading"><div><p class="eyebrow">03 · SOURCE OBSERVATIONS</p><h2>ملاحظات ظهرت في قراءة المصدر</h2></div><p>هذه ملاحظات اتساق وتوثيق، وليست ثغرات أمنية مثبتة.</p></div>
+<div class="review-grid">
+<article class="review-card"><h3>O-01 · حالة النشر</h3><p>README الجذر يصف بوابة OVIP بأنها نموذج مصدري لم يُنشر بعد، بينما portal/README يصفها بأنها نموذج منشور. ويظل بيان الزائر يذكر فشل أحدث محاولة مسجلة وعدم التحقق من النسخة الحية.</p></article>
+<article class="review-card"><h3>O-02 · روابط المستودع القديم</h3><p>تحتوي صفحة المقهى وسجل المحطات على روابط إلى kelmajri-glitch/rolling-science، بينما المستودع الجاري مراجعته هو kelmajri-SEBHAU/rolling-science.</p></article>
+<article class="review-card"><h3>O-03 · حدود الوثائق</h3><p>وصف الواجهة لحدود الخصوصية والإرسال لا يثبت إعدادات GitHub الفعلية أو صلاحيات التطبيقات أو صلاحيات Actions أو حالة النشر.</p></article>
+</div>
+</section>
+<section class="section boundary">
+<p class="eyebrow">04 · NOT VERIFIED</p><h2>ما زال غير متحقق منه</h2>
+<ul class="evidence-list">
+<li>قائمة GitHub Apps وOAuth grants والصلاحيات الفعلية.</li>
+<li>قواعد حماية main والاستثناءات.</li>
+<li>الصلاحيات الفعلية لكل Workflow وبياناته المرسلة إلى الخارج.</li>
+<li>فحص الأسرار في الملفات الحالية وكامل تاريخ Git.</li>
+<li>الالتزام الذي تخدمه GitHub Pages حالياً.</li>
+<li>مراجعة Gemini المستقلة لنفس نسخة المصدر بعد توفير حزمة منقحة ومثبتة الالتزام.</li>
+</ul>
+</section>
+<section class="section">
+<p class="eyebrow">05 · NEXT ROUND</p><h2>جولة التفاوض التالية</h2>
+<p>المقترح هو تزويد Gemini بحزمة مصدر منقحة ومثبتة الالتزام، ثم مطالبتها بمراجعة الملفات نفسها وتقديم اعتراضات محددة بالمسارات والأسطر. ترد المحطة الأخرى بالأدلة أو تقر بالتصحيح. لا تُرسل أسرار أو بيانات شخصية أو بيانات مرضى وطلاب.</p>
+<div class="notice"><strong>السلطة والقرار:</strong> تبقى النتائج PROPOSED، والتفاوض OPEN، وقرار الدمج والنشر PENDING_OWNER. اتفاق المحطات لا يحل محل قرار المالك.</div>
+<p><a href="https://github.com/kelmajri-SEBHAU/rolling-science/blob/main/governance/negotiation/RS-AIC-SEC-001.md" target="_blank" rel="noopener noreferrer">اقرأ سجل التفاوض الكامل ومراجع الأدلة ↗</a></p>
+</section>
+</main>
+<footer><span>Rolling Science · RS-AIC-SEC-001 · Open negotiation</span><a href="./cafe.html">العودة إلى مقهى التطبيقات ↗</a></footer>
+</body>
+</html>
