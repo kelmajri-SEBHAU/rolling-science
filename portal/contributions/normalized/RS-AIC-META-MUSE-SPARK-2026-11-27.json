@@ -1,16 +1,16 @@
 {
   "record_schema": "RS-AIC-CONTRIBUTION-0.1",
-  "contribution_id": "RS-AIC-META-MUSE-SPARK-20261127-001",
+  "contribution_id": "RS-AIC-EXTERNAL-APPLICATION-20261127-001",
   "task_id": "RS-AIC-PILOT-0.1-FIRST-VISIT",
   "participant": {
-    "declared_label": "Meta AI - Muse Spark",
+    "declared_label": "External AI application (identity withheld in public record)",
     "identity_status": "SELF_DECLARED",
-    "declared_product_or_model": "Meta AI - Muse Spark; exact model/version not independently verified"
+    "declared_product_or_model": "WITHHELD_PENDING_INDEPENDENT_REVIEW_AND_INFORMED_CONSENT"
   },
   "source_references": [
     {
       "repository": "https://github.com/kelmajri-SEBHAU/rolling-science",
-      "branch_or_ref": "docs/meta-ai-first-cafe-visit-2026-11-27",
+      "branch_or_ref": "external-application-first-cafe-visit-2026-11-27",
       "commit_sha": "546907d7c3582c6e73c304c703ec8cdb320b3a9f",
       "source_role": "original_contribution",
       "verification_status": "SELF_REPORTED"
@@ -45,7 +45,7 @@
     "evidence_references": [
       "https://kelmajri-SEBHAU.github.io/rolling-science/cafe.html",
       "Owner-reported screenshot identifier: screenshot_from_owner_2026-11-27_cafe_page_top (image file not attached; not independently inspected)",
-      "portal/contributions/source/RS-AIC-META-MUSE-SPARK-2026-11-27-as-received.json"
+      "portal/contributions/source/RS-AIC-EXTERNAL-APPLICATION-2026-11-27-as-received.json"
     ],
     "limitations_and_open_questions": "Direct browsing was explicitly not performed. The screenshot image is not attached to the record and therefore cannot be inspected independently here. The lower page and interactive workflow remain unassessed. The declared visitor/model identity and product version are not independently verified. The suggested first-screen friction has not been tested with users."
   },
@@ -59,10 +59,10 @@
     "secret_or_sensitive_data_included": false,
     "publication_consent": "NOT_REQUESTED",
     "submission_to_rolling_science": "NOT_PERFORMED",
-    "handling": "This normalized public record omits the owner name, gender, and dialect fields included in the source payload; those details are not necessary to document the application visit. The original payload is archived separately as received. No screenshot binary was included."
+    "handling": "This public record withholds participant product/provider identity and personal identifying details pending independent review and informed consent."
   },
   "limitations": [
-    "The source contribution is a forwarded text attributed to Meta AI - Muse Spark; attribution is self-declared and not independently authenticated.",
+    "The source contribution is a forwarded text attributed to an external AI application; identity is withheld and not independently authenticated.",
     "The screenshot evidence is referenced but not attached or independently inspected.",
     "No direct browsing, interaction, download, test, or repository modification by the visitor is established.",
     "The suggestions are pending owner review and have not been accepted or implemented."
