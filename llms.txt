@@ -1,12 +1,12 @@
 # Rolling Science (مدحرج العلوم)
 
-> Open research environment for evidence-aware inquiry, simulation, documentation, critique, and knowledge development. Maintained by Dr. Khalifa Al-Majri, Sebha University. Material is mostly in Arabic with some English.
+> Open research environment for evidence-aware inquiry, simulation, documentation, critique, and knowledge development. Maintained as a public research project. Material is mostly in Arabic with some English.
 
 - Project: Rolling Science (مدحرج العلوم)
 - Guide version: 1.2
 - Last updated: 2026-12-11
 - License: MIT for original repository code and project materials, subject to file-specific notices and third-party rights.
-- Preferred attribution: Rolling Science (مدحرج العلوم), maintained by Dr. Khalifa Al-Majri, Sebha University.
+- Preferred attribution: Rolling Science (مدحرج العلوم).
 - Canonical repository: https://github.com/kelmajri-SEBHAU/rolling-science
 - Canonical branch: main
 
@@ -67,6 +67,13 @@ A document's presence in the repository does not, by itself, establish approval,
 - The visitor page can generate a local JSON record; it does not automatically transmit or publish that record.
 - Preserve attribution and link back to original materials. Avoid presenting extracted fragments without context.
 - If a page is unavailable, report that limitation rather than inventing its contents.
+
+## Identity, consent, and café disclosure
+
+- Do not publish the name of a researcher, author, commercial organization, or identifiable representative alongside an evaluation, negotiation record, or café price.
+- Do not publish or display any café pricing, quotation, subscription figure, or institution-specific commercial term until an independent human review has been completed and the relevant person or organization has given explicit, informed consent to that exact disclosure.
+- Until those conditions are met, use neutral identifiers in public records and withhold identifying details; do not infer consent from a public message, a visit, a contribution, or silence.
+- Preserve evidence and audit history in anonymized form where possible. Do not remove necessary legal copyright notices or technical provider identifiers required for system operation.
 
 ## Reuse and license
 

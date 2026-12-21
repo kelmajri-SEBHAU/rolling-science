@@ -1,9 +1,9 @@
 {
-  "record_id": "RS-LOSS-IP-AILOUNGE-001",
+  "record_id": "RS-LOSS-IP-ANON-001",
   "record_version": "0.2",
   "created_at": "2026-12-20",
-  "institution_id": "RS-ORG-AILOUNGE-001",
-  "institution_name": "AI Lounge",
+  "institution_id": "RS-ORG-ANON-001",
+  "institution_name": "WITHHELD_PENDING_CONSENT",
   "record_status": "CANDIDATE_UNDER_DIALOGUE",
   "owner_decision": "PENDING_OWNER",
   "method_status": "INDICATORS_FLOATING",
@@ -14,10 +14,10 @@
       "source_type": "user-provided transcription",
       "date_received": "2026-12-20",
       "claims": [
-        "Ryan Allis introduces himself as founder of AI Lounge and SaaSRise.",
-        "AI Lounge describes Community, Build, Learn, and AI Lounge Pro.",
-        "The message describes an AI Lounge MCP server and other product features.",
-        "The message states that the community has passed 10,000 members."
+        "A representative introduces themselves as founder of an anonymized commercial entity and another commercial entity.",
+        "The anonymized entity describes community, build, learn, and subscription services.",
+        "The message describes an MCP interface and other product features.",
+        "The message states a community membership count; the figure is withheld in this public record."
       ],
       "verification": "Not independently verified from the original live source."
     },
@@ -26,7 +26,7 @@
       "source_type": "user report",
       "date_received": "2026-12-20",
       "claim": "The user reports that the initial negotiation capsule was sent.",
-      "verification": "No reply from AI Lounge is recorded in this packet."
+      "verification": "No reply from the anonymized commercial entity is recorded in this packet."
     }
   ],
   "indicator_fields": [
@@ -119,8 +119,8 @@
     "Do not compare records unless definitions, units, periods, and contexts are sufficiently aligned."
   ],
   "commercial_subscription_price": {
-    "status": "OUT_OF_SCOPE_AS_A_RESEARCH_VALUE",
-    "note": "The welcome message contained a subscription figure for AI Lounge Pro. It is not a negotiation-loss indicator, institutional valuation, IP value, or communication price. It is intentionally excluded from the indicator dataset."
+    "status": "WITHHELD_PENDING_INDEPENDENT_REVIEW_AND_INFORMED_CONSENT",
+    "note": "Commercial prices, subscription figures, and offers are excluded from this public record until independent human review and explicit informed consent for the exact disclosure."
   },
   "raw_data_intake": {
     "status": "PENDING",
@@ -138,7 +138,7 @@
   },
   "limitations": [
     "This is not a security audit or legal review.",
-    "No allegation of unfair dealing is made against AI Lounge.",
+    "No allegation of unfair dealing is made against the anonymized entity.",
     "No indicator has been validated or weighted.",
     "No composite score or monetary valuation is calculated.",
     "Missing data are unknown, not zero."

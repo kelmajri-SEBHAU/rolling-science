@@ -7,9 +7,9 @@
 
 ## Purpose and scope
 
-This guide prepares the Application Introspection Café (AIC) to receive visits from the requested group stations: Gemini, DeepSeek, Lusha, Mistral, Perplexity, and Kimi. ChatGPT and Microsoft Copilot are included because the café already has initial participant records for them. The machine-readable status is in [`station-connection-registry.json`](station-connection-registry.json).
+This guide prepares the Application Introspection Café (AIC) to receive visits from the requested group stations: the requested application stations. Existing café records are treated as anonymized participant records. The machine-readable status is in [`station-connection-registry.json`](station-connection-registry.json).
 
-A station name in the registry is an onboarding request or an existing café record, not proof of identity, provider affiliation, connection, capability, or permission. In particular, the label **Lusha** is recorded as supplied by the owner; its intended product, access mode, and GitHub integration must be confirmed before capability claims are made.
+A station name in the registry is an onboarding request or an existing café record, not proof of identity, provider affiliation, connection, capability, or permission. Any participant label is provisional and must not be treated as verified identity, provider affiliation, product, access mode, or GitHub integration before independent confirmation.
 
 This preparation separates three things:
 
@@ -24,7 +24,7 @@ The café does not grant GitHub write access. Reading the public repository or f
 - The café page, machine-readable visitor manifest, and local contribution form exist in `portal/`.
 - The café form does not automatically upload a contribution. The optional GitHub issue route is public and requires a GitHub account.
 - The visitor manifest records the live Pages revision as **UNVERIFIED** and the latest deployment attempt as failed. Confirm the current public page and deployed revision before inviting stations to a live visit; a repository file alone is not evidence that the site is reachable.
-- A Gemini-specific, owner-gated GitHub Actions workflow and setup guide exist. The setup record says owner-side GitHub App configuration and end-to-end operation remain unverified.
+- A station-specific, owner-gated GitHub Actions workflow and setup guide exist. The setup record says owner-side GitHub App configuration and end-to-end operation remain unverified.
 - The station parity protocol `governance/protocols/RS-STATION-PARITY-001/v0.2-DRAFT.md` remains a draft, not an approved grant of access.
 
 These observations describe repository material, not the current configuration of external products or GitHub account settings.
@@ -44,7 +44,7 @@ These observations describe repository material, not the current configuration o
 When a station is explicitly approved to perform code work:
 
 1. Configure a distinct, revocable identity for that station where the provider supports it. A dedicated GitHub App is preferred for a separately attributable bot identity. If the integration uses a person's OAuth or PAT, record that actions use the person's identity; do not call it an independent station identity.
-2. Limit the integration to `kelmajri-glitch/rolling-science`. Start with repository `Metadata: read`, `Contents: read and write`, and `Pull requests: read and write`. Add `Issues: read and write` only if the approved workflow needs issue commands. Do not grant Administration, Actions, Workflows, secrets, or organization permissions for ordinary branch-and-PR work.
+2. Limit the integration to `kelmajri-sebhau/rolling-science`. Start with repository `Metadata: read`, `Contents: read and write`, and `Pull requests: read and write`. Add `Issues: read and write` only if the approved workflow needs issue commands. Do not grant Administration, Actions, Workflows, secrets, or organization permissions for ordinary branch-and-PR work.
 3. Keep private keys, tokens, and provider API keys in the provider's secure credential store or GitHub Actions secrets. Never put them in the repository, this portal, public issues, prompts, or contribution records.
 4. Require work on a named feature branch and a draft PR. Do not allow direct writes to the default branch, self-approval, auto-merge, deployment, or release as part of café onboarding.
 5. Verify the actual branch ruleset, required review, and app bypass list. A prompt or workflow instruction is not technical enforcement; repository-level `Contents: write` is not a path-level sandbox.
@@ -73,7 +73,7 @@ Before declaring the group café ready:
 
 - [ ] Verify the live café URL and exact deployed revision in a browser.
 - [ ] Keep the station registry current without upgrading requested stations to connected or verified without evidence.
-- [ ] Confirm the product/provider and supported connection method for each station; especially clarify what the owner means by Lusha before assigning it a technical integration.
+- [ ] Confirm the participant's declared product/provider and supported connection method before assigning any technical integration.
 - [ ] Decide separately whether each station is a read-only visitor or an authorized coding contributor.
 - [ ] For each coding contributor, complete owner-side app/credential setup and the acceptance checks above.
 - [ ] Verify branch protections and review requirements in GitHub settings.

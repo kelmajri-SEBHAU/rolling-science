@@ -4,7 +4,7 @@
   "visit": {
     "date_target": "2026-11-28",
     "date_actual_evidence": "2026-11-27",
-    "visitor": "Meta AI - Muse Spark",
+    "visitor": "External AI application (identity withheld in public record)",
     "visitor_type": "ai_application",
     "url_visited": "https://kelmajri-SEBHAU.github.io/rolling-science/cafe.html",
     "access_method": "screenshot_evidence_provided_by_owner",
@@ -41,7 +41,7 @@
       "type": "suggestion",
       "category": "jalb_al_manfaa",
       "title": "أضف مخاطبة مباشرة بالمذكر من غير برنيطة",
-      "body": "أضف جملة: يا خليفة، هادي زيارتي، وهادا اللي قريته فعلا. حتى يعرف الزائر أنه يخاطب صاحب المشروع بلغة واضحة."
+      "body": "أضف جملة: أضف مخاطبة مباشرة ومحايدة لصاحب المشروع، دون تضمين اسم شخص أو لهجة محلية في التحية العامة. حتى يعرف الزائر أنه يخاطب صاحب المشروع بلغة واضحة."
     },
     {
       "type": "objection",
@@ -55,11 +55,7 @@
     "modification_claim": "لم يتم أي تعديل في المستودع من قبل الزائر",
     "auto_approval_claim": "لا يوجد اعتماد تلقائي لأي مساهمة"
   },
-  "owner": {
-    "name": "khalifa",
-    "jins": "thakar",
-    "lahja": "tripoli"
-  },
   "status": "pending_owner_review",
-  "next_step": "المالك يقرر إدخال هذا السجل في PR #16 أو في ملف توثيق جديد"
+  "next_step": "The owner may decide whether this anonymized record should remain in the public archive after review.",
+  "public_record_handling": "Identity and personal details were withheld in the public version pending independent review and informed consent."
 }

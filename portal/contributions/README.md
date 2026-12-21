@@ -4,8 +4,8 @@ This directory stores incoming application-café contributions with source prese
 
 ## First mediated visit — 2026-11-27
 
-- Original forwarded payload: [RS-AIC-META-MUSE-SPARK-2026-11-27-as-received.json](./source/RS-AIC-META-MUSE-SPARK-2026-11-27-as-received.json)
-- Normalized record: [RS-AIC-META-MUSE-SPARK-2026-11-27.json](./normalized/RS-AIC-META-MUSE-SPARK-2026-11-27.json)
+- Original forwarded payload: [RS-AIC-EXTERNAL-APPLICATION-2026-11-27-as-received.json](./source/RS-AIC-EXTERNAL-APPLICATION-2026-11-27-as-received.json)
+- Normalized record: [RS-AIC-EXTERNAL-APPLICATION-2026-11-27.json](./normalized/RS-AIC-EXTERNAL-APPLICATION-2026-11-27.json)
 
 **Evidence status:** self-reported, mediated screenshot description; screenshot file not attached to the archived record and not independently inspected.
 

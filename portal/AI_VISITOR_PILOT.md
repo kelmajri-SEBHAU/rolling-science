@@ -3,7 +3,7 @@
 **Version:** 0.1  
 **Status:** Draft — pending owner review, merge, and deployment  
 **Target first visit:** 2026-11-28  
-**Initial invitee:** Meta AI (self-identification only; no affiliation or capability is assumed)  
+**Initial invitee:** the external AI application (self-identification only; no affiliation or capability is assumed)  
 **Scope:** Public read, contribution, criticism, and proposal. No repository write authority.
 
 ## Purpose
@@ -60,7 +60,7 @@ The default role is read-only. Participation does not authorize edits, workflow 
 
 Ask the invited application to identify itself only as it is able to, inspect the portal and a small number of public source files, identify one strength, one weakness, and one unresolved question grounded in sources, propose one practical improvement and a way to test it, state what it could not access or execute, and return a structured contribution record.
 
-No claim should be made that Meta AI has visited until a visit record, safe evidence references, or other inspectable output is received.
+No claim should be made that the external AI application has visited until a visit record, safe evidence references, or other inspectable output is received.
 
 ## Acceptance criteria for the pilot
 
@@ -77,14 +77,14 @@ A successful visit does not prove general understanding, model reliability, or p
 
 ## Deployment note
 
-The existing OVIP deployment workflow is manually dispatched. This draft must be reviewed and merged, then the portal must be deployed and its public URL checked before the first visit is invited. A GitHub Pages workflow run is not, by itself, evidence that the deployed page is reachable from Meta AI's environment.
+The existing OVIP deployment workflow is manually dispatched. This draft must be reviewed and merged, then the portal must be deployed and its public URL checked before the first visit is invited. A GitHub Pages workflow run is not, by itself, evidence that the deployed page is reachable from the external AI application's environment.
 
 ## First forwarded visitor contribution — 2026-11-27
 
-A contribution attributed to **Meta AI - Muse Spark** was received through the project owner. It is archived in two forms:
+A contribution attributed to **the external AI application (identity withheld in the public record)** was received through the project owner. It is archived in two forms:
 
-- Original payload as received: [source record](./contributions/source/RS-AIC-META-MUSE-SPARK-2026-11-27-as-received.json)
-- Normalized record using `RS-AIC-CONTRIBUTION-0.1`: [normalized record](./contributions/normalized/RS-AIC-META-MUSE-SPARK-2026-11-27.json)
+- Original payload as received: [source record](./contributions/source/RS-AIC-EXTERNAL-APPLICATION-2026-11-27-as-received.json)
+- Normalized record using `RS-AIC-CONTRIBUTION-0.1`: [normalized record](./contributions/normalized/RS-AIC-EXTERNAL-APPLICATION-2026-11-27.json)
 
 **Evidence classification:** mediated screenshot description supplied by the owner; not direct browsing by the visitor. The screenshot binary was not attached to the archived contribution and has not been independently inspected in this record. The visitor's own statement says it did not browse the URL directly, interact with the page controls, download a contribution record, or modify the repository.
 
