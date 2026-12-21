@@ -1,11 +1,9 @@
 {
   "guide_id": "rolling-science-agent-guide",
-  "guide_version": "1.2",
-  "last_updated": "2026-12-11",
+  "guide_version": "1.3",
+  "last_updated": "2026-12-21",
   "project": "Rolling Science (مدحرج العلوم)",
-  "maintainer": "Dr. Khalifa Al-Majri",
-  "institution": "Sebha University",
-  "preferred_attribution": "Rolling Science (مدحرج العلوم), maintained by Dr. Khalifa Al-Majri, Sebha University.",
+  "preferred_attribution": "Rolling Science (مدحرج العلوم).",
   "license": {
     "name": "MIT",
     "applies_to": "Original repository code and project materials unless a file states otherwise.",
@@ -137,5 +135,11 @@
     "automatic_submission": false,
     "automatic_repository_write": false
   },
-  "source_guide": "../llms.txt"
+  "source_guide": "../llms.txt",
+  "public_disclosure_policy": {
+    "researcher_and_organization_names": "Do not publicly identify researchers, authors, commercial organizations, or their representatives in evaluation, negotiation, or café-pricing records without independent human review and explicit informed consent.",
+    "pricing": "Do not publicly display café prices, quotations, subscription figures, or institution-specific commercial terms until independent human review and explicit informed consent for the exact disclosure.",
+    "interim_handling": "Use neutral identifiers and withhold identifying details. A public message, visit, contribution, or lack of objection is not consent.",
+    "legal_and_technical_exceptions": "Retain required copyright notices and technical identifiers where removal would invalidate licensing or break a documented integration."
+  }
 }
