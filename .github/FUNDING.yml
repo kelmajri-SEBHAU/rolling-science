@@ -1,0 +1,41 @@
+# Funding channels supported by GitHub.
+#
+# ROLLING SCIENCE — FUNDING GOVERNANCE
+#
+# Funding channels are intentionally inactive until their eligibility,
+# beneficiary, terms, and accountability arrangements have been reviewed.
+#
+# Enabling a channel does not imply acceptance of unrestricted funding,
+# transfer of research authority, or endorsement of a funder's position.
+#
+# Any support arrangement must preserve:
+# - The project's intellectual and research independence.
+# - Transparent disclosure of financial and non-financial obligations.
+# - Fair allocation of benefits, costs, and risks.
+# - The right to question, review, and challenge proposed terms.
+# - Proportionate and clearly defined rights of access, use, and withdrawal.
+#
+# Funding, sponsorship, incubation, partnership, and investment are
+# distinct relationships and must not be treated as interchangeable.
+#
+# The terms of each arrangement require separate review and agreement.
+# This file only identifies support channels; it does not establish
+# or enforce those terms.
+#
+# These principles are further developed in the project's funding policy.
+
+# These are supported funding model platforms
+
+github: # Add only an eligible and approved GitHub Sponsors username.
+patreon: # Add only after reviewing the platform and account terms.
+open_collective: # Add only after confirming the beneficiary and fiscal arrangements.
+ko_fi: # Add only after reviewing the platform and account terms.
+tidelift: # Add only after confirming package eligibility and terms.
+community_bridge: # Add only after confirming project eligibility.
+liberapay: # Add only after confirming the beneficiary and account terms.
+issuehunt: # Add only after reviewing the platform and account terms.
+lfx_crowdfunding: # Add only after confirming current platform support and eligibility.
+polar: # Add only after reviewing the platform and account terms.
+buy_me_a_coffee: # Add only after reviewing the platform and account terms.
+thanks_dev: # Add only after reviewing the platform and account terms.
+custom: # Add only to published, reviewed, and approved support-policy destinations.
