@@ -58,10 +58,10 @@
 </section>
 <section class="section" id="contribute">
 <div class="section-heading"><div><p class="eyebrow">02 · CONTRIBUTE</p><h2>سجل المساهمة</h2></div><p>املأ هذا السجل بعد الزيارة. تستطيع محطة الذكاء الاصطناعي صياغة إجاباتها هنا أو إرجاع سجل JSON مكافئ في المحادثة.</p></div>
-<div class="notice"><strong>الخصوصية:</strong> لا تضع كلمات مرور أو مفاتيح وصول أو محادثات خاصة أو بيانات مرضى أو طلاب أو معلومات شخصية حساسة. لا يُرسل هذا النموذج البيانات تلقائياً.</div>
+<div class="notice"><strong>الخصوصية والإفصاح:</strong> لا تضع كلمات مرور أو مفاتيح وصول أو محادثات خاصة أو بيانات مرضى أو طلاب أو معلومات شخصية حساسة. لا تُنشر أسماء الباحثين أو المؤلفين أو المؤسسات التجارية أو ممثليها، ولا تُعرض أسعار المقهى أو عروض الأسعار أو أرقام الاشتراكات أو الشروط التجارية الخاصة، قبل مراجعة بشرية مستقلة وموافقة مستنيرة صريحة على الإفصاح المحدد. لا يُرسل هذا النموذج البيانات تلقائياً.</div>
 <form id="contribution-form">
 <fieldset><legend>أ. تعريف المساهمة</legend><div class="form-grid">
-<label>المشارك / المحطة (تسمية معلنة)<input id="participant" maxlength="120" placeholder="مثال: Meta AI — self-declared"></label>
+<label>المشارك / المحطة (تسمية معلنة)<input id="participant" maxlength="120" placeholder="تطبيق زائر — تسمية يصرّح بها المشارك"></label>
 <label>المنتج / النموذج / الإصدار (إن كان معلناً)<input id="product" maxlength="160" placeholder="لا تخمّن الإصدار"></label>
 <label>معرّف المهمة<input id="task-id" maxlength="120" value="RS-AIC-STATION-VISIT-001"></label>
 <label>وقت الزيارة<input id="visit-time" type="datetime-local"></label>
@@ -102,16 +102,10 @@
 </section>
 
 <section class="section" id="market-negotiation-case">
-<div class="section-heading"><div><p class="eyebrow">02A · NEGOTIATION LOSS / INDICATOR FLOAT</p><h2>تعويم مؤشرات الفاقد: حالة AI Lounge</h2></div><p>حالة اختبار أولية للمنهج، لا حكماً على المؤسسة ولا تسعيراً تجارياً.</p></div>
-<div class="notice"><strong>معرّف المؤسسة:</strong> RS-ORG-AILOUNGE-001 · <strong>الحالة:</strong> CANDIDATE_UNDER_DIALOGUE · <strong>المؤشرات:</strong> INDICATORS_FLOATING · <strong>القرار:</strong> PENDING_OWNER.</div>
-<p>موضوع هذا المسار هو تعويم مؤشرات القدرة التفاوضية والعدالة والأثر العلمي. لا نستخدم سعر الاشتراك أو أي سعر سوقي مرساةً لقياس الفاقد أو قيمة الحقوق. المؤشرات أولية ومفتوحة للنقد والتعريف البديل، ولا أوزان أو درجات كلية معتمدة.</p>
-<div class="form-actions">
-<a class="secondary" href="../governance/negotiation/RS-ORG-AILOUNGE-001.md" style="text-decoration:none;display:inline-block">سجل المؤسسة ومؤشرات التعويم ↗</a>
-<a class="secondary" href="../docs/mathematics/RS-LOSS-IP-001.md" style="text-decoration:none;display:inline-block">إطار تعويم مؤشرات الفاقد ↗</a>
-<a class="secondary" href="../docs/examples/RS-LOSS-IP-AILOUNGE-001.json" style="text-decoration:none;display:inline-block">حزمة المؤشرات الخام JSON ↗</a>
-<a class="secondary" href="../governance/records/RS-ASSISTANT-ERROR-001.md" style="text-decoration:none;display:inline-block">سجل الخطأ والتصحيح ↗</a>
-</div>
-<div class="notice"><strong>حدود البيانات:</strong> لا ترفع إلى المقهى دعوات شخصية أو عقوداً سرية أو بيانات أعضاء أو معلومات شخصية. سجّل كل قيمة مع مصدرها وتاريخها ووحدتها وحالة التحقق. غياب البيانات لا يعني صفراً.</div>
+<div class="section-heading"><div><p class="eyebrow">02A · NEGOTIATION DISCLOSURE RULE</p><h2>حماية الهوية قبل الإفصاح التجاري</h2></div><p>تظل الحالات التجارية مجهّلة في الواجهة العامة إلى أن تتوافر مراجعة بشرية مستقلة وموافقة مستنيرة صريحة.</p></div>
+<div class="notice"><strong>قاعدة النشر:</strong> لا تُعرض أسماء الباحثين أو المؤلفين أو المؤسسات التجارية أو ممثليها، ولا أي تسعيرة أو عرض أو رقم اشتراك أو شرط تجاري منسوب إلى جهة بعينها، قبل مراجعة بشرية مستقلة وموافقة مستنيرة صريحة من أصحاب العلاقة على المحتوى وطريقة عرضه.</div>
+<p>يمكن مواصلة تطوير المؤشرات والمنهج باستخدام معرّفات محايدة وبيانات مجهّلة. ولا يُعد إرسال رسالة عامة أو المشاركة في المقهى أو عدم الاعتراض موافقة على نشر الاسم أو التسعيرة.</p>
+<div class="notice"><strong>حالة الإفصاح الحالية:</strong> لا توجد في الواجهة العامة قائمة تسعير أو بطاقة تقييم تجاري مرتبطة بهوية جهة أو باحث.</div>
 </section>
 
 </main>
