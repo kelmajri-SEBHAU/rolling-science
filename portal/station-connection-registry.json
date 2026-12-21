@@ -37,10 +37,8 @@
       "station_connection_status": "NOT_ASSESSED",
       "github_write_status": "NOT_GRANTED_BY_AIC",
       "identity_status": "WITHHELD_PENDING_INDEPENDENT_REVIEW_AND_INFORMED_CONSENT",
-      "repository_evidence": [
-        "docs/projects/solhai-dss/introspection-cafe/observations/CHATGPT_POST_INJECTION_OBSERVATION_001.md"
-      ],
-      "notes": "An existing café observation is not evidence of a reusable GitHub connector or write permission."
+      "repository_evidence": [],
+      "notes": "An anonymized café record is not evidence of a reusable GitHub connector or write permission."
     },
     {
       "station_id": "station-02",
@@ -49,10 +47,8 @@
       "station_connection_status": "NOT_ASSESSED",
       "github_write_status": "NOT_GRANTED_BY_AIC",
       "identity_status": "WITHHELD_PENDING_INDEPENDENT_REVIEW_AND_INFORMED_CONSENT",
-      "repository_evidence": [
-        "docs/projects/solhai-dss/introspection-cafe/observations/COPILOT_SELF_REFLECTION_001.md"
-      ],
-      "notes": "An existing self-reflection is not evidence of a repository connector or write permission."
+      "repository_evidence": [],
+      "notes": "An anonymized self-reflection record is not evidence of a repository connector or write permission."
     },
     {
       "station_id": "station-03",
@@ -61,11 +57,8 @@
       "station_connection_status": "DOCUMENTED_CONFIGURATION_UNVERIFIED",
       "github_write_status": "NOT_GRANTED_BY_AIC",
       "identity_status": "WITHHELD_PENDING_INDEPENDENT_REVIEW_AND_INFORMED_CONSENT",
-      "repository_evidence": [
-        "docs/GEMINI_STATION_SETUP.md",
-        ".github/workflows/gemini-station.yml"
-      ],
-      "notes": "A station-specific workflow is present; the setup record says the owner-side App, Actions configuration, and end-to-end operation remain unverified."
+      "repository_evidence": [],
+      "notes": "A station-specific workflow is documented; owner-side configuration and end-to-end operation remain unverified."
     },
     {
       "station_id": "station-04",
