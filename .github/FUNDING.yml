@@ -1,41 +1,65 @@
-# Funding channels supported by GitHub.
+# Rolling Science — Informed Support Configuration
+# STATUS: DRAFT / NOT ACTIVATED
+# Do not uncomment a channel until every pre-activation gate is documented
+# and reviewed in a Pull Request. This file does not enforce those gates.
 #
-# ROLLING SCIENCE — FUNDING GOVERNANCE
+# Governance:
+# - Comments are not displayed in GitHub's Sponsor button interface.
+# - Read docs/funding-policy.md before proposing channel activation.
+# - Verify current GitHub open-source funding rules; this is not a general
+#   route for advertising, political, community, or charitable fundraising.
 #
-# Funding channels are intentionally inactive until their eligibility,
-# beneficiary, terms, and accountability arrangements have been reviewed.
+# Safeguards (provisional):
+# - Support does not purchase authority over research questions, methods,
+#   conclusions, criticism, or independent review.
+# - Mutual protection addresses project-side capture and supporter-side
+#   opacity, misuse, misleading reporting, and undisclosed conflicts.
+# - Incubation requires published allocation rules, an appeal path,
+#   proportionate accountability, and a clean exit.
+# - Applications/AI may receive technical attribution; legal and financial
+#   responsibility remains with an authorized human or legal entity.
+# - Contributions, donations, sponsorship, partnerships, incubation, and
+#   investment are distinct arrangements.
 #
-# Enabling a channel does not imply acceptance of unrestricted funding,
-# transfer of research authority, or endorsement of a funder's position.
+# Risk-model status:
+# HYP-EXPLOIT-VEC-0.1 is an assumed working model, not a validated measure.
+# RS-HARM-MATH-01 v0.4 remains under development; do not call it verified
+# or ratified before operational definitions, evidence, tests,
+# counterexamples, and independent review exist.
+# Exploratory axes: e1=epistemic | e2=IP/data | e3=exit lock-in
+# | e4=time/priority | e5=opacity | e6=silent dependency.
+# Do not collapse these dimensions into one score prematurely.
 #
-# Any support arrangement must preserve:
-# - The project's intellectual and research independence.
-# - Transparent disclosure of financial and non-financial obligations.
-# - Fair allocation of benefits, costs, and risks.
-# - The right to question, review, and challenge proposed terms.
-# - Proportionate and clearly defined rights of access, use, and withdrawal.
+# Pre-activation gates (documented human review in a PR):
+# [ ] 1. Verify current GitHub OSS scope and repository/license compatibility.
+# [ ] 2. Identify the human/legal beneficiary and accountable recipient.
+# [ ] 3. Publish and review docs/funding-policy.md: disclosure, allocation,
+#       appeal, accountability, and exit arrangements.
+# [ ] 4. Audit fees, regional eligibility, compliance, data handling,
+#       retention, and account ownership.
+# [ ] 5. Assess reciprocal risks: supporter-to-project and project-to-supporter.
+# [ ] 6. Review this file, CODEOWNERS, branch rulesets, and human review.
+# These are project governance checks; GitHub does not automatically verify them.
 #
-# Funding, sponsorship, incubation, partnership, and investment are
-# distinct relationships and must not be treated as interchangeable.
+# Supported GitHub FUNDING.yml keys — intentionally inactive:
 #
-# The terms of each arrangement require separate review and agreement.
-# This file only identifies support channels; it does not establish
-# or enforce those terms.
+# Group A: Direct / recurring open-source support
+# github: [APPROVED_ORG_OR_SPONSOR_USERNAME]
+# open_collective: APPROVED_COLLECTIVE_SLUG
+# liberapay: APPROVED_LIBERAPAY_USERNAME
 #
-# These principles are further developed in the project's funding policy.
-
-# These are supported funding model platforms
-
-github: # Add only an eligible and approved GitHub Sponsors username.
-patreon: # Add only after reviewing the platform and account terms.
-open_collective: # Add only after confirming the beneficiary and fiscal arrangements.
-ko_fi: # Add only after reviewing the platform and account terms.
-tidelift: # Add only after confirming package eligibility and terms.
-community_bridge: # Add only after confirming project eligibility.
-liberapay: # Add only after confirming the beneficiary and account terms.
-issuehunt: # Add only after reviewing the platform and account terms.
-lfx_crowdfunding: # Add only after confirming current platform support and eligibility.
-polar: # Add only after reviewing the platform and account terms.
-buy_me_a_coffee: # Add only after reviewing the platform and account terms.
-thanks_dev: # Add only after reviewing the platform and account terms.
-custom: # Add only to published, reviewed, and approved support-policy destinations.
+# Group B: Creator / membership / package-linked platforms
+# patreon: APPROVED_PATREON_USERNAME
+# ko_fi: APPROVED_KO_FI_USERNAME
+# buy_me_a_coffee: APPROVED_BMC_USERNAME
+# polar: APPROVED_POLAR_USERNAME
+# tidelift: APPROVED_PLATFORM/APPROVED_PACKAGE
+# thanks_dev: u/gh/APPROVED_GITHUB_USERNAME
+#
+# Group C: Program / mentorship / bounty-linked platforms
+# community_bridge: APPROVED_PROJECT_NAME
+# issuehunt: APPROVED_USERNAME
+#
+# Group D: Policy-first custom destinations (maximum four full URLs)
+# Use only published, reviewed, approved direct-support destinations.
+# custom: ["https://PUBLISHED_APPROVED_POLICY_URL", "https://PUBLISHED_APPROVED_LEDGER_URL"]
