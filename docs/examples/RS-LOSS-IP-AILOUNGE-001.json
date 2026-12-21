@@ -1,0 +1,146 @@
+{
+  "record_id": "RS-LOSS-IP-AILOUNGE-001",
+  "record_version": "0.2",
+  "created_at": "2026-12-20",
+  "institution_id": "RS-ORG-AILOUNGE-001",
+  "institution_name": "AI Lounge",
+  "record_status": "CANDIDATE_UNDER_DIALOGUE",
+  "owner_decision": "PENDING_OWNER",
+  "method_status": "INDICATORS_FLOATING",
+  "knowledge_status": "REPORTED_USER_SUPPLIED",
+  "sources": [
+    {
+      "source_id": "USER_SUPPLIED_WELCOME_MESSAGE_2026-12-20",
+      "source_type": "user-provided transcription",
+      "date_received": "2026-12-20",
+      "claims": [
+        "Ryan Allis introduces himself as founder of AI Lounge and SaaSRise.",
+        "AI Lounge describes Community, Build, Learn, and AI Lounge Pro.",
+        "The message describes an AI Lounge MCP server and other product features.",
+        "The message states that the community has passed 10,000 members."
+      ],
+      "verification": "Not independently verified from the original live source."
+    },
+    {
+      "source_id": "USER_REPORTED_CAPSULE_SENT_2026-12-20",
+      "source_type": "user report",
+      "date_received": "2026-12-20",
+      "claim": "The user reports that the initial negotiation capsule was sent.",
+      "verification": "No reply from AI Lounge is recorded in this packet."
+    }
+  ],
+  "indicator_fields": [
+    {
+      "dimension": "D_N",
+      "name": "information_access",
+      "definition": "Access to decision-relevant information before commitment.",
+      "raw_value": null,
+      "unit": "NOT_DEFINED",
+      "source_status": "NOT_AVAILABLE"
+    },
+    {
+      "dimension": "D_N",
+      "name": "independent_advice",
+      "definition": "Availability and practical use of independent advice.",
+      "raw_value": null,
+      "unit": "NOT_DEFINED",
+      "source_status": "NOT_AVAILABLE"
+    },
+    {
+      "dimension": "D_N",
+      "name": "time_to_review",
+      "definition": "Time available to inspect and question proposed terms.",
+      "raw_value": null,
+      "unit": "NOT_DEFINED",
+      "source_status": "NOT_AVAILABLE"
+    },
+    {
+      "dimension": "D_N",
+      "name": "realistic_alternatives",
+      "definition": "Alternatives genuinely available at the decision time.",
+      "raw_value": null,
+      "unit": "NOT_DEFINED",
+      "source_status": "NOT_AVAILABLE"
+    },
+    {
+      "dimension": "D_J",
+      "name": "rights_clarity",
+      "definition": "Clarity of ownership, license scope, duration, territory, and termination.",
+      "raw_value": null,
+      "unit": "DESCRIPTIVE",
+      "source_status": "NOT_AVAILABLE"
+    },
+    {
+      "dimension": "D_J",
+      "name": "risk_and_obligation_distribution",
+      "definition": "Allocation of duties, risks, control, and remedies between parties.",
+      "raw_value": null,
+      "unit": "DESCRIPTIVE",
+      "source_status": "NOT_AVAILABLE"
+    },
+    {
+      "dimension": "D_J",
+      "name": "objection_and_exit",
+      "definition": "Practical ability to object, revise, withdraw, or seek remedy.",
+      "raw_value": null,
+      "unit": "DESCRIPTIVE",
+      "source_status": "NOT_AVAILABLE"
+    },
+    {
+      "dimension": "D_S",
+      "name": "research_continuity",
+      "definition": "Ability to continue research and follow-on development.",
+      "raw_value": null,
+      "unit": "EVENTS_OR_DESCRIPTIVE",
+      "source_status": "NOT_AVAILABLE"
+    },
+    {
+      "dimension": "D_S",
+      "name": "reuse_and_reproducibility",
+      "definition": "Ability to reuse, verify, reproduce, and publish knowledge.",
+      "raw_value": null,
+      "unit": "EVENTS_OR_DESCRIPTIVE",
+      "source_status": "NOT_AVAILABLE"
+    },
+    {
+      "dimension": "D_S",
+      "name": "collaboration_and_attribution",
+      "definition": "Opportunities for collaboration and preservation of contributor attribution.",
+      "raw_value": null,
+      "unit": "EVENTS_OR_DESCRIPTIVE",
+      "source_status": "NOT_AVAILABLE"
+    }
+  ],
+  "floating_rules": [
+    "Do not assign weights, prices, rankings, or a composite score at this stage.",
+    "Keep raw values, units, dates, sources, and uncertainty visible.",
+    "Missing data are unknown or unavailable, never silently zero.",
+    "Allow counter-indicators and competing operational definitions.",
+    "Do not compare records unless definitions, units, periods, and contexts are sufficiently aligned."
+  ],
+  "commercial_subscription_price": {
+    "status": "OUT_OF_SCOPE_AS_A_RESEARCH_VALUE",
+    "note": "The welcome message contained a subscription figure for AI Lounge Pro. It is not a negotiation-loss indicator, institutional valuation, IP value, or communication price. It is intentionally excluded from the indicator dataset."
+  },
+  "raw_data_intake": {
+    "status": "PENDING",
+    "requested_public_or_authorized_fields": [
+      "information disclosed to each party and when",
+      "time and resources available for review",
+      "independent advice and realistic alternatives",
+      "rights, license scope, duration, territory, and termination conditions",
+      "distribution of obligations, risks, control, and remedies",
+      "publication, reuse, reproducibility, collaboration, and attribution conditions",
+      "documented objection, revision, withdrawal, and dispute pathways",
+      "MCP tool inventory, scopes, consent requirements, and revocation behavior"
+    ],
+    "privacy_rule": "Do not publish secrets, private contracts, personal data, invitation codes, or third-party information without authorization."
+  },
+  "limitations": [
+    "This is not a security audit or legal review.",
+    "No allegation of unfair dealing is made against AI Lounge.",
+    "No indicator has been validated or weighted.",
+    "No composite score or monetary valuation is calculated.",
+    "Missing data are unknown, not zero."
+  ]
+}
