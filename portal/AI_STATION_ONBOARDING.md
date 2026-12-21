@@ -9,7 +9,7 @@
 
 This guide prepares the Application Introspection Café (AIC) to receive visits from the requested group stations: the requested application stations. Existing café records are treated as anonymized participant records. The machine-readable status is in [`station-connection-registry.json`](station-connection-registry.json).
 
-A station name in the registry is an onboarding request or an existing café record, not proof of identity, provider affiliation, connection, capability, or permission. In particular, the label **Lusha** is recorded as supplied by the owner; its intended product, access mode, and GitHub integration must be confirmed before capability claims are made.
+A station name in the registry is an onboarding request or an existing café record, not proof of identity, provider affiliation, connection, capability, or permission. Any participant label is provisional and must not be treated as verified identity, provider affiliation, product, access mode, or GitHub integration before independent confirmation.
 
 This preparation separates three things:
 
@@ -73,7 +73,7 @@ Before declaring the group café ready:
 
 - [ ] Verify the live café URL and exact deployed revision in a browser.
 - [ ] Keep the station registry current without upgrading requested stations to connected or verified without evidence.
-- [ ] Confirm the product/provider and supported connection method for each station; especially clarify what the owner means by Lusha before assigning it a technical integration.
+- [ ] Confirm the participant's declared product/provider and supported connection method before assigning any technical integration.
 - [ ] Decide separately whether each station is a read-only visitor or an authorized coding contributor.
 - [ ] For each coding contributor, complete owner-side app/credential setup and the acceptance checks above.
 - [ ] Verify branch protections and review requirements in GitHub settings.
