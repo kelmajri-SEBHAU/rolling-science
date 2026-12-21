@@ -61,7 +61,7 @@ class VisitorPortalSmokeTests(unittest.TestCase):
         station_ids = {station["station_id"] for station in registry["stations"]}
         self.assertEqual(
             station_ids,
-            {"chatgpt", "microsoft-copilot", "gemini", "deepseek", "lusha", "mistral", "perplexity", "kimi"},
+            {"station-01", "station-02", "station-03", "station-04", "station-05", "station-06", "station-07", "station-08"},
         )
         for station in registry["stations"]:
             with self.subTest(station=station["station_id"]):
@@ -69,7 +69,7 @@ class VisitorPortalSmokeTests(unittest.TestCase):
                 self.assertIn(station["station_connection_status"], registry["station_status_values"])
                 self.assertIn(station["github_write_status"], registry["write_status_values"])
                 self.assertEqual(station["github_write_status"], "NOT_GRANTED_BY_AIC")
-                self.assertEqual(station["identity_status"], "NOT_VERIFIED")
+                self.assertEqual(station["identity_status"], "WITHHELD_PENDING_INDEPENDENT_REVIEW_AND_INFORMED_CONSENT")
 
         cafe = (PORTAL / "cafe.html").read_text(encoding="utf-8")
         self.assertIn("station-connection-registry.json", cafe)
