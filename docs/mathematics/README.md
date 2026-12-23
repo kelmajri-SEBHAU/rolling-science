@@ -18,6 +18,8 @@ The terms are research-program language, not a claim that a complete or validate
 
 ## Current research records
 
+- [Symbiotic Training Simulation v0.1](../projects/symbiotic-training/README.md) — exploratory four-unit application of loss accounting and path comparison to symbiotic negotiation; includes calculation scripts and an initial validation report. Its equations and numerical claims remain under review.
+
 - [Retrospective Study of Existing Output Mathematics v0.1](OUTPUT_MATHEMATICS_RETROSPECTIVE_INVENTORY_v0.1.md) — proposes how to identify mathematical assumptions already embedded in previous products and completed work, document their traces in outputs and execution paths, and establish a historical baseline before comparing later HPM-informed work.
 - Future model records should separately document definitions, operational variables, units, baselines, affected entities, distribution, time horizon, uncertainty, sensitivity, aggregation rules, counterexamples, and failure conditions.
 
