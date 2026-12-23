@@ -1,44 +1,89 @@
 name: Deploy Rolling Science and Portal
-
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main]
     paths:
       - 'portal/**'
-      - 'docs/**'
       - 'lab/**'
-      - 'governance/**'
+      - 'assets/soshai.webp'
+      - 'access/ACCESS_PROTOCOL.md'
+      - 'access/ovip/VISIT_RECORD_SCHEMA.json'
+      - 'access/ovip/INTROSPECTION_PROTOCOL.md'
+      - 'access/ovip/PRIVACY_AND_REVIEW.md'
       - 'index.html'
-      - 'README.md'
-      - 'ARCHIVE_INDEX.md'
+      - 'alnatiq-lab.html'
+      - 'alnatiq-research.html'
+      - 'cafe.html'
+      - 'flow-research.html'
+      - 'flow.html'
+      - 'harm-research.html'
+      - 'meaning-research.html'
+      - 'visitor.html'
+      - 'llms.txt'
+      - 'robots.txt'
+      - 'sitemap.xml'
       - '.github/workflows/deploy-rolling-science.yml'
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: {}
 
 concurrency:
   group: github-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Assemble explicit public site
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p site-dist/assets site-dist/access/ovip
+          cp -R portal site-dist/
+          cp -R lab site-dist/
+          cp assets/soshai.webp site-dist/assets/soshai.webp
+          cp access/ACCESS_PROTOCOL.md site-dist/access/ACCESS_PROTOCOL.md
+          cp access/ovip/VISIT_RECORD_SCHEMA.json site-dist/access/ovip/VISIT_RECORD_SCHEMA.json
+          cp access/ovip/INTROSPECTION_PROTOCOL.md site-dist/access/ovip/INTROSPECTION_PROTOCOL.md
+          cp access/ovip/PRIVACY_AND_REVIEW.md site-dist/access/ovip/PRIVACY_AND_REVIEW.md
+          for file in index.html alnatiq-lab.html alnatiq-research.html cafe.html flow-research.html flow.html harm-research.html meaning-research.html visitor.html llms.txt robots.txt sitemap.xml; do
+            cp "$file" site-dist/
+          done
+          test -f site-dist/index.html
+          test -f site-dist/assets/soshai.webp
+          if find site-dist -type l -print -quit | grep -q .; then
+            echo "Refusing to publish: site-dist contains a symbolic link."
+            find site-dist -type l -print
+            exit 1
+          fi
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site-dist/
+          retention-days: 1
+          include-hidden-files: false
+
   deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
       - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-      - name: Upload complete repository site
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
