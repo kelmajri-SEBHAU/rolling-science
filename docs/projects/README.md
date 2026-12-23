@@ -7,6 +7,7 @@ Each project receives its own directory and project-level index. Shared methods 
 - [Alnatiq (الناطق)](alnatiq/README.md) — educational and research exploration connecting speech-production anatomy and physiology, acoustic signals, language, meaning formation, and learning.
 - [Alnatiq Symbiotic Framework (النطيق)](alnatiq-symbiosis/README.md) — proposed voluntary, open-source advisory research core for evaluating knowledge production, improving knowledge use, testing and developing applications, and exploring symbiotic partnership. This is distinct from the speech-focused Alnatiq project.
 - [RS-L — Local Scientific Research Environment](rs-local/README.md) — draft proposal for an institutionally administered, offline local research and discovery environment.
+- [Symbiotic Training Simulation v0.1](symbiotic-training/README.md) — four exploratory units on loss accounting, loaded vectors, path dispersion, and symbiotic negotiation, with reproducible calculation scripts and an initial validation report; not an approved training system.
 - [SOLHAI.DSS — Symphony of Light](solhai-dss/README.md) — exploratory framework for human–application relations across different modes of realization, with ascent and productive diversity as governing questions.
 
 ## Shared research framework
