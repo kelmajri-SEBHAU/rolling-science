@@ -29,6 +29,7 @@ Its purpose is not to force every subject into one theory or one score. It is to
 - [Alnatiq Symbiotic Framework (النطيق)](docs/projects/alnatiq-symbiosis/README.md) — proposed open, voluntary, advisory research core for knowledge evaluation, application development, transparent competition, and symbiotic human–application partnership.
 - [Methodology](docs/methodology/README.md) — provenance, measurement, uncertainty, and reproducibility.
 - [Mathematical research](docs/mathematics/README.md) — a working area for studying gain, loss, damage, and دفعية / دفع الضرر without premature formalization.
+- [Symbiotic Training Simulation v0.1](docs/projects/symbiotic-training/README.md) — four exploratory units, reproducible calculation scripts, and an initial validation report; not an approved training system.
 - [Governance hub](governance/README.md) — protocol drafts, open negotiations, owner decisions, and change records.
 - [Funding and Informed Support Policy](docs/funding-policy.md) — draft safeguards for support, sponsorship, incubation, partnerships, investment, disclosure, reciprocal accountability, and channel activation.
 - [Archive index](ARCHIVE_INDEX.md) — dated archive map and preservation rules.
