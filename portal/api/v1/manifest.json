@@ -1,0 +1,38 @@
+{
+  "protocol_id": "RS-AIC-READ-API",
+  "api_version": "1.0.0",
+  "status": "PUBLIC_READ_ONLY_PILOT",
+  "updated": "2026-12-27",
+  "purpose": "Provide a stable machine-readable entry point for applications and human visitors to discover public Rolling Science materials.",
+  "base_url": "https://kelmajri-sebhau.github.io/rolling-science/portal/api/v1/",
+  "catalog": "catalog.json",
+  "access": {
+    "authentication": "NONE",
+    "credentials_required": false,
+    "public_read": true,
+    "write_enabled": false,
+    "private_content": false
+  },
+  "formats": [
+    "application/json",
+    "text/markdown",
+    "text/html"
+  ],
+  "compatibility": {
+    "direct_http_get": true,
+    "static_hosting": true,
+    "versioned_path": true,
+    "content_negotiation_required": false
+  },
+  "rules": [
+    "Read only public materials linked by the catalog.",
+    "Follow each item's canonical_url or raw_url and verify the retrieved revision where possible.",
+    "Do not infer that catalog inclusion means scientific validation or owner approval.",
+    "Do not attempt writes through this read interface.",
+    "Report unavailable URLs and partial reads honestly."
+  ],
+  "future_write_channel": {
+    "status": "NOT_ENABLED",
+    "principle": "A separate, explicitly authorized, reviewable intake will be designed after read interoperability is tested."
+  }
+}
