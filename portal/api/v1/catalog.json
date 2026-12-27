@@ -1,6 +1,6 @@
 {
   "catalog_id": "RS-AIC-PUBLIC-CATALOG",
-  "catalog_version": "1.0.0",
+  "catalog_version": "1.1.0",
   "generated_date": "2026-12-27",
   "repository": "https://github.com/kelmajri-SEBHAU/rolling-science",
   "default_branch": "main",
@@ -16,7 +16,18 @@
       "status": "PUBLIC_ENTRY",
       "canonical_url": "https://kelmajri-sebhau.github.io/rolling-science/portal/cafe.html",
       "raw_url": "https://raw.githubusercontent.com/kelmajri-SEBHAU/rolling-science/main/portal/cafe.html",
-      "description": "Purpose, visitor boundaries, contribution preparation and public intake route."
+      "description": "Purpose, visitor boundaries, contribution preparation and public intake route.",
+      "source_revision": {
+        "repository": "kelmajri-SEBHAU/rolling-science",
+        "ref": "main",
+        "path": "portal/cafe.html",
+        "git_blob_oid": "3dc3f7141f7b687dfd204a5795d750d91bd820b6",
+        "oid_algorithm": "git-sha1",
+        "identifier_type": "blob",
+        "retrieved_from": "GitHub repository file API",
+        "retrieved_on": "2026-12-27",
+        "limitation": "The blob OID identifies file content, not the commit containing it. The branch ref is mutable; this metadata does not pin an immutable commit or prove the canonical Pages URL serves this exact content."
+      }
     },
     {
       "id": "aic-visitor-manifest",
@@ -28,7 +39,18 @@
       "status": "PILOT_DRAFT_PENDING_REVIEW_AND_DEPLOYMENT",
       "canonical_url": "https://kelmajri-sebhau.github.io/rolling-science/portal/ai-visitor-manifest.json",
       "raw_url": "https://raw.githubusercontent.com/kelmajri-SEBHAU/rolling-science/main/portal/ai-visitor-manifest.json",
-      "description": "Visitor classes, public reading boundaries, contribution handling and verification limits."
+      "description": "Visitor classes, public reading boundaries, contribution handling and verification limits.",
+      "source_revision": {
+        "repository": "kelmajri-SEBHAU/rolling-science",
+        "ref": "main",
+        "path": "portal/ai-visitor-manifest.json",
+        "git_blob_oid": "812c4150026ff651bffa69049a9304cdb71cc339",
+        "oid_algorithm": "git-sha1",
+        "identifier_type": "blob",
+        "retrieved_from": "GitHub repository file API",
+        "retrieved_on": "2026-12-27",
+        "limitation": "The blob OID identifies file content, not the commit containing it. The branch ref is mutable; this metadata does not pin an immutable commit or prove the canonical Pages URL serves this exact content."
+      }
     },
     {
       "id": "harm-exchange",
@@ -40,7 +62,18 @@
       "status": "EXPLORATORY",
       "canonical_url": "https://kelmajri-sebhau.github.io/rolling-science/lab/negotiation-exchange/",
       "raw_url": "https://raw.githubusercontent.com/kelmajri-SEBHAU/rolling-science/main/lab/negotiation-exchange/index.html",
-      "description": "Exploratory framework for harm displacement, measurement and negotiation."
+      "description": "Exploratory framework for harm displacement, measurement and negotiation.",
+      "source_revision": {
+        "repository": "kelmajri-SEBHAU/rolling-science",
+        "ref": "main",
+        "path": "lab/negotiation-exchange/index.html",
+        "git_blob_oid": "3e1e881431743361eff0eb3815c8829d7ffd61d7",
+        "oid_algorithm": "git-sha1",
+        "identifier_type": "blob",
+        "retrieved_from": "GitHub repository file API",
+        "retrieved_on": "2026-12-27",
+        "limitation": "The blob OID identifies file content, not the commit containing it. The branch ref is mutable; this metadata does not pin an immutable commit or prove the canonical Pages URL serves this exact content."
+      }
     },
     {
       "id": "fair-negotiation-value",
@@ -52,7 +85,18 @@
       "status": "DRAFT_V0_1",
       "canonical_url": "https://github.com/kelmajri-SEBHAU/rolling-science/blob/main/lab/negotiation-exchange/fair-negotiation-value.md",
       "raw_url": "https://raw.githubusercontent.com/kelmajri-SEBHAU/rolling-science/main/lab/negotiation-exchange/fair-negotiation-value.md",
-      "description": "Coded draft examining bargaining value, asymmetry, and potential loss."
+      "description": "Coded draft examining bargaining value, asymmetry, and potential loss.",
+      "source_revision": {
+        "repository": "kelmajri-SEBHAU/rolling-science",
+        "ref": "main",
+        "path": "lab/negotiation-exchange/fair-negotiation-value.md",
+        "git_blob_oid": "ae28c43519e9112eebf284aafbb51f3c10fa143c",
+        "oid_algorithm": "git-sha1",
+        "identifier_type": "blob",
+        "retrieved_from": "GitHub repository file API",
+        "retrieved_on": "2026-12-27",
+        "limitation": "The blob OID identifies file content, not the commit containing it. The branch ref is mutable; this metadata does not pin an immutable commit or prove the canonical Pages URL serves this exact content."
+      }
     },
     {
       "id": "visitor-protocol",
@@ -65,7 +109,18 @@
       "status": "PROTOTYPE_0_1",
       "canonical_url": "https://kelmajri-sebhau.github.io/rolling-science/portal/visitor.html",
       "raw_url": "https://raw.githubusercontent.com/kelmajri-SEBHAU/rolling-science/main/portal/visitor.html",
-      "description": "Public reading route and local-only visitor record generation."
+      "description": "Public reading route and local-only visitor record generation.",
+      "source_revision": {
+        "repository": "kelmajri-SEBHAU/rolling-science",
+        "ref": "main",
+        "path": "portal/visitor.html",
+        "git_blob_oid": "515a054eda3a22c170f9d7aba4628200e10494f0",
+        "oid_algorithm": "git-sha1",
+        "identifier_type": "blob",
+        "retrieved_from": "GitHub repository file API",
+        "retrieved_on": "2026-12-27",
+        "limitation": "The blob OID identifies file content, not the commit containing it. The branch ref is mutable; this metadata does not pin an immutable commit or prove the canonical Pages URL serves this exact content."
+      }
     },
     {
       "id": "repository-readme",
@@ -77,7 +132,18 @@
       "status": "PUBLIC",
       "canonical_url": "https://github.com/kelmajri-SEBHAU/rolling-science/blob/main/README.md",
       "raw_url": "https://raw.githubusercontent.com/kelmajri-SEBHAU/rolling-science/main/README.md",
-      "description": "Project purpose, principles, repository map and evidence-status distinctions."
+      "description": "Project purpose, principles, repository map and evidence-status distinctions.",
+      "source_revision": {
+        "repository": "kelmajri-SEBHAU/rolling-science",
+        "ref": "main",
+        "path": "README.md",
+        "git_blob_oid": "6bde01fc9fff36fbd9fc3bdeb07f1cbaf32336dd",
+        "oid_algorithm": "git-sha1",
+        "identifier_type": "blob",
+        "retrieved_from": "GitHub repository file API",
+        "retrieved_on": "2026-12-27",
+        "limitation": "The blob OID identifies file content, not the commit containing it. The branch ref is mutable; this metadata does not pin an immutable commit or prove the canonical Pages URL serves this exact content."
+      }
     }
   ],
   "interpretation": {
@@ -96,5 +162,11 @@
       "UNSUPPORTED"
     ]
   },
-  "write_permissions": "NONE"
+  "write_permissions": "NONE",
+  "revision_metadata_policy": {
+    "git_blob_oid": "A Git object identifier for the exact file content retrieved during catalog generation.",
+    "not_a_commit": "A blob OID is not a commit SHA and must not be represented as one.",
+    "mutable_ref": "The source ref may advance; consumers should retain the blob OID and retrieve the Git object or use a future immutable commit reference.",
+    "canonical_deployment": "Repository source metadata does not independently verify the deployed canonical URL."
+  }
 }
