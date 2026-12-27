@@ -95,7 +95,7 @@ class VisitorPortalSmokeTests(unittest.TestCase):
         js = (PORTAL / "app.js").read_text(encoding="utf-8")
         html = (PORTAL / "index.html").read_text(encoding="utf-8")
         self.assertNotRegex(js, re.compile(r"localStorage|sessionStorage|sendBeacon", re.I))
-        self.assertNotRegex(js, re.compile(r"method\s*:\s*['"]POST['"]", re.I))
+        self.assertNotRegex(js, re.compile(r"method\s*:\s*['\"]POST['\"]", re.I))
         self.assertNotRegex(html, re.compile(r"<form[^>]+action\s*=", re.I))
         self.assertNotRegex(html, re.compile(r"google-analytics|gtag|hotjar", re.I))
 
