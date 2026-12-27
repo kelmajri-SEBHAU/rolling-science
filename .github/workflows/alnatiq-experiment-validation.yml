@@ -21,9 +21,13 @@ on:
       - "requirements-dev.txt"
       - ".github/workflows/alnatiq-experiment-validation.yml"
 
+permissions:
+  contents: read
+
 jobs:
   validate-experiment-records:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
