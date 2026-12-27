@@ -1,5 +1,21 @@
 # Governance Changelog
 
+## 2026-12-27 — Proposed repository hardening and provenance corrections
+
+**Branch:** `audit/priority-hardening-2026-12-27`  
+**Status:** PROPOSED — pending owner review; not merged.
+
+**Changes proposed:**
+- Restrict the Gemini PR review workflow to manual runs by the repository owner.
+- Abort Gemini review before external transmission when common credential patterns are detected in a PR diff.
+- Declare read-only repository permissions and a job timeout in Alnatiq experiment validation.
+- Reconcile the visitor manifest with the successful Pages workflow run for commit `ef19ebe4890db7fd08d70b2a5e52786ed24bcc96`, while preserving the public live revision as `UNVERIFIED`.
+- Correct the visitor onboarding status, canonical schema identifier, stale workflow path, and portal smoke-test assertions.
+- Add an initial artifact provenance register that separates idea origin, drafting contribution, commit identity, and evidence.
+
+**Boundary:** No change to `main`, no merge, no deployment initiated by this proposal, and no claim that browser-level live verification or branch protection was completed.
+
+
 ## 2026-12-10 — Proposed operational definition: independently measured reality × value-direction vector
 
 **Origin:** Owner-proposed formulation: “التعريف التشغيلي = الواقع مقاسا باستقلالية * متجه نحو القيمة”.
