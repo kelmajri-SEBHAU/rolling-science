@@ -5,25 +5,26 @@
   "repository": "https://github.com/kelmajri-SEBHAU/rolling-science",
   "default_ref": "main",
   "deployment": {
-    "status": "LATEST_ATTEMPT_FAILED_PREVIOUS_REVISION_LAST_CONFIRMED_DEPLOYED",
+    "status": "LATEST_ATTEMPT_SUCCEEDED_LIVE_REVISION_UNVERIFIED",
     "latest_attempt": {
-      "status": "GITHUB_ACTIONS_DEPLOYMENT_FAILED",
-      "commit_sha": "9cad9985b45e7e7234e8dc54bcfab603f1313415",
-      "workflow_run_id": 47078239307,
-      "workflow_run_url": "https://github.com/kelmajri-glitch/rolling-science/actions/runs/47078239307",
-      "completed_at_utc": "2026-12-03T09:40:03Z",
-      "failed_step": "Deploy to GitHub Pages",
-      "observed_detail": "The Pages artifact upload step succeeded and reported artifact github-pages (artifact ID 15703684213). The subsequent deploy-pages step reported that it found zero artifacts named github-pages for this workflow run. The cause is not established."
+      "status": "GITHUB_ACTIONS_DEPLOYMENT_SUCCEEDED",
+      "commit_sha": "ef19ebe4890db7fd08d70b2a5e52786ed24bcc96",
+      "workflow_run_id": 52135998618,
+      "workflow_run_url": "https://github.com/kelmajri-SEBHAU/rolling-science/actions/runs/52135998618",
+      "run_attempt": 2,
+      "completed_at_utc": "2026-12-27T16:42:20Z",
+      "observed_detail": "GitHub Actions reports that the build, Pages artifact upload, and deploy-pages jobs completed successfully for this commit on run attempt 2. This confirms workflow success, not independent browser verification of the public URL."
     },
     "last_successful": {
       "status": "GITHUB_ACTIONS_DEPLOYMENT_SUCCEEDED",
-      "commit_sha": "c85fbd68407d8019bb5d2512ea339786466e5f94",
-      "workflow_run_id": 47076818861,
-      "workflow_run_url": "https://github.com/kelmajri-glitch/rolling-science/actions/runs/47076818861",
-      "completed_at_utc": "2026-12-03T09:31:33Z"
+      "commit_sha": "ef19ebe4890db7fd08d70b2a5e52786ed24bcc96",
+      "workflow_run_id": 52135998618,
+      "workflow_run_url": "https://github.com/kelmajri-SEBHAU/rolling-science/actions/runs/52135998618",
+      "run_attempt": 2,
+      "completed_at_utc": "2026-12-27T16:42:20Z"
     },
     "live_revision_status": "UNVERIFIED",
-    "verification_scope": "GitHub Actions metadata and job logs were inspected. The last confirmed successful deployment is the earlier commit. The current main revision deployment failed. The exact revision currently served by the public Pages URL was not independently checked in a browser."
+    "verification_scope": "GitHub Actions run metadata and job results were inspected. The workflow completed successfully for the current main commit. The exact revision currently served by the public Pages URL was not independently checked in a browser."
   },
   "visitor_types": [
     "HUMAN",
@@ -49,5 +50,5 @@
   "access_protocol": "../access/ACCESS_PROTOCOL.md",
   "introspection_protocol": "../access/ovip/INTROSPECTION_PROTOCOL.md",
   "privacy_policy": "../access/ovip/PRIVACY_AND_REVIEW.md",
-  "last_updated": "2026-12-03"
+  "last_updated": "2026-12-27"
 }
