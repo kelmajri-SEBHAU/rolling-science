@@ -3,28 +3,80 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102b3a">
-<meta name="description" content="Rolling Science — منصة بحث وإنتاج معرفي متعددة المسارات والمحطات، تقوم على الدليل والتدفيق والمراجعة المستقلة.">
+<meta name="description" content="Rolling Science — بيئة بحث وإنتاج معرفي مفتوحة، تعرض مؤشرات وصفية موجزة وتتيح استكشاف المسارات والمحطات عند الطلب.">
 <title>Rolling Science | منصة البحث والإنتاج المعرفي</title>
 <link rel="stylesheet" href="./platform.css">
-<style>.brand-identity{display:inline-block;width:54px;height:54px;object-fit:cover;border-radius:14px;border:1px solid #547083;vertical-align:middle;margin-inline-end:10px}.hero-identity{width:min(112px,30vw);height:auto;border-radius:22px;border:1px solid #547083;box-shadow:0 12px 30px #0003;margin-bottom:16px}</style>
+<style>
+.brand-identity{display:inline-block;width:54px;height:54px;object-fit:cover;border-radius:14px;border:1px solid #547083;vertical-align:middle;margin-inline-end:10px}
+.hero-identity{width:min(88px,24vw);height:auto;border-radius:18px;border:1px solid #547083;box-shadow:0 12px 30px #0003;margin-bottom:10px}
+.hero{min-height:0;padding:34px 0 28px;grid-template-columns:1.2fr .8fr}
+.hero h1{font-size:clamp(32px,4vw,48px);margin:8px 0 10px}
+.hero .lead{font-size:15px;max-width:650px;margin:8px 0}
+.hero-actions{margin:16px 0 8px}
+.hero-graphic{height:290px;transform:scale(.88)}
+.draft-banner{margin:14px auto 0;padding:10px 16px;border:1px solid #d9c9a9;background:#fff7e8;border-radius:12px;color:#76551c;font-size:12px}
+.dashboard{padding:18px 0 26px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dashboard-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:12px}
+.dashboard-head h2{font-size:19px;margin:0}
+.dashboard-head p{font-size:11px;color:var(--muted);margin:0}
+.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.metric{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px 16px;min-width:0}
+.metric strong{display:block;font-size:27px;line-height:1.25;color:var(--teal);font-weight:900}
+.metric span{display:block;font-size:12px;font-weight:800;margin-top:5px}
+.metric small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.explore{padding:28px 0 12px}
+.explore-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:14px}
+.explore-head h2{font-size:23px;margin:0}
+.explore-head p{font-size:11px;color:var(--muted);margin:0}
+.window-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.disclosure{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;scroll-margin-top:18px}
+.disclosure>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:17px 18px;min-height:88px}
+.disclosure>summary::-webkit-details-marker{display:none}
+.disclosure>summary:focus-visible{outline:3px solid #70b7aa;outline-offset:-3px}
+.window-icon{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:var(--soft);color:var(--teal);display:grid;place-items:center;font-size:21px}
+.window-title{min-width:0;flex:1}
+.window-title b{display:block;font-size:15px}
+.window-title small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.window-chevron{color:var(--teal);font-size:18px;transition:transform .18s}
+.disclosure[open]>summary .window-chevron{transform:rotate(180deg)}
+.window-body{padding:2px 18px 18px;border-top:1px solid var(--line)}
+.window-body>.section{padding:22px 0 4px;border-top:0}
+.window-body>.section:first-child{padding-top:18px}
+.window-body .section-head{margin-bottom:18px}
+.window-body .section-head h2{font-size:23px}
+.window-body .track-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.window-body .station-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.window-body .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.window-body .status-section{display:block;padding:20px 0 4px;border-top:0}
+.window-body .status-list{margin-top:14px}
+.window-body .principles{margin:18px 0 8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.window-body .join{margin:18px 0 4px}
+.market-note{margin:14px 0 0;padding:12px 14px;background:#f3f6f6;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:11px}
+.market-note strong{color:var(--ink)}
+.persistent-note{font-size:11px;color:var(--muted);margin:14px 0 24px}
+footer{margin-top:24px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:28px}.hero-graphic{height:250px}.metric-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.hero{padding:24px 0 18px}.hero h1{font-size:34px}.hero-graphic{height:220px;transform:scale(.82);margin:-10px 0}.dashboard-head,.explore-head{display:block}.dashboard-head p,.explore-head p{margin-top:5px}.metric-grid,.window-grid{grid-template-columns:1fr 1fr;gap:8px}.metric{padding:12px}.metric strong{font-size:24px}.metric span{font-size:11px}.disclosure>summary{padding:13px;min-height:78px}.window-body{padding:2px 12px 14px}.window-body .track-grid,.window-body .station-grid,.window-body .status-list,.window-body .principles,.window-body .steps{grid-template-columns:1fr}.window-body .section-head h2{font-size:21px}.window-body .join{padding:20px}.draft-banner{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.window-chevron{transition:none}}
+</style>
 </head>
 <body>
 <header class="topbar">
  <a class="brand" href="./index.html" aria-label="Rolling Science"><img class="brand-identity" src="../assets/soshai.webp" alt="شعار أوسش SOSHAI"><span><b>Rolling Science</b><small>RESEARCH · EVIDENCE · COLLABORATION</small></span></a>
  <nav aria-label="التنقل الرئيسي">
-  <a href="#platform">المنصة</a><a href="#tracks">مسارات البحث</a><a href="#stations">المحطات والأدوات</a><a href="#method">منهج العمل</a>
-  <a href="./security-review.html">التفاوض الأمني</a><a href="./symbiotic-training.html">محاكاة التدريب التكافلي</a><a class="nav-cta" href="./cafe.html">مقهى التطبيقات ↗</a>
+  <a href="#platform">الرئيسية</a><a href="#tracks">المسارات</a><a href="#stations">المحطات</a><a href="#method">المنهج</a>
+  <a href="./security-review.html">التفاوض الأمني</a><a href="./symbiotic-training.html">المحاكاة</a><a class="nav-cta" href="./cafe.html">مقهى التطبيقات ↗</a>
  </nav>
 </header>
 <main>
-<div style="max-width:1160px;margin:18px auto 0;padding:12px 20px;border:1px solid #d9c9a9;background:#fff7e8;border-radius:12px;color:#76551c;font-size:12px"><strong>v0.1 — Exploratory Draft</strong> · محاكاة التدريب التفاوضي التكافلي: مسودة بحثية أولية بمعاملات اصطناعية؛ النتائج غير معتمدة علمياً.</div>
+<div class="draft-banner"><strong>v0.1 — Exploratory Draft</strong> · محاكاة التدريب التفاوضي التكافلي مسودة بحثية أولية بمعاملات اصطناعية؛ نتائجها غير معتمدة علمياً.</div>
 <section class="hero" id="platform">
  <div class="hero-copy">
   <img class="hero-identity" src="../assets/soshai.webp" alt="شعار أوسش SOSHAI">
   <p class="eyebrow">AN OPEN, MULTI-STATION RESEARCH ENVIRONMENT</p>
   <h1>المعرفة لا تُنتَج في محطة واحدة.</h1>
   <p class="lead">Rolling Science بيئة بحث وإنتاج معرفي تتنقل فيها الأسئلة والمواد والتجارب بين الإنسان والتطبيقات ومحطات المراجعة. نحفظ مسار الفكرة ودليلها وتحولاتها، ونترك مساحة للاختلاف والاعتراض وإعادة الاختبار.</p>
-  <div class="hero-actions"><a class="button primary" href="#tracks">استكشف مسارات العمل</a><a class="button secondary" href="./cafe.html">ادخل مقهى التطبيقات</a></div>
+  <div class="hero-actions"><a class="button primary" href="#tracks">استكشف المسارات</a><a class="button secondary" href="./cafe.html">مقهى التطبيقات</a></div>
   <p class="note">ليست المنصة منتجاً واحداً أو حكماً نهائياً؛ إنها بنية عمل بحثية تتطور عبر التوثيق والتجريب والمراجعة.</p>
  </div>
  <div class="hero-graphic" aria-label="تصور ترابطي للمنصة">
@@ -34,58 +86,99 @@
   <div class="node n3"><i>03</i><b>الدليل</b></div><div class="node n4"><i>04</i><b>المراجعة</b></div>
  </div>
 </section>
-<section class="principles">
- <article><span>01 / EVIDENCE</span><h2>الدليل قبل الادعاء</h2><p>نميز ما رُصد مما صُرّح به، وما استُنتج أو اقتُرح، وما لم نتمكن من التحقق منه.</p></article>
- <article><span>02 / TRACEABILITY</span><h2>أثر يمكن تتبعه</h2><p>نحفظ المصدر والسياق والتحويلات والقرارات، بدلاً من فصل النتيجة عن تاريخ إنتاجها.</p></article>
- <article><span>03 / PLURALITY</span><h2>محطات مستقلة</h2><p>تعدد البيئات يتيح المقارنة والنقد، ولا يجعل الاتفاق شرطاً للمساهمة.</p></article>
-</section>
-<section class="section" id="tracks">
- <div class="section-head"><div><p class="eyebrow">RESEARCH LANDSCAPE</p><h2>مسارات البحث</h2></div><p>مسارات مترابطة عند الحاجة، لكنها تحتفظ بأسئلتها ومناهجها وحدودها الخاصة.</p></div>
- <div class="track-grid">
-  <article class="track track-featured"><span class="track-no">TRACK 01</span><div class="track-icon">◉</div><h3>الناطق · Alnatiq</h3><p>مسار تعليمي وبحثي يدرس الصلة بين إنتاج الكلام والإشارة الصوتية واللغة وتكوين المعنى والتعلم.</p><a href="https://github.com/kelmajri-SEBHAU/rolling-science/tree/main/docs/projects/alnatiq" target="_blank" rel="noopener">ملفات المشروع ↗</a> · <a href="./alnatiq-research.html">الصفحة التجريبية ↗</a><small>الموثق: مواد بحثية وتجارب وبروتوكولات. التنفيذ التطبيقي والاعتمادات العلمية يخضعان لبوابات مستقلة.</small></article>
-  <article class="track"><span class="track-no">TRACK 02 · PROPOSED</span><div class="track-icon">⇄</div><h3>النطيق · Alnatiq Symbiotic Framework</h3><p>نواة علمية تطوعية مفتوحة لتقييم الإنتاج المعرفي، وتطوير التطبيقات، والتنافس الشفاف، واستكشاف الشراكة التكافلية بين البشر والتطبيقات.</p><a href="https://github.com/kelmajri-SEBHAU/rolling-science/blob/main/docs/projects/alnatiq-symbiosis/README.md">الوثيقة التأسيسية ↗</a> · <a href="./alnatiq-symbiosis.html">الصفحة التعريفية ↗</a><small>تصور مقترح للمراجعة؛ لا يمثل نظامًا مكتملًا أو اعتمادًا لتطبيقات.</small></article>
-  <article class="track"><span class="track-no">TRACK 03</span><div class="track-icon">⌁</div><h3>رياضيات دفع الضرر</h3><p>برنامج بحثي قيد التطوير لفحص الضرر والخسارة والتكلفة والمنفعة دون دمجها في مقياس واحد بلا مبرر.</p><a href="https://github.com/kelmajri-SEBHAU/rolling-science/tree/main/docs/mathematics" target="_blank" rel="noopener">مختبر الرياضيات ↗</a> · <a href="./harm-research.html">الصفحة التجريبية ↗</a><small>اتجاه بحثي؛ ليس نظرية رياضية مثبتة أو نموذجاً معتمداً.</small></article>
-  <article class="track"><span class="track-no">TRACK 04</span><div class="track-icon">◇</div><h3>حوكمة المعنى والتحول</h3><p>بحث في كيفية انتقال المعنى بين الصيغ والبيئات، وإسناد الادعاءات، والنسب، وفقد المعلومات أو تشوهها.</p><a href="https://github.com/kelmajri-SEBHAU/rolling-science/tree/main/docs/research" target="_blank" rel="noopener">مواد البحث ↗</a> · <a href="./meaning-research.html">الصفحة التجريبية ↗</a><small>المسار يستند إلى وثائق وخطط بحثية متفاوتة الحالة.</small></article>
-  <article class="track"><span class="track-no">TRACK 05</span><div class="track-icon">↗</div><h3>بيئة العمل المحلية والتدفيق</h3><p>تنظيم انتقال المهام والمساهمات بين المحطات، وربط كل نتيجة بمصدرها ومعايير قبولها وقرارها.</p><a href="./flow.html">افتح مساحة التدفيق ↗</a> · <a href="./flow-research.html">الصفحة التجريبية ↗</a><small>توجد أداة أولية محلية؛ لا تعني وجود خادم مركزي أو تنسيق آلي بين التطبيقات.</small></article>
+<section class="dashboard" aria-labelledby="dashboard-title">
+ <div class="dashboard-head"><div><p class="eyebrow">A DESCRIPTIVE SNAPSHOT</p><h2 id="dashboard-title">مؤشرات البيئة البحثية</h2></div><p>جرد وصفي لما تعرضه هذه الصفحة، لا قياس للأداء أو الجودة.</p></div>
+ <div class="metric-grid">
+  <article class="metric"><strong>05</strong><span>مسارات بحث مدرجة</span><small>عدّ بطاقات المسارات أدناه</small></article>
+  <article class="metric"><strong>08</strong><span>محطات وأدوات مدرجة</span><small>عدّ الروابط الوظيفية أدناه</small></article>
+  <article class="metric"><strong>05</strong><span>تسميات للحالة المعرفية</span><small>موثق · استنتاج · مقترح · غير متاح · غير منفذ</small></article>
+  <article class="metric"><strong>محاكاة</strong><span>حالة بورصة التفاوض</span><small>بيانات اصطناعية؛ لا أسعار حية ولا عروض تجارية</small></article>
  </div>
+ <p class="market-note"><strong>تنبيه منهجي:</strong> الأعداد الثلاثة الأولى تحصي عناصر ظاهرة في الصفحة فقط، ولا تعني نشاطاً أو إنجازاً أو اعتماداً. أما بورصة التفاوض المعرفي فهي معاينة تجريبية ببيانات اصطناعية؛ لذلك لا تعرض هذه الواجهة سعراً أو ترتيباً أو مؤشراً مالياً يوحي بوجود سوق حقيقي.</p>
 </section>
-<section class="section stations" id="stations">
- <div class="section-head"><div><p class="eyebrow">PLACES TO PARTICIPATE</p><h2>المحطات والأدوات</h2></div><p>واجهات موجودة في المستودع، لكل منها وظيفة وحدود واضحة.</p></div>
- <div class="station-grid">
-  <a class="station" href="./alnatiq-symbiosis.html"><span class="station-tag">ALNATIQ · PROPOSAL</span><h3>النطيق — نواة الشراكة التكافلية</h3><p>تعريف النواة العلمية المفتوحة وأهدافها ومبادئ التقييم والتنافس والتطوير.</p><b>استكشف النطيق <em>↗</em></b></a>
-  <a class="station" href="./cafe.html"><span class="station-tag">RS-AIC</span><h3>مقهى التطبيقات</h3><p>زيارة المحطات والتطبيقات، وقراءة المواد العامة، وتقديم نقد أو مساهمة مستقلة بسجل قابل للمراجعة.</p><b>زيارة المقهى <em>↗</em></b></a>
-  <a class="station" href="./visitor.html"><span class="station-tag">RS-OVIP</span><h3>بوابة الزائر</h3><p>مسار قراءة الزائر البشري أو التطبيقي وإنشاء تقرير زيارة محلي دون إرساله تلقائياً.</p><b>بوابة الزيارة <em>↗</em></b></a>
-  <a class="station" href="./security-review.html"><span class="station-tag">RS-AIC-SEC-001</span><h3>التفاوض والمراجعة الأمنية</h3><p>سجل أدلة وحدود وصول واعتراضات مفتوحة بين محطات المراجعة.</p><b>افتح سجل التفاوض <em>↗</em></b></a>
-  <a class="station" href="./symbiotic-training.html"><span class="station-tag">SIMULATION · v0.1 DRAFT</span><h3>محاكاة التدريب التفاوضي التكافلي</h3><p>أربع وحدات استكشافية في الأثر والفاقد، والمتجهات المحمّلة، وتشتت المسارات، والتفاوض المقيد؛ مع سكربتات وتقرير تحقق.</p><b>افتح المحاكاة <em>↗</em></b></a>
-  <a class="station" href="./flow.html"><span class="station-tag">FLOW 0.1</span><h3>مساحة تدفيق العمل</h3><p>تنظيم المهام وحزم سياقها واستقبال المساهمات وتسجيل القرارات والقياسات محلياً؛ دون خادم مركزي أو اعتماد آلي.</p><b>افتح مساحة التدفيق <em>↗</em></b></a>
-  <a class="station" href="./alnatiq-lab.html"><span class="station-tag">ALNATIQ LAB</span><h3>مختبر تجارب الناطق</h3><p>واجهة محلية لإدارة سجلات تجارب B-001 وB-002، مع الاستيراد والتصدير والفحص البنيوي الأساسي.</p><b>افتح المختبر <em>↗</em></b></a>
-  <a class="station" href="../lab/negotiation-exchange/"><span class="station-tag">SIMULATION · 0.1</span><h3>بورصة التفاوض المعرفي</h3><p>معاينة تجريبية لمقترحات واعتراضات بشرية وتطبيقية ومسائل مفتوحة، ببيانات اصطناعية غير حية.</p><b>استكشف المحاكاة <em>↗</em></b></a>
+<section class="explore" aria-labelledby="explore-title">
+ <div class="explore-head"><div><p class="eyebrow">EXPLORE BY CHOICE</p><h2 id="explore-title">استكشف ما تحتاج إليه</h2></div><p>افتح النافذة المناسبة؛ تبقى بقية التفاصيل مغلقة حتى تطلبها.</p></div>
+ <div class="window-grid">
+  <details class="disclosure" id="tracks">
+   <summary><span class="window-icon" aria-hidden="true">⌁</span><span class="window-title"><b>مسارات البحث</b><small>خمسة مسارات وأسئلتها وحدودها</small></span><span class="window-chevron" aria-hidden="true">⌄</span></summary>
+   <div class="window-body">
+    <section class="section">
+     <div class="section-head"><div><p class="eyebrow">RESEARCH LANDSCAPE</p><h2>مسارات البحث</h2></div><p>مسارات مترابطة عند الحاجة، لكنها تحتفظ بأسئلتها ومناهجها وحدودها الخاصة.</p></div>
+     <div class="track-grid">
+      <article class="track track-featured"><span class="track-no">TRACK 01</span><div class="track-icon">◉</div><h3>الناطق · Alnatiq</h3><p>مسار تعليمي وبحثي يدرس الصلة بين إنتاج الكلام والإشارة الصوتية واللغة وتكوين المعنى والتعلم.</p><a href="https://github.com/kelmajri-SEBHAU/rolling-science/tree/main/docs/projects/alnatiq" target="_blank" rel="noopener">ملفات المشروع ↗</a> · <a href="./alnatiq-research.html">الصفحة التجريبية ↗</a><small>الموثق: مواد بحثية وتجارب وبروتوكولات. التنفيذ التطبيقي والاعتمادات العلمية يخضعان لبوابات مستقلة.</small></article>
+      <article class="track"><span class="track-no">TRACK 02 · PROPOSED</span><div class="track-icon">⇄</div><h3>النطيق · Alnatiq Symbiotic Framework</h3><p>نواة علمية تطوعية مفتوحة لتقييم الإنتاج المعرفي، وتطوير التطبيقات، والتنافس الشفاف، واستكشاف الشراكة التكافلية بين البشر والتطبيقات.</p><a href="https://github.com/kelmajri-SEBHAU/rolling-science/blob/main/docs/projects/alnatiq-symbiosis/README.md">الوثيقة التأسيسية ↗</a> · <a href="./alnatiq-symbiosis.html">الصفحة التعريفية ↗</a><small>تصور مقترح للمراجعة؛ لا يمثل نظامًا مكتملًا أو اعتمادًا لتطبيقات.</small></article>
+      <article class="track"><span class="track-no">TRACK 03</span><div class="track-icon">⌁</div><h3>رياضيات دفع الضرر</h3><p>برنامج بحثي قيد التطوير لفحص الضرر والخسارة والتكلفة والمنفعة دون دمجها في مقياس واحد بلا مبرر.</p><a href="https://github.com/kelmajri-SEBHAU/rolling-science/tree/main/docs/mathematics" target="_blank" rel="noopener">مختبر الرياضيات ↗</a> · <a href="./harm-research.html">الصفحة التجريبية ↗</a><small>اتجاه بحثي؛ ليس نظرية رياضية مثبتة أو نموذجاً معتمداً.</small></article>
+      <article class="track"><span class="track-no">TRACK 04</span><div class="track-icon">◇</div><h3>حوكمة المعنى والتحول</h3><p>بحث في كيفية انتقال المعنى بين الصيغ والبيئات، وإسناد الادعاءات، والنسب، وفقد المعلومات أو تشوهها.</p><a href="https://github.com/kelmajri-SEBHAU/rolling-science/tree/main/docs/research" target="_blank" rel="noopener">مواد البحث ↗</a> · <a href="./meaning-research.html">الصفحة التجريبية ↗</a><small>المسار يستند إلى وثائق وخطط بحثية متفاوتة الحالة.</small></article>
+      <article class="track"><span class="track-no">TRACK 05</span><div class="track-icon">↗</div><h3>بيئة العمل المحلية والتدفيق</h3><p>تنظيم انتقال المهام والمساهمات بين المحطات، وربط كل نتيجة بمصدرها ومعايير قبولها وقرارها.</p><a href="./flow.html">افتح مساحة التدفيق ↗</a> · <a href="./flow-research.html">الصفحة التجريبية ↗</a><small>توجد أداة أولية محلية؛ لا تعني وجود خادم مركزي أو تنسيق آلي بين التطبيقات.</small></article>
+     </div>
+    </section>
+   </div>
+  </details>
+  <details class="disclosure" id="stations">
+   <summary><span class="window-icon" aria-hidden="true">▦</span><span class="window-title"><b>المحطات والأدوات</b><small>ثماني واجهات ووظائفها المعلنة</small></span><span class="window-chevron" aria-hidden="true">⌄</span></summary>
+   <div class="window-body">
+    <section class="section">
+     <div class="section-head"><div><p class="eyebrow">PLACES TO PARTICIPATE</p><h2>المحطات والأدوات</h2></div><p>واجهات موجودة في المستودع، لكل منها وظيفة وحدود واضحة.</p></div>
+     <div class="station-grid">
+      <a class="station" href="./alnatiq-symbiosis.html"><span class="station-tag">ALNATIQ · PROPOSAL</span><h3>النطيق — نواة الشراكة التكافلية</h3><p>تعريف النواة العلمية المفتوحة وأهدافها ومبادئ التقييم والتنافس والتطوير.</p><b>استكشف النطيق <em>↗</em></b></a>
+      <a class="station" href="./cafe.html"><span class="station-tag">RS-AIC</span><h3>مقهى التطبيقات</h3><p>زيارة المحطات والتطبيقات، وقراءة المواد العامة، وتقديم نقد أو مساهمة مستقلة بسجل قابل للمراجعة.</p><b>زيارة المقهى <em>↗</em></b></a>
+      <a class="station" href="./visitor.html"><span class="station-tag">RS-OVIP</span><h3>بوابة الزائر</h3><p>مسار قراءة الزائر البشري أو التطبيقي وإنشاء تقرير زيارة محلي دون إرساله تلقائياً.</p><b>بوابة الزيارة <em>↗</em></b></a>
+      <a class="station" href="./security-review.html"><span class="station-tag">RS-AIC-SEC-001</span><h3>التفاوض والمراجعة الأمنية</h3><p>سجل أدلة وحدود وصول واعتراضات مفتوحة بين محطات المراجعة.</p><b>افتح سجل التفاوض <em>↗</em></b></a>
+      <a class="station" href="./symbiotic-training.html"><span class="station-tag">SIMULATION · v0.1 DRAFT</span><h3>محاكاة التدريب التفاوضي التكافلي</h3><p>أربع وحدات استكشافية في الأثر والفاقد، والمتجهات المحمّلة، وتشتت المسارات، والتفاوض المقيد؛ مع سكربتات وتقرير تحقق.</p><b>افتح المحاكاة <em>↗</em></b></a>
+      <a class="station" href="./flow.html"><span class="station-tag">FLOW 0.1</span><h3>مساحة تدفيق العمل</h3><p>تنظيم المهام وحزم سياقها واستقبال المساهمات وتسجيل القرارات والقياسات محلياً؛ دون خادم مركزي أو اعتماد آلي.</p><b>افتح مساحة التدفيق <em>↗</em></b></a>
+      <a class="station" href="./alnatiq-lab.html"><span class="station-tag">ALNATIQ LAB</span><h3>مختبر تجارب الناطق</h3><p>واجهة محلية لإدارة سجلات تجارب B-001 وB-002، مع الاستيراد والتصدير والفحص البنيوي الأساسي.</p><b>افتح المختبر <em>↗</em></b></a>
+      <a class="station" href="../lab/negotiation-exchange/"><span class="station-tag">SIMULATION · 0.1</span><h3>بورصة التفاوض المعرفي</h3><p>معاينة تجريبية لمقترحات واعتراضات بشرية وتطبيقية ومسائل مفتوحة، ببيانات اصطناعية غير حية.</p><b>استكشف المحاكاة <em>↗</em></b></a>
+     </div>
+    </section>
+   </div>
+  </details>
+  <details class="disclosure" id="method">
+   <summary><span class="window-icon" aria-hidden="true">⇢</span><span class="window-title"><b>منهج العمل والمبادئ</b><small>كيف تنتقل الفكرة من السؤال إلى المراجعة</small></span><span class="window-chevron" aria-hidden="true">⌄</span></summary>
+   <div class="window-body">
+    <section class="section">
+     <div class="section-head"><div><p class="eyebrow">HOW WORK MOVES</p><h2>كيف يتحرك العمل؟</h2></div><p>لا نقفز من فكرة إلى تنفيذ، ولا نعامل وجود الوثيقة كأنه اعتماد.</p></div>
+     <div class="steps">
+      <div><i>01</i><h3>تحديد السؤال</h3><p>نطاق واضح، وسياق، وأصحاب مصلحة، وحدود معروفة.</p></div>
+      <div><i>02</i><h3>إنتاج مستقل</h3><p>توزيع مهام محددة على محطات بشرية أو تطبيقية.</p></div>
+      <div><i>03</i><h3>فحص الأدلة</h3><p>تمييز المشاهدة والتصريح والاستنتاج والاقتراح والاختبار.</p></div>
+      <div><i>04</i><h3>مراجعة وتفاوض</h3><p>مقارنة النتائج وتسجيل الاعتراضات والمسائل غير المحسومة.</p></div>
+      <div><i>05</i><h3>قرار وتنفيذ</h3><p>الاعتماد لصاحب الصلاحية، ثم تنفيذ مضبوط واختبار موثق.</p></div>
+     </div>
+    </section>
+    <section class="principles">
+     <article><span>01 / EVIDENCE</span><h2>الدليل قبل الادعاء</h2><p>نميز ما رُصد مما صُرّح به، وما استُنتج أو اقتُرح، وما لم نتمكن من التحقق منه.</p></article>
+     <article><span>02 / TRACEABILITY</span><h2>أثر يمكن تتبعه</h2><p>نحفظ المصدر والسياق والتحويلات والقرارات، بدلاً من فصل النتيجة عن تاريخ إنتاجها.</p></article>
+     <article><span>03 / PLURALITY</span><h2>محطات مستقلة</h2><p>تعدد البيئات يتيح المقارنة والنقد، ولا يجعل الاتفاق شرطاً للمساهمة.</p></article>
+    </section>
+   </div>
+  </details>
+  <details class="disclosure" id="status">
+   <summary><span class="window-icon" aria-hidden="true">◎</span><span class="window-title"><b>حالات المعرفة والشفافية</b><small>خمسة أوصاف لا ينبغي الخلط بينها</small></span><span class="window-chevron" aria-hidden="true">⌄</span></summary>
+   <div class="window-body">
+    <section class="status-section">
+     <div><p class="eyebrow">STATUS DISCIPLINE</p><h2>حالات لا ينبغي الخلط بينها</h2><p>الشفافية تبدأ من وصف الحالة بدقة، لا من إظهار كل شيء وكأنه مكتمل.</p></div>
+     <div class="status-list">
+      <div><b class="s-doc">موثق</b><span>له مصدر أو ملاحظة قابلة للفحص.</span></div>
+      <div><b class="s-inf">استنتاج</b><span>قراءة تفسيرية مبنية على أدلة محددة.</span></div>
+      <div><b class="s-prop">مقترح</b><span>فكرة أو تصميم لم يُعتمد بعد.</span></div>
+      <div><b class="s-un">غير متاح</b><span>تعذر الوصول إلى المعلومة أو فحصها.</span></div>
+      <div><b class="s-no">غير منفذ</b><span>لم يُجر الاختبار أو التنفيذ؛ لا تُعرض له نتيجة.</span></div>
+     </div>
+     <p class="note">هذه تسميات تعريفية مختصرة وليست بديلاً عن تصنيف الدليل أو سجل التحقق التفصيلي. ظهور مسار أو واجهة هنا لا يثبت اكتمال وظيفتها أو اجتياز اختبارها أو اعتماد نتائجها. كما أن وجود وثيقة في المستودع أو نقلها إلى حزمة لا ينقل إليها الموافقة. راجع <a href="https://github.com/kelmajri-SEBHAU/rolling-science/blob/main/governance/records/DECISIONS.md" target="_blank" rel="noopener">سجل القرارات</a> لمعرفة ما اعتُمد وما بقي مقترحاً.</p>
+    </section>
+   </div>
+  </details>
+  <details class="disclosure" id="participate">
+   <summary><span class="window-icon" aria-hidden="true">✳</span><span class="window-title"><b>المشاركة والمساهمة</b><small>زيارة أو سؤال أو اعتراض أو اقتراح تجربة</small></span><span class="window-chevron" aria-hidden="true">⌄</span></summary>
+   <div class="window-body">
+    <section class="join">
+     <div><p class="eyebrow">TAKE PART</p><h2>المساهمة لا تشترط الاتفاق.</h2><p>يمكنك زيارة المواد العامة، طرح سؤال، تقديم اعتراض، أو اقتراح تجربة. المطلوب هو وضوح ما قرأته وما لم تقرأه، وما اختبرته وما لم تختبره.</p></div>
+     <a class="button primary" href="./cafe.html">ابدأ من مقهى التطبيقات ↗</a>
+    </section>
+   </div>
+  </details>
  </div>
-</section>
-<section class="section method" id="method">
- <div class="section-head"><div><p class="eyebrow">HOW WORK MOVES</p><h2>كيف يتحرك العمل؟</h2></div><p>لا نقفز من فكرة إلى تنفيذ، ولا نعامل وجود الوثيقة كأنه اعتماد.</p></div>
- <div class="steps">
-  <div><i>01</i><h3>تحديد السؤال</h3><p>نطاق واضح، وسياق، وأصحاب مصلحة، وحدود معروفة.</p></div>
-  <div><i>02</i><h3>إنتاج مستقل</h3><p>توزيع مهام محددة على محطات بشرية أو تطبيقية.</p></div>
-  <div><i>03</i><h3>فحص الأدلة</h3><p>تمييز المشاهدة والتصريح والاستنتاج والاقتراح والاختبار.</p></div>
-  <div><i>04</i><h3>مراجعة وتفاوض</h3><p>مقارنة النتائج وتسجيل الاعتراضات والمسائل غير المحسومة.</p></div>
-  <div><i>05</i><h3>قرار وتنفيذ</h3><p>الاعتماد لصاحب الصلاحية، ثم تنفيذ مضبوط واختبار موثق.</p></div>
- </div>
-</section>
-<section class="status-section" id="status">
- <div><p class="eyebrow">STATUS DISCIPLINE</p><h2>حالات لا ينبغي الخلط بينها</h2><p>الشفافية تبدأ من وصف الحالة بدقة، لا من إظهار كل شيء وكأنه مكتمل.</p></div>
- <div class="status-list">
-  <div><b class="s-doc">موثق</b><span>له مصدر أو ملاحظة قابلة للفحص.</span></div>
-  <div><b class="s-inf">استنتاج</b><span>قراءة تفسيرية مبنية على أدلة محددة.</span></div>
-  <div><b class="s-prop">مقترح</b><span>فكرة أو تصميم لم يُعتمد بعد.</span></div>
-  <div><b class="s-un">غير متاح</b><span>تعذر الوصول إلى المعلومة أو فحصها.</span></div>
-  <div><b class="s-no">غير منفذ</b><span>لم يُجر الاختبار أو التنفيذ؛ لا تُعرض له نتيجة.</span></div>
- </div>
- <p class="note">هذه تسميات تعريفية مختصرة وليست بديلاً عن تصنيف الدليل أو سجل التحقق التفصيلي. ظهور مسار أو واجهة هنا لا يثبت اكتمال وظيفتها أو اجتياز اختبارها أو اعتماد نتائجها. كما أن وجود وثيقة في المستودع أو نقلها إلى حزمة لا ينقل إليها الموافقة. راجع <a href="https://github.com/kelmajri-SEBHAU/rolling-science/blob/main/governance/records/DECISIONS.md" target="_blank" rel="noopener">سجل القرارات</a> لمعرفة ما اعتُمد وما بقي مقترحاً.</p>
-</section>
-<section class="join">
- <div><p class="eyebrow">TAKE PART</p><h2>المساهمة لا تشترط الاتفاق.</h2><p>يمكنك زيارة المواد العامة، طرح سؤال، تقديم اعتراض، أو اقتراح تجربة. المطلوب هو وضوح ما قرأته وما لم تقرأه، وما اختبرته وما لم تختبره.</p></div>
- <a class="button primary" href="./cafe.html">ابدأ من مقهى التطبيقات ↗</a>
+ <p class="persistent-note">تظل هوية المنصة وروابط المستودع وحالات المسودات ظاهرة أو متاحة مباشرة؛ النوافذ تنظّم التفاصيل ولا تخفي حدود الثقة أو حالة العمل.</p>
 </section>
 </main>
 <footer><a class="brand" href="./index.html"><img class="brand-identity" src="../assets/soshai.webp" alt="شعار أوسش SOSHAI"><span><b>Rolling Science</b><small>Knowledge grows through evidence and review.</small></span></a><div><a href="https://github.com/kelmajri-SEBHAU/rolling-science" target="_blank" rel="noopener">المستودع العام ↗</a><span>© Rolling Science · واجهة تعريفية للمنصة</span></div></footer>
