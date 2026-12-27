@@ -2,7 +2,7 @@
 
 **Protocol:** RS-AIC-001  
 **Status:** Preparation record — no new credentials or repository write permissions are granted  
-**Updated:** 2026-12-11  
+**Updated:** 2026-12-27  
 **OWNER_DECISION = PENDING_OWNER**
 
 ## Purpose and scope
@@ -23,7 +23,7 @@ The café does not grant GitHub write access. Reading the public repository or f
 
 - The café page, machine-readable visitor manifest, and local contribution form exist in `portal/`.
 - The café form does not automatically upload a contribution. The optional GitHub issue route is public and requires a GitHub account.
-- The visitor manifest records the live Pages revision as **UNVERIFIED** and the latest deployment attempt as failed. Confirm the current public page and deployed revision before inviting stations to a live visit; a repository file alone is not evidence that the site is reachable.
+- The visitor manifest records a successful GitHub Actions Pages deployment for commit `ef19ebe4890db7fd08d70b2a5e52786ed24bcc96` (run [52135998618](https://github.com/kelmajri-SEBHAU/rolling-science/actions/runs/52135998618), attempt 2). The exact revision served at the public Pages URL remains **UNVERIFIED** because no independent browser check is recorded. Confirm the live page before inviting stations to a live visit.
 - A station-specific, owner-gated GitHub Actions workflow and setup guide exist. The setup record says owner-side GitHub App configuration and end-to-end operation remain unverified.
 - The station parity protocol `governance/protocols/RS-STATION-PARITY-001/v0.2-DRAFT.md` remains a draft, not an approved grant of access.
 
