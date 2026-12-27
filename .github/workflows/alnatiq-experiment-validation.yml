@@ -42,4 +42,5 @@ jobs:
       - name: Check local lab JavaScript syntax
         run: node --check portal/alnatiq-lab.js
       - name: Check local lab HTML assets
-        run: python -c "from pathlib import Path; from html.parser import HTMLParser; p=Path('portal/alnatiq-lab.html'); s=p.read_text(encoding='utf-8'); HTMLParser().feed(s); assert 'alnatiq-lab.css' in s and 'alnatiq-lab.js' in s; assert Path('portal/alnatiq-lab.css').is_file() and Path('portal/alnatiq-lab.js').is_file(); print('PASS: HTML parses and local assets exist')"
+        run: >-
+          python -c "from pathlib import Path; from html.parser import HTMLParser; p=Path('portal/alnatiq-lab.html'); s=p.read_text(encoding='utf-8'); HTMLParser().feed(s); assert 'alnatiq-lab.css' in s and 'alnatiq-lab.js' in s; assert Path('portal/alnatiq-lab.css').is_file() and Path('portal/alnatiq-lab.js').is_file(); print('PASS: HTML parses and local assets exist')"
