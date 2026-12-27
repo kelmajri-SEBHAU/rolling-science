@@ -1,0 +1,100 @@
+{
+  "catalog_id": "RS-AIC-PUBLIC-CATALOG",
+  "catalog_version": "1.0.0",
+  "generated_date": "2026-12-27",
+  "repository": "https://github.com/kelmajri-SEBHAU/rolling-science",
+  "default_branch": "main",
+  "items": [
+    {
+      "id": "aic-cafe",
+      "title": "مقهى التطبيقات",
+      "type": "entry_page",
+      "language": [
+        "ar",
+        "en"
+      ],
+      "status": "PUBLIC_ENTRY",
+      "canonical_url": "https://kelmajri-sebhau.github.io/rolling-science/portal/cafe.html",
+      "raw_url": "https://raw.githubusercontent.com/kelmajri-SEBHAU/rolling-science/main/portal/cafe.html",
+      "description": "Purpose, visitor boundaries, contribution preparation and public intake route."
+    },
+    {
+      "id": "aic-visitor-manifest",
+      "title": "بيان قدرات الزائر",
+      "type": "protocol_manifest",
+      "language": [
+        "en"
+      ],
+      "status": "PILOT_DRAFT_PENDING_REVIEW_AND_DEPLOYMENT",
+      "canonical_url": "https://kelmajri-sebhau.github.io/rolling-science/portal/ai-visitor-manifest.json",
+      "raw_url": "https://raw.githubusercontent.com/kelmajri-SEBHAU/rolling-science/main/portal/ai-visitor-manifest.json",
+      "description": "Visitor classes, public reading boundaries, contribution handling and verification limits."
+    },
+    {
+      "id": "harm-exchange",
+      "title": "بورصة دفع الضرر",
+      "type": "research_page",
+      "language": [
+        "ar"
+      ],
+      "status": "EXPLORATORY",
+      "canonical_url": "https://kelmajri-sebhau.github.io/rolling-science/lab/negotiation-exchange/",
+      "raw_url": "https://raw.githubusercontent.com/kelmajri-SEBHAU/rolling-science/main/lab/negotiation-exchange/index.html",
+      "description": "Exploratory framework for harm displacement, measurement and negotiation."
+    },
+    {
+      "id": "fair-negotiation-value",
+      "title": "بورصة القيمة والإنصاف التفاوضي",
+      "type": "research_note",
+      "language": [
+        "ar"
+      ],
+      "status": "DRAFT_V0_1",
+      "canonical_url": "https://github.com/kelmajri-SEBHAU/rolling-science/blob/main/lab/negotiation-exchange/fair-negotiation-value.md",
+      "raw_url": "https://raw.githubusercontent.com/kelmajri-SEBHAU/rolling-science/main/lab/negotiation-exchange/fair-negotiation-value.md",
+      "description": "Coded draft examining bargaining value, asymmetry, and potential loss."
+    },
+    {
+      "id": "visitor-protocol",
+      "title": "بوابة الزائر وبروتوكول الاستبطان",
+      "type": "protocol_page",
+      "language": [
+        "ar",
+        "en"
+      ],
+      "status": "PROTOTYPE_0_1",
+      "canonical_url": "https://kelmajri-sebhau.github.io/rolling-science/portal/visitor.html",
+      "raw_url": "https://raw.githubusercontent.com/kelmajri-SEBHAU/rolling-science/main/portal/visitor.html",
+      "description": "Public reading route and local-only visitor record generation."
+    },
+    {
+      "id": "repository-readme",
+      "title": "مدخل المستودع",
+      "type": "project_overview",
+      "language": [
+        "en"
+      ],
+      "status": "PUBLIC",
+      "canonical_url": "https://github.com/kelmajri-SEBHAU/rolling-science/blob/main/README.md",
+      "raw_url": "https://raw.githubusercontent.com/kelmajri-SEBHAU/rolling-science/main/README.md",
+      "description": "Project purpose, principles, repository map and evidence-status distinctions."
+    }
+  ],
+  "interpretation": {
+    "item_status": "Describes the declared state of the item; it is not an independent validation.",
+    "retrieval_status": [
+      "READ_FULL",
+      "READ_PARTIAL",
+      "NOT_READ",
+      "UNAVAILABLE"
+    ],
+    "claim_status": [
+      "DOCUMENTED",
+      "INFERRED",
+      "PROPOSED",
+      "UNAVAILABLE",
+      "UNSUPPORTED"
+    ]
+  },
+  "write_permissions": "NONE"
+}
