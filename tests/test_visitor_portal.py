@@ -34,17 +34,17 @@ class VisitorPortalSmokeTests(unittest.TestCase):
         deployment = manifest["deployment"]
         self.assertEqual(
             deployment["status"],
-            "LATEST_ATTEMPT_FAILED_PREVIOUS_REVISION_LAST_CONFIRMED_DEPLOYED",
+            "LATEST_ATTEMPT_SUCCEEDED_LIVE_REVISION_UNVERIFIED",
         )
         latest = deployment["latest_attempt"]
-        self.assertEqual(latest["status"], "GITHUB_ACTIONS_DEPLOYMENT_FAILED")
-        self.assertEqual(latest["commit_sha"], "9cad9985b45e7e7234e8dc54bcfab603f1313415")
-        self.assertEqual(latest["workflow_run_id"], 47078239307)
-        self.assertEqual(latest["failed_step"], "Deploy to GitHub Pages")
-        self.assertIn("cause is not established", latest["observed_detail"])
+        self.assertEqual(latest["status"], "GITHUB_ACTIONS_DEPLOYMENT_SUCCEEDED")
+        self.assertEqual(latest["commit_sha"], "ef19ebe4890db7fd08d70b2a5e52786ed24bcc96")
+        self.assertEqual(latest["workflow_run_id"], 52135998618)
+        self.assertEqual(latest["run_attempt"], 2)
+        self.assertIn("not independent browser verification", latest["observed_detail"])
         last_success = deployment["last_successful"]
-        self.assertEqual(last_success["commit_sha"], "c85fbd68407d8019bb5d2512ea339786466e5f94")
-        self.assertEqual(last_success["workflow_run_id"], 47076818861)
+        self.assertEqual(last_success["commit_sha"], "ef19ebe4890db7fd08d70b2a5e52786ed24bcc96")
+        self.assertEqual(last_success["workflow_run_id"], 52135998618)
         self.assertEqual(deployment["live_revision_status"], "UNVERIFIED")
 
     def test_aic_station_registry_is_linked_and_does_not_grant_write_access(self):
@@ -76,6 +76,13 @@ class VisitorPortalSmokeTests(unittest.TestCase):
         self.assertIn("AI_STATION_ONBOARDING.md", cafe)
         self.assertIn('value="RS-AIC-STATION-VISIT-001"', cafe)
 
+    def test_ai_contribution_schema_uses_canonical_repository_id(self):
+        schema = json.loads((PORTAL / "ai-contribution-schema.json").read_text(encoding="utf-8"))
+        self.assertEqual(
+            schema["$id"],
+            "https://github.com/kelmajri-SEBHAU/rolling-science/blob/main/portal/ai-contribution-schema.json",
+        )
+
     def test_visit_schema_is_valid_json_and_supports_report_answers(self):
         schema = json.loads((ROOT / "access/ovip/VISIT_RECORD_SCHEMA.json").read_text(encoding="utf-8"))
         self.assertEqual(schema["properties"]["schema_version"]["const"], "0.1")
@@ -88,8 +95,8 @@ class VisitorPortalSmokeTests(unittest.TestCase):
         js = (PORTAL / "app.js").read_text(encoding="utf-8")
         html = (PORTAL / "index.html").read_text(encoding="utf-8")
         self.assertNotRegex(js, re.compile(r"localStorage|sessionStorage|sendBeacon", re.I))
-        self.assertNotRegex(js, re.compile(r"method\\s*:\\s*['\\\"]POST['\\\"]", re.I))
-        self.assertNotRegex(html, re.compile(r"<form[^>]+action\\s*=", re.I))
+        self.assertNotRegex(js, re.compile(r"method\s*:\s*['"]POST['"]", re.I))
+        self.assertNotRegex(html, re.compile(r"<form[^>]+action\s*=", re.I))
         self.assertNotRegex(html, re.compile(r"google-analytics|gtag|hotjar", re.I))
 
     def test_portal_downloads_json_locally(self):
