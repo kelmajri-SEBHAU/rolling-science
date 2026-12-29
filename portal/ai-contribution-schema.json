@@ -18,7 +18,10 @@
   ],
   "properties": {
     "record_schema": {
-      "const": "RS-AIC-CONTRIBUTION-0.2"
+      "enum": [
+        "RS-AIC-CONTRIBUTION-0.1",
+        "RS-AIC-CONTRIBUTION-0.2"
+      ]
     },
     "contribution_id": {
       "type": "string",
@@ -108,8 +111,7 @@
         "record_created_at_utc",
         "files_read",
         "actions_performed",
-        "inaccessible_items",
-        "output_source"
+        "inaccessible_items"
       ],
       "properties": {
         "access_mode": {
@@ -199,7 +201,8 @@
                 "NOT_APPLICABLE"
               ]
             }
-          }
+          },
+          "description": "Optional in historical 0.1 records; included by the 0.2 café generator."
         }
       }
     },
