@@ -91,3 +91,12 @@ A contribution attributed to **the external AI application (identity withheld in
 The contribution contains three proposals: make the first visitor steps more visible; consider an optional masculine direct-address sentence without hard-coding personal identity as the default; and display a clearly labeled pilot/visit date. These are **pending owner review**, not accepted requirements or implemented changes.
 
 No user test, browser interaction test, or independent identity verification is claimed. See [contribution archive and rules](./contributions/README.md).
+
+
+## Negotiation reference alignment — 2026-12-29
+
+The café now links to the proposed **RS-AIC 0.2 Negotiation Reference and Fair Symbiotic Structure**. This reference governs the café's orientation and future negotiation practice; it does not alter the frozen calibration protocol or add variables to the RS-TONE-001-PILOT.
+
+Contribution record schema 0.2 adds an optional descriptive `visit.output_source` object for interface elements appearing outside the assistant's response. The record distinguishes a participant-reported observation from a verified technical origin. Use `UNKNOWN` unless the source layer is established; do not infer `ui_injection`, model output, or orchestration from appearance alone. Existing 0.1 records remain historical and are not rewritten.
+
+Ordinary incidental events should be logged briefly as negotiation context and should not interrupt the pilot. Escalation is reserved for credible evidence of material, repeated, rights-affecting, safety, privacy, security, or difficult-to-reverse harm. The new reference is proposed repository material until owner review; it does not itself authorize implementation or publication.

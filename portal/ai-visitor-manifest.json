@@ -1,7 +1,7 @@
 {
   "protocol_id": "RS-AIC-001",
-  "manifest_version": "0.1",
-  "status": "PILOT_DRAFT_PENDING_REVIEW_AND_DEPLOYMENT",
+  "manifest_version": "0.2",
+  "status": "NEGOTIATION_REFERENCE_0.2_ADDED; FIELD_PILOT_CALIBRATION_UNCHANGED",
   "purpose": "Enable human and AI application visitors to inspect public Rolling Science materials and prepare traceable contributions.",
   "entry_page": "https://kelmajri-SEBHAU.github.io/rolling-science/portal/cafe.html",
   "repository": "https://github.com/kelmajri-SEBHAU/rolling-science",
@@ -47,9 +47,12 @@
     "UNKNOWN"
   ],
   "record": {
-    "schema_id": "RS-AIC-CONTRIBUTION-0.1",
+    "schema_id": "RS-AIC-CONTRIBUTION-0.2",
     "schema_file": "./ai-contribution-schema.json",
-    "handling": "Generated in the visitor browser and downloaded locally. This page does not transmit or centrally store the record."
+    "handling": "Generated in the visitor browser and downloaded locally. This page does not transmit or centrally store the record.",
+    "optional_compatibility": [
+      "RS-AIC-CONTRIBUTION-0.1"
+    ]
   },
   "public_intake": {
     "available": true,
@@ -73,5 +76,18 @@
     "implementation_authority": "NOT_GRANTED_BY_VISIT"
   },
   "last_updated": "2026-12-11",
-  "machine_readable_guide": "../llms.txt"
+  "machine_readable_guide": "../llms.txt",
+  "negotiation_reference": {
+    "id": "RS-AIC-NEGOTIATION-REFERENCE-v0.2",
+    "path": "../docs/research/RS-AIC-NEGOTIATION-REFERENCE-v0.2.md",
+    "status": "PROPOSED_REFERENCE_FOR_OWNER_REVIEW",
+    "purpose": "Orient cumulative, evidence-aware negotiation and protect fair symbiotic relations without interrupting the frozen field pilot."
+  },
+  "output_source_recording": {
+    "enabled": true,
+    "field": "visit.output_source",
+    "purpose": "Describe external interface outputs without guessing their technical origin.",
+    "default_origin": "UNKNOWN",
+    "does_not_change_field_pilot": true
+  }
 }
